@@ -8,6 +8,9 @@
 #include "signal_process.h"
 #include "uart.h"
 
+typedef threshold_t (*pot_read_fn_t)(void);
+
+
 typedef enum {
     FSM_STATE_IDLE = 0U,
     FSM_STATE_LOAD_SIGNAL,
@@ -35,9 +38,10 @@ typedef struct {
     status_t last_error;
     bool export_requested;
     data_ctx_t* exported_data;
+    pot_read_fn_t read_threshold;
 } signal_fsm_ctx_t;
 
-status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t*const proc_ctx);
+status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t*const proc_ctx,pot_read_fn_t pot_fn );
 status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event);
 status_t fsm_get_state(const signal_fsm_ctx_t * const ctx, fsm_state_t * const out_state);
 status_t fsm_consume_export_request(signal_fsm_ctx_t * const ctx, bool*const out_requested);

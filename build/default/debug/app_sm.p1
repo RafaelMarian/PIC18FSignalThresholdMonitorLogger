@@ -1,8 +1,8 @@
 Version 4.0 HI-TECH Software Intermediate Code
 "8 app_sm.c
 [; ;app_sm.c: 8: static uint8_t blinks_for_state(fsm_state_t state) {
-[c E420 0 1 2 3 4 5 .. ]
-[n E420 . FSM_STATE_IDLE FSM_STATE_LOAD_SIGNAL FSM_STATE_SET_PRAG FSM_STATE_RETRY_CHOICE FSM_STATE_EXPORT_CSV FSM_STATE_FAULT  ]
+[c E425 0 1 2 3 4 5 .. ]
+[n E425 . FSM_STATE_IDLE FSM_STATE_LOAD_SIGNAL FSM_STATE_SET_PRAG FSM_STATE_RETRY_CHOICE FSM_STATE_EXPORT_CSV FSM_STATE_FAULT  ]
 "7 ./signal_buffer.h
 [; ;./signal_buffer.h: 7: typedef struct {
 [s S4 `s -> 128 `i `us 1 `a 1 ]
@@ -21,11 +21,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;./signal_process.h: 8: typedef struct {
 [s S5 `a 1 `s 1 `s -> 128 `i ]
 [n S5 . threshold_applied prag exported_result ]
-"31 ./app_sm.h
-[; ;./app_sm.h: 31: typedef struct {
-[s S7 `E420 1 `*S4 1 `*S2 1 `E209 1 `a 1 `*S5 1 ]
-[n S7 . state buf led last_error export_requested exported_data ]
-[v F482 `*S7 ~T0 @X0 1 t ]
+[v F451 `(s ~T0 @X0 0 tf ]
+"34 ./app_sm.h
+[; ;./app_sm.h: 34: typedef struct {
+[s S7 `E425 1 `*S4 1 `*S2 1 `E209 1 `a 1 `*S5 1 `*F451 1 ]
+[n S7 . state buf led last_error export_requested exported_data read_threshold ]
+[v F492 `*S7 ~T0 @X0 1 t ]
 [v F255 `*S2 ~T0 @X0 1 t ]
 "20 ./led.h
 [; ;./led.h: 20: status_t led_set_fault(led_ctx_t * const ctx, _Bool active);
@@ -34,16 +35,18 @@ Version 4.0 HI-TECH Software Intermediate Code
 "19
 [; ;./led.h: 19: status_t led_set_step_blinks(led_ctx_t * const ctx, uint8_t blinks);
 [v _led_set_step_blinks `(E209 ~T0 @X0 0 ef2`C*S2`uc ]
-[v F489 `*S7 ~T0 @X0 1 t ]
-[v F494 `*S7 ~T0 @X0 1 t ]
-[v F495 `*S4 ~T0 @X0 1 t ]
-[v F496 `*S2 ~T0 @X0 1 t ]
-[v F497 `*S5 ~T0 @X0 1 t ]
-[v F508 `*S7 ~T0 @X0 1 t ]
-"70 app_sm.c
-[; ;app_sm.c: 70: status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event) {
-[c E428 0 1 2 3 4 5 6 7 .. ]
-[n E428 . FSM_EVT_NONE FSM_EVT_BTN1_CYCLE FSM_EVT_BTN2_CONFIRM FSM_EVT_UART_SAMPLE_OK FSM_EVT_UART_END_STREAM FSM_EVT_UART_ERROR FSM_EVT_EXPORT_DONE FSM_EVT_CLEAR_FAULT  ]
+[v F499 `*S7 ~T0 @X0 1 t ]
+[v F504 `*S7 ~T0 @X0 1 t ]
+[v F505 `*S4 ~T0 @X0 1 t ]
+[v F506 `*S2 ~T0 @X0 1 t ]
+[v F507 `*S5 ~T0 @X0 1 t ]
+[v F508 `(s ~T0 @X0 0 tf ]
+[v F518 `(s ~T0 @X0 0 tf ]
+[v F523 `*S7 ~T0 @X0 1 t ]
+"71 app_sm.c
+[; ;app_sm.c: 71: status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event) {
+[c E433 0 1 2 3 4 5 6 7 .. ]
+[n E433 . FSM_EVT_NONE FSM_EVT_BTN1_CYCLE FSM_EVT_BTN2_CONFIRM FSM_EVT_UART_SAMPLE_OK FSM_EVT_UART_END_STREAM FSM_EVT_UART_ERROR FSM_EVT_EXPORT_DONE FSM_EVT_CLEAR_FAULT  ]
 [v F304 `*S4 ~T0 @X0 1 t ]
 "14 ./signal_buffer.h
 [; ;./signal_buffer.h: 14: status_t sigbuf_reset(signal_buffer_t * const buf);
@@ -52,10 +55,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 "20
 [; ;./signal_buffer.h: 20: status_t sigbuf_finalize_stage(signal_buffer_t * const buf);
 [v _sigbuf_finalize_stage `(E209 ~T0 @X0 0 ef1`C*S4 ]
+[v F533 `(s ~T0 @X0 0 tf ]
 [v F358 `*S5 ~T0 @X0 1 t ]
 "18 ./signal_process.h
 [; ;./signal_process.h: 18: status_t threshold_set(data_ctx_t * const ctx, threshold_t new_prag);
 [v _threshold_set `(E209 ~T0 @X0 0 ef2`C*S5`s ]
+[v F538 `(s ~T0 @X0 0 tf ]
 [v F347 `*S5 ~T0 @X0 1 t ]
 [v F348 `*S4 ~T0 @X0 1 t ]
 "15
@@ -65,16 +70,16 @@ Version 4.0 HI-TECH Software Intermediate Code
 "17
 [; ;./signal_process.h: 17: status_t threshold_reset(data_ctx_t * const ctx);
 [v _threshold_reset `(E209 ~T0 @X0 0 ef1`C*S5 ]
-[v F522 `*CS7 ~T0 @X0 1 t ]
-[v F523 `*E420 ~T0 @X0 1 t ]
-[v F530 `*S7 ~T0 @X0 1 t ]
-[v F531 `*a ~T0 @X0 1 t ]
+[v F545 `*CS7 ~T0 @X0 1 t ]
+[v F546 `*E425 ~T0 @X0 1 t ]
+[v F553 `*S7 ~T0 @X0 1 t ]
+[v F554 `*a ~T0 @X0 1 t ]
 "8 app_sm.c
 [; ;app_sm.c: 8: static uint8_t blinks_for_state(fsm_state_t state) {
-[v _blinks_for_state `(uc ~T0 @X0 1 sf1`E420 ]
+[v _blinks_for_state `(uc ~T0 @X0 1 sf1`E425 ]
 {
 [e :U _blinks_for_state ]
-[v _state `E420 ~T0 @X0 1 r1 ]
+[v _state `E425 ~T0 @X0 1 r1 ]
 [f ]
 "9
 [; ;app_sm.c: 9:     uint8_t blinks = (1U);
@@ -137,11 +142,11 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 9  ]
 [e :U 10 ]
-[e [\ -> _state `ui , $ -> . `E420 0 `ui 11
- , $ -> . `E420 1 `ui 12
- , $ -> . `E420 2 `ui 13
- , $ -> . `E420 4 `ui 14
- , $ -> . `E420 5 `ui 15
+[e [\ -> _state `ui , $ -> . `E425 0 `ui 11
+ , $ -> . `E425 1 `ui 12
+ , $ -> . `E425 2 `ui 13
+ , $ -> . `E425 4 `ui 14
+ , $ -> . `E425 5 `ui 15
  16 ]
 [e :U 9 ]
 "33
@@ -154,12 +159,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "36
 [; ;app_sm.c: 36: static status_t enter_state(signal_fsm_ctx_t * const ctx, fsm_state_t next_state) {
-[v _enter_state `(E209 ~T0 @X0 1 sf2`C*S7`E420 ]
+[v _enter_state `(E209 ~T0 @X0 1 sf2`C*S7`E425 ]
 {
 [e :U _enter_state ]
-[v F484 `*S7 ~T0 @X0 1 t ]
+[v F494 `*S7 ~T0 @X0 1 t ]
 [v _ctx `C*S7 ~T0 @X0 1 r1 ]
-[v _next_state `E420 ~T0 @X0 1 r2 ]
+[v _next_state `E425 ~T0 @X0 1 r2 ]
 [f ]
 "37
 [; ;app_sm.c: 37:     status_t ret = STATUS_OK;
@@ -175,7 +180,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 "40
 [; ;app_sm.c: 40:         _Bool is_fault = (next_state == FSM_STATE_FAULT);
 [v _is_fault `a ~T0 @X0 1 a ]
-[e = _is_fault -> -> == -> _next_state `ui -> . `E420 5 `ui `i `a ]
+[e = _is_fault -> -> == -> _next_state `ui -> . `E425 5 `ui `i `a ]
 "41
 [; ;app_sm.c: 41:         ret = led_set_fault(ctx->led, is_fault);
 [e = _ret ( _led_set_fault (2 , . *U _ctx 2 _is_fault ]
@@ -207,7 +212,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _transition_to_fault `(E209 ~T0 @X0 1 sf2`C*S7`E209 ]
 {
 [e :U _transition_to_fault ]
-[v F491 `*S7 ~T0 @X0 1 t ]
+[v F501 `*S7 ~T0 @X0 1 t ]
 [v _ctx `C*S7 ~T0 @X0 1 r1 ]
 [v _err_code `E209 ~T0 @X0 1 r2 ]
 [f ]
@@ -219,25 +224,26 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = . *U _ctx 4 -> -> 0 `i `a ]
 "52
 [; ;app_sm.c: 52:     return enter_state(ctx, FSM_STATE_FAULT);
-[e ) ( _enter_state (2 , _ctx . `E420 5 ]
+[e ) ( _enter_state (2 , _ctx . `E425 5 ]
 [e $UE 20  ]
 "53
 [; ;app_sm.c: 53: }
 [e :UE 20 ]
 }
 "55
-[; ;app_sm.c: 55: status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t * const proc_ctx) {
-[v _fsm_init `(E209 ~T0 @X0 1 ef4`C*S7`C*S4`C*S2`C*S5 ]
+[; ;app_sm.c: 55: status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t * const proc_ctx,pot_read_fn_t pot_fn) {
+[v _fsm_init `(E209 ~T0 @X0 1 ef5`C*S7`C*S4`C*S2`C*S5`*F508 ]
 {
 [e :U _fsm_init ]
-[v F499 `*S7 ~T0 @X0 1 t ]
+[v F510 `*S7 ~T0 @X0 1 t ]
 [v _ctx `C*S7 ~T0 @X0 1 r1 ]
-[v F501 `*S4 ~T0 @X0 1 t ]
+[v F512 `*S4 ~T0 @X0 1 t ]
 [v _buf `C*S4 ~T0 @X0 1 r2 ]
-[v F503 `*S2 ~T0 @X0 1 t ]
+[v F514 `*S2 ~T0 @X0 1 t ]
 [v _led `C*S2 ~T0 @X0 1 r3 ]
-[v F505 `*S5 ~T0 @X0 1 t ]
+[v F516 `*S5 ~T0 @X0 1 t ]
 [v _proc_ctx `C*S5 ~T0 @X0 1 r4 ]
+[v _pot_fn `*F518 ~T0 @X0 1 r5 ]
 [f ]
 "56
 [; ;app_sm.c: 56:     status_t ret = STATUS_OK;
@@ -272,510 +278,529 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;app_sm.c: 64:         ctx->led = led;
 [e = . *U _ctx 2 _led ]
 "65
-[; ;app_sm.c: 65:         ret = enter_state(ctx, FSM_STATE_IDLE);
-[e = _ret ( _enter_state (2 , _ctx . `E420 0 ]
+[; ;app_sm.c: 65:         ctx->read_threshold = pot_fn;
+[e = . *U _ctx 6 _pot_fn ]
 "66
-[; ;app_sm.c: 66:     }
+[; ;app_sm.c: 66:         ret = enter_state(ctx, FSM_STATE_IDLE);
+[e = _ret ( _enter_state (2 , _ctx . `E425 0 ]
+"67
+[; ;app_sm.c: 67:     }
 }
 [e :U 23 ]
-"67
-[; ;app_sm.c: 67:     return ret;
+"68
+[; ;app_sm.c: 68:     return ret;
 [e ) _ret ]
 [e $UE 21  ]
-"68
-[; ;app_sm.c: 68: }
+"69
+[; ;app_sm.c: 69: }
 [e :UE 21 ]
 }
-"70
-[; ;app_sm.c: 70: status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event) {
-[v _fsm_handle_event `(E209 ~T0 @X0 1 ef2`C*S7`E428 ]
+"71
+[; ;app_sm.c: 71: status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event) {
+[v _fsm_handle_event `(E209 ~T0 @X0 1 ef2`C*S7`E433 ]
 {
 [e :U _fsm_handle_event ]
-[v F510 `*S7 ~T0 @X0 1 t ]
+[v F525 `*S7 ~T0 @X0 1 t ]
 [v _ctx `C*S7 ~T0 @X0 1 r1 ]
-[v _event `E428 ~T0 @X0 1 r2 ]
+[v _event `E433 ~T0 @X0 1 r2 ]
 [f ]
-"71
-[; ;app_sm.c: 71:     status_t ret = STATUS_OK;
+"72
+[; ;app_sm.c: 72:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"72
-[; ;app_sm.c: 72:     if (ctx == ((void*)0)) {
+"73
+[; ;app_sm.c: 73:     if (ctx == ((void*)0)) {
 [e $ ! == _ctx -> -> -> 0 `i `*v `*S7 25  ]
 {
-"73
-[; ;app_sm.c: 73:         ret = STATUS_ERR_NULL_PTR;
-[e = _ret . `E209 1 ]
 "74
-[; ;app_sm.c: 74:     } else if (event == FSM_EVT_NONE) {
+[; ;app_sm.c: 74:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"75
+[; ;app_sm.c: 75:     } else if (event == FSM_EVT_NONE) {
 }
 [e $U 26  ]
 [e :U 25 ]
-[e $ ! == -> _event `ui -> . `E428 0 `ui 27  ]
+[e $ ! == -> _event `ui -> . `E433 0 `ui 27  ]
 {
-"75
-[; ;app_sm.c: 75:         ret = STATUS_OK;
-[e = _ret . `E209 0 ]
 "76
-[; ;app_sm.c: 76:     } else if (ctx->state == FSM_STATE_FAULT) {
+[; ;app_sm.c: 76:         ret = STATUS_OK;
+[e = _ret . `E209 0 ]
+"77
+[; ;app_sm.c: 77:     } else if (ctx->state == FSM_STATE_FAULT) {
 }
 [e $U 28  ]
 [e :U 27 ]
-[e $ ! == -> . *U _ctx 0 `ui -> . `E420 5 `ui 29  ]
-{
-"77
-[; ;app_sm.c: 77:         if (event == FSM_EVT_CLEAR_FAULT) {
-[e $ ! == -> _event `ui -> . `E428 7 `ui 30  ]
+[e $ ! == -> . *U _ctx 0 `ui -> . `E425 5 `ui 29  ]
 {
 "78
-[; ;app_sm.c: 78:             ctx->last_error = STATUS_OK;
-[e = . *U _ctx 3 . `E209 0 ]
+[; ;app_sm.c: 78:         if (event == FSM_EVT_CLEAR_FAULT) {
+[e $ ! == -> _event `ui -> . `E433 7 `ui 30  ]
+{
 "79
-[; ;app_sm.c: 79:             ret = enter_state(ctx, FSM_STATE_IDLE);
-[e = _ret ( _enter_state (2 , _ctx . `E420 0 ]
+[; ;app_sm.c: 79:             ctx->last_error = STATUS_OK;
+[e = . *U _ctx 3 . `E209 0 ]
 "80
-[; ;app_sm.c: 80:         }
+[; ;app_sm.c: 80:             ret = enter_state(ctx, FSM_STATE_IDLE);
+[e = _ret ( _enter_state (2 , _ctx . `E425 0 ]
+"81
+[; ;app_sm.c: 81:         }
 }
 [e :U 30 ]
-"81
-[; ;app_sm.c: 81:     } else {
+"82
+[; ;app_sm.c: 82:     } else {
 }
 [e $U 31  ]
 [e :U 29 ]
 {
-"82
-[; ;app_sm.c: 82:         switch (ctx->state) {
+"83
+[; ;app_sm.c: 83:         switch (ctx->state) {
 [e $U 33  ]
 {
-"83
-[; ;app_sm.c: 83:             case FSM_STATE_IDLE:
-[e :U 34 ]
 "84
-[; ;app_sm.c: 84:                 if ((event == FSM_EVT_BTN1_CYCLE) || (event == FSM_EVT_BTN2_CONFIRM)) {
-[e $ ! || == -> _event `ui -> . `E428 1 `ui == -> _event `ui -> . `E428 2 `ui 35  ]
-{
+[; ;app_sm.c: 84:             case FSM_STATE_IDLE:
+[e :U 34 ]
 "85
-[; ;app_sm.c: 85:                     status_t st = sigbuf_reset(ctx->buf);
+[; ;app_sm.c: 85:                 if ((event == FSM_EVT_BTN1_CYCLE) || (event == FSM_EVT_BTN2_CONFIRM)) {
+[e $ ! || == -> _event `ui -> . `E433 1 `ui == -> _event `ui -> . `E433 2 `ui 35  ]
+{
+"86
+[; ;app_sm.c: 86:                     status_t st = sigbuf_reset(ctx->buf);
 [v _st `E209 ~T0 @X0 1 a ]
 [e = _st ( _sigbuf_reset (1 . *U _ctx 1 ]
-"86
-[; ;app_sm.c: 86:                     if (st != STATUS_OK) {
+"87
+[; ;app_sm.c: 87:                     if (st != STATUS_OK) {
 [e $ ! != -> _st `ui -> . `E209 0 `ui 36  ]
 {
-"87
-[; ;app_sm.c: 87:                         ret = transition_to_fault(ctx, st);
-[e = _ret ( _transition_to_fault (2 , _ctx _st ]
 "88
-[; ;app_sm.c: 88:                     } else {
+[; ;app_sm.c: 88:                         ret = transition_to_fault(ctx, st);
+[e = _ret ( _transition_to_fault (2 , _ctx _st ]
+"89
+[; ;app_sm.c: 89:                     } else {
 }
 [e $U 37  ]
 [e :U 36 ]
 {
-"89
-[; ;app_sm.c: 89:                         ret = enter_state(ctx, FSM_STATE_LOAD_SIGNAL);
-[e = _ret ( _enter_state (2 , _ctx . `E420 1 ]
 "90
-[; ;app_sm.c: 90:                     }
+[; ;app_sm.c: 90:                         ret = enter_state(ctx, FSM_STATE_LOAD_SIGNAL);
+[e = _ret ( _enter_state (2 , _ctx . `E425 1 ]
+"91
+[; ;app_sm.c: 91:                     }
 }
 [e :U 37 ]
-"91
-[; ;app_sm.c: 91:                 }
+"92
+[; ;app_sm.c: 92:                 }
 }
 [e :U 35 ]
-"92
-[; ;app_sm.c: 92:                 break;
-[e $U 32  ]
 "93
-[; ;app_sm.c: 93:             case FSM_STATE_LOAD_SIGNAL:
-[e :U 38 ]
+[; ;app_sm.c: 93:                 break;
+[e $U 32  ]
 "94
-[; ;app_sm.c: 94:                 if (event == FSM_EVT_UART_ERROR) {
-[e $ ! == -> _event `ui -> . `E428 5 `ui 39  ]
-{
+[; ;app_sm.c: 94:             case FSM_STATE_LOAD_SIGNAL:
+[e :U 38 ]
 "95
-[; ;app_sm.c: 95:                     ret = transition_to_fault(ctx, STATUS_ERR_INVALID_ARG);
-[e = _ret ( _transition_to_fault (2 , _ctx . `E209 5 ]
+[; ;app_sm.c: 95:                 if (event == FSM_EVT_UART_ERROR) {
+[e $ ! == -> _event `ui -> . `E433 5 `ui 39  ]
+{
 "96
-[; ;app_sm.c: 96:                 } else if (event == FSM_EVT_UART_END_STREAM) {
+[; ;app_sm.c: 96:                     ret = transition_to_fault(ctx, STATUS_ERR_INVALID_ARG);
+[e = _ret ( _transition_to_fault (2 , _ctx . `E209 5 ]
+"97
+[; ;app_sm.c: 97:                 } else if (event == FSM_EVT_UART_END_STREAM) {
 }
 [e $U 40  ]
 [e :U 39 ]
-[e $ ! == -> _event `ui -> . `E428 4 `ui 41  ]
+[e $ ! == -> _event `ui -> . `E433 4 `ui 41  ]
 {
-"97
-[; ;app_sm.c: 97:                     status_t st = sigbuf_finalize_stage(ctx->buf);
+"98
+[; ;app_sm.c: 98:                     status_t st = sigbuf_finalize_stage(ctx->buf);
 [v _st `E209 ~T0 @X0 1 a ]
 [e = _st ( _sigbuf_finalize_stage (1 . *U _ctx 1 ]
-"98
-[; ;app_sm.c: 98:                     if (st != STATUS_OK) {
+"99
+[; ;app_sm.c: 99:                     if (st != STATUS_OK) {
 [e $ ! != -> _st `ui -> . `E209 0 `ui 42  ]
 {
-"99
-[; ;app_sm.c: 99:                         ret = transition_to_fault(ctx, st);
-[e = _ret ( _transition_to_fault (2 , _ctx _st ]
 "100
-[; ;app_sm.c: 100:                     } else {
+[; ;app_sm.c: 100:                         ret = transition_to_fault(ctx, st);
+[e = _ret ( _transition_to_fault (2 , _ctx _st ]
+"101
+[; ;app_sm.c: 101:                     } else {
 }
 [e $U 43  ]
 [e :U 42 ]
 {
-"101
-[; ;app_sm.c: 101:                         ret = enter_state(ctx, FSM_STATE_SET_PRAG);
-[e = _ret ( _enter_state (2 , _ctx . `E420 2 ]
 "102
-[; ;app_sm.c: 102:                     }
+[; ;app_sm.c: 102:                         ret = enter_state(ctx, FSM_STATE_SET_PRAG);
+[e = _ret ( _enter_state (2 , _ctx . `E425 2 ]
+"103
+[; ;app_sm.c: 103:                     }
 }
 [e :U 43 ]
-"103
-[; ;app_sm.c: 103:                 } else if (event == FSM_EVT_BTN2_CONFIRM) {
+"104
+[; ;app_sm.c: 104:                 } else if (event == FSM_EVT_BTN2_CONFIRM) {
 }
 [e $U 44  ]
 [e :U 41 ]
-[e $ ! == -> _event `ui -> . `E428 2 `ui 45  ]
+[e $ ! == -> _event `ui -> . `E433 2 `ui 45  ]
 {
-"104
-[; ;app_sm.c: 104:                     status_t st = sigbuf_finalize_stage(ctx->buf);
+"105
+[; ;app_sm.c: 105:                     status_t st = sigbuf_finalize_stage(ctx->buf);
 [v _st `E209 ~T0 @X0 1 a ]
 [e = _st ( _sigbuf_finalize_stage (1 . *U _ctx 1 ]
-"105
-[; ;app_sm.c: 105:                     if (st == STATUS_OK) {
+"106
+[; ;app_sm.c: 106:                     if (st == STATUS_OK) {
 [e $ ! == -> _st `ui -> . `E209 0 `ui 46  ]
 {
-"106
-[; ;app_sm.c: 106:                         ret = enter_state(ctx, FSM_STATE_SET_PRAG);
-[e = _ret ( _enter_state (2 , _ctx . `E420 2 ]
 "107
-[; ;app_sm.c: 107:                     } else {
+[; ;app_sm.c: 107:                         ret = enter_state(ctx, FSM_STATE_SET_PRAG);
+[e = _ret ( _enter_state (2 , _ctx . `E425 2 ]
+"108
+[; ;app_sm.c: 108:                     } else {
 }
 [e $U 47  ]
 [e :U 46 ]
 {
-"108
-[; ;app_sm.c: 108:                         ret = transition_to_fault(ctx, st);
-[e = _ret ( _transition_to_fault (2 , _ctx _st ]
 "109
-[; ;app_sm.c: 109:                     }
+[; ;app_sm.c: 109:                         ret = transition_to_fault(ctx, st);
+[e = _ret ( _transition_to_fault (2 , _ctx _st ]
+"110
+[; ;app_sm.c: 110:                     }
 }
 [e :U 47 ]
-"110
-[; ;app_sm.c: 110:                 } else if (event == FSM_EVT_BTN1_CYCLE) {
+"111
+[; ;app_sm.c: 111:                 } else if (event == FSM_EVT_BTN1_CYCLE) {
 }
 [e $U 48  ]
 [e :U 45 ]
-[e $ ! == -> _event `ui -> . `E428 1 `ui 49  ]
-{
-"111
-[; ;app_sm.c: 111:                     if (ctx->buf->imported_done) {
-[e $ ! != -> . *U . *U _ctx 1 2 `i -> 0 `i 50  ]
+[e $ ! == -> _event `ui -> . `E433 1 `ui 49  ]
 {
 "112
-[; ;app_sm.c: 112:                         ret = enter_state(ctx, FSM_STATE_SET_PRAG);
-[e = _ret ( _enter_state (2 , _ctx . `E420 2 ]
+[; ;app_sm.c: 112:                     if (ctx->buf->imported_done) {
+[e $ ! != -> . *U . *U _ctx 1 2 `i -> 0 `i 50  ]
+{
 "113
-[; ;app_sm.c: 113:                     }
+[; ;app_sm.c: 113:                         ret = enter_state(ctx, FSM_STATE_SET_PRAG);
+[e = _ret ( _enter_state (2 , _ctx . `E425 2 ]
+"114
+[; ;app_sm.c: 114:                     }
 }
 [e :U 50 ]
-"114
-[; ;app_sm.c: 114:                 } else {
+"115
+[; ;app_sm.c: 115:                 } else {
 }
 [e $U 51  ]
 [e :U 49 ]
 {
-"116
-[; ;app_sm.c: 116:                 }
+"117
+[; ;app_sm.c: 117:                 }
 }
 [e :U 51 ]
 [e :U 48 ]
 [e :U 44 ]
 [e :U 40 ]
-"117
-[; ;app_sm.c: 117:                 break;
-[e $U 32  ]
 "118
-[; ;app_sm.c: 118:             case FSM_STATE_SET_PRAG:
-[e :U 52 ]
+[; ;app_sm.c: 118:                 break;
+[e $U 32  ]
 "119
-[; ;app_sm.c: 119:                 if (event == FSM_EVT_BTN1_CYCLE) {
-[e $ ! == -> _event `ui -> . `E428 1 `ui 53  ]
-{
+[; ;app_sm.c: 119:             case FSM_STATE_SET_PRAG:
+[e :U 52 ]
 "120
-[; ;app_sm.c: 120:                     threshold_t new_val = 10;
-[v _new_val `s ~T0 @X0 1 a ]
-[e = _new_val -> -> 10 `i `s ]
+[; ;app_sm.c: 120:                 if (event == FSM_EVT_BTN1_CYCLE) {
+[e $ ! == -> _event `ui -> . `E433 1 `ui 53  ]
+{
 "121
-[; ;app_sm.c: 121:                     status_t st = threshold_set(ctx->exported_data, new_val);
+[; ;app_sm.c: 121:                     threshold_t new_val = (ctx->read_threshold!=((void*)0))?ctx->read_threshold():(threshold_t)10;
+[v _new_val `s ~T0 @X0 1 a ]
+[e = _new_val -> ? != . *U _ctx 6 -> -> -> 0 `i `*v `*F533 : -> ( *U . *U _ctx 6 ..  `i -> -> -> 10 `i `s `i `s ]
+"122
+[; ;app_sm.c: 122:                     status_t st = threshold_set(ctx->exported_data, new_val);
 [v _st `E209 ~T0 @X0 1 a ]
 [e = _st ( _threshold_set (2 , . *U _ctx 5 _new_val ]
-"122
-[; ;app_sm.c: 122:                     if (st != STATUS_OK) {
+"123
+[; ;app_sm.c: 123:                     if (st != STATUS_OK) {
 [e $ ! != -> _st `ui -> . `E209 0 `ui 54  ]
 {
-"123
-[; ;app_sm.c: 123:                         ret = transition_to_fault(ctx, st);
-[e = _ret ( _transition_to_fault (2 , _ctx _st ]
 "124
-[; ;app_sm.c: 124:                     }
+[; ;app_sm.c: 124:                         ret = transition_to_fault(ctx, st);
+[e = _ret ( _transition_to_fault (2 , _ctx _st ]
+"125
+[; ;app_sm.c: 125:                     }
 }
 [e :U 54 ]
-"125
-[; ;app_sm.c: 125:                 } else if (event == FSM_EVT_BTN2_CONFIRM) {
+"126
+[; ;app_sm.c: 126:                 } else if (event == FSM_EVT_BTN2_CONFIRM) {
 }
 [e $U 55  ]
 [e :U 53 ]
-[e $ ! == -> _event `ui -> . `E428 2 `ui 56  ]
+[e $ ! == -> _event `ui -> . `E433 2 `ui 56  ]
 {
-"126
-[; ;app_sm.c: 126:                     status_t st = threshold_apply_to_buffer(ctx->exported_data, ctx->buf);
-[v _st `E209 ~T0 @X0 1 a ]
-[e = _st ( _threshold_apply_to_buffer (2 , . *U _ctx 5 . *U _ctx 1 ]
 "127
-[; ;app_sm.c: 127:                     if (st != STATUS_OK) {
-[e $ ! != -> _st `ui -> . `E209 0 `ui 57  ]
-{
+[; ;app_sm.c: 127:                     threshold_t chosen = (ctx->read_threshold!=((void*)0))?ctx->read_threshold():(threshold_t)10;
+[v _chosen `s ~T0 @X0 1 a ]
+[e = _chosen -> ? != . *U _ctx 6 -> -> -> 0 `i `*v `*F538 : -> ( *U . *U _ctx 6 ..  `i -> -> -> 10 `i `s `i `s ]
 "128
-[; ;app_sm.c: 128:                         ret = transition_to_fault(ctx, st);
-[e = _ret ( _transition_to_fault (2 , _ctx _st ]
+[; ;app_sm.c: 128:                     status_t st = threshold_set(ctx->exported_data, chosen);
+[v _st `E209 ~T0 @X0 1 a ]
+[e = _st ( _threshold_set (2 , . *U _ctx 5 _chosen ]
 "129
-[; ;app_sm.c: 129:                     } else {
-}
-[e $U 58  ]
-[e :U 57 ]
+[; ;app_sm.c: 129:                     if(st == STATUS_OK){
+[e $ ! == -> _st `ui -> . `E209 0 `ui 57  ]
 {
 "130
-[; ;app_sm.c: 130:                         ret = enter_state(ctx, FSM_STATE_RETRY_CHOICE);
-[e = _ret ( _enter_state (2 , _ctx . `E420 3 ]
+[; ;app_sm.c: 130:                         status_t st = threshold_apply_to_buffer(ctx->exported_data, ctx->buf);
+[v _st `E209 ~T0 @X0 1 a ]
+[e = _st ( _threshold_apply_to_buffer (2 , . *U _ctx 5 . *U _ctx 1 ]
 "131
 [; ;app_sm.c: 131:                     }
 }
-[e :U 58 ]
+[e :U 57 ]
 "132
-[; ;app_sm.c: 132:                 }
+[; ;app_sm.c: 132:                     if (st != STATUS_OK) {
+[e $ ! != -> _st `ui -> . `E209 0 `ui 58  ]
+{
+"133
+[; ;app_sm.c: 133:                         ret = transition_to_fault(ctx, st);
+[e = _ret ( _transition_to_fault (2 , _ctx _st ]
+"134
+[; ;app_sm.c: 134:                     } else {
+}
+[e $U 59  ]
+[e :U 58 ]
+{
+"135
+[; ;app_sm.c: 135:                         ret = enter_state(ctx, FSM_STATE_RETRY_CHOICE);
+[e = _ret ( _enter_state (2 , _ctx . `E425 3 ]
+"136
+[; ;app_sm.c: 136:                     }
+}
+[e :U 59 ]
+"137
+[; ;app_sm.c: 137:                 }
 }
 [e :U 56 ]
 [e :U 55 ]
-"133
-[; ;app_sm.c: 133:                 break;
-[e $U 32  ]
-"134
-[; ;app_sm.c: 134:             case FSM_STATE_RETRY_CHOICE:
-[e :U 59 ]
-"135
-[; ;app_sm.c: 135:                 if (event == FSM_EVT_BTN1_CYCLE) {
-[e $ ! == -> _event `ui -> . `E428 1 `ui 60  ]
-{
-"136
-[; ;app_sm.c: 136:                     status_t st1;
-[v _st1 `E209 ~T0 @X0 1 a ]
-"137
-[; ;app_sm.c: 137:                     st1 = threshold_reset(ctx->exported_data);
-[e = _st1 ( _threshold_reset (1 . *U _ctx 5 ]
 "138
-[; ;app_sm.c: 138:                     if (st1 != STATUS_OK) {
-[e $ ! != -> _st1 `ui -> . `E209 0 `ui 61  ]
-{
+[; ;app_sm.c: 138:                 break;
+[e $U 32  ]
 "139
-[; ;app_sm.c: 139:                         ret = transition_to_fault(ctx, st1);
-[e = _ret ( _transition_to_fault (2 , _ctx _st1 ]
+[; ;app_sm.c: 139:             case FSM_STATE_RETRY_CHOICE:
+[e :U 60 ]
 "140
-[; ;app_sm.c: 140:                     } else {
-}
-[e $U 62  ]
-[e :U 61 ]
+[; ;app_sm.c: 140:                 if (event == FSM_EVT_BTN1_CYCLE) {
+[e $ ! == -> _event `ui -> . `E433 1 `ui 61  ]
 {
 "141
-[; ;app_sm.c: 141:                         status_t st2;
-[v _st2 `E209 ~T0 @X0 1 a ]
+[; ;app_sm.c: 141:                     status_t st1;
+[v _st1 `E209 ~T0 @X0 1 a ]
 "142
-[; ;app_sm.c: 142:                         st2 = sigbuf_reset(ctx->buf);
-[e = _st2 ( _sigbuf_reset (1 . *U _ctx 1 ]
+[; ;app_sm.c: 142:                     st1 = threshold_reset(ctx->exported_data);
+[e = _st1 ( _threshold_reset (1 . *U _ctx 5 ]
 "143
-[; ;app_sm.c: 143:                         if (st2 != STATUS_OK) {
-[e $ ! != -> _st2 `ui -> . `E209 0 `ui 63  ]
+[; ;app_sm.c: 143:                     if (st1 != STATUS_OK) {
+[e $ ! != -> _st1 `ui -> . `E209 0 `ui 62  ]
 {
 "144
-[; ;app_sm.c: 144:                             ret = transition_to_fault(ctx, st2);
-[e = _ret ( _transition_to_fault (2 , _ctx _st2 ]
+[; ;app_sm.c: 144:                         ret = transition_to_fault(ctx, st1);
+[e = _ret ( _transition_to_fault (2 , _ctx _st1 ]
 "145
-[; ;app_sm.c: 145:                         } else {
+[; ;app_sm.c: 145:                     } else {
 }
-[e $U 64  ]
-[e :U 63 ]
+[e $U 63  ]
+[e :U 62 ]
 {
 "146
-[; ;app_sm.c: 146:                             ret = enter_state(ctx, FSM_STATE_LOAD_SIGNAL);
-[e = _ret ( _enter_state (2 , _ctx . `E420 1 ]
+[; ;app_sm.c: 146:                         status_t st2;
+[v _st2 `E209 ~T0 @X0 1 a ]
 "147
-[; ;app_sm.c: 147:                         }
-}
-[e :U 64 ]
+[; ;app_sm.c: 147:                         st2 = sigbuf_reset(ctx->buf);
+[e = _st2 ( _sigbuf_reset (1 . *U _ctx 1 ]
 "148
-[; ;app_sm.c: 148:                     }
-}
-[e :U 62 ]
+[; ;app_sm.c: 148:                         if (st2 != STATUS_OK) {
+[e $ ! != -> _st2 `ui -> . `E209 0 `ui 64  ]
+{
 "149
-[; ;app_sm.c: 149:                 } else if (event == FSM_EVT_BTN2_CONFIRM) {
+[; ;app_sm.c: 149:                             ret = transition_to_fault(ctx, st2);
+[e = _ret ( _transition_to_fault (2 , _ctx _st2 ]
+"150
+[; ;app_sm.c: 150:                         } else {
 }
 [e $U 65  ]
-[e :U 60 ]
-[e $ ! == -> _event `ui -> . `E428 2 `ui 66  ]
+[e :U 64 ]
 {
-"150
-[; ;app_sm.c: 150:                     ctx->export_requested = 1;
-[e = . *U _ctx 4 -> -> 1 `i `a ]
 "151
-[; ;app_sm.c: 151:                     ret = enter_state(ctx, FSM_STATE_EXPORT_CSV);
-[e = _ret ( _enter_state (2 , _ctx . `E420 4 ]
+[; ;app_sm.c: 151:                             ret = enter_state(ctx, FSM_STATE_LOAD_SIGNAL);
+[e = _ret ( _enter_state (2 , _ctx . `E425 1 ]
 "152
-[; ;app_sm.c: 152:                 }
+[; ;app_sm.c: 152:                         }
 }
-[e :U 66 ]
 [e :U 65 ]
 "153
-[; ;app_sm.c: 153:                 break;
-[e $U 32  ]
-"154
-[; ;app_sm.c: 154:             case FSM_STATE_EXPORT_CSV:
-[e :U 67 ]
-"155
-[; ;app_sm.c: 155:                 if (event == FSM_EVT_EXPORT_DONE) {
-[e $ ! == -> _event `ui -> . `E428 6 `ui 68  ]
-{
-"156
-[; ;app_sm.c: 156:                     ctx->export_requested = 0;
-[e = . *U _ctx 4 -> -> 0 `i `a ]
-"157
-[; ;app_sm.c: 157:                     ret = enter_state(ctx, FSM_STATE_IDLE);
-[e = _ret ( _enter_state (2 , _ctx . `E420 0 ]
-"158
-[; ;app_sm.c: 158:                 }
+[; ;app_sm.c: 153:                     }
 }
-[e :U 68 ]
+[e :U 63 ]
+"154
+[; ;app_sm.c: 154:                 } else if (event == FSM_EVT_BTN2_CONFIRM) {
+}
+[e $U 66  ]
+[e :U 61 ]
+[e $ ! == -> _event `ui -> . `E433 2 `ui 67  ]
+{
+"155
+[; ;app_sm.c: 155:                     ctx->export_requested = 1;
+[e = . *U _ctx 4 -> -> 1 `i `a ]
+"156
+[; ;app_sm.c: 156:                     ret = enter_state(ctx, FSM_STATE_EXPORT_CSV);
+[e = _ret ( _enter_state (2 , _ctx . `E425 4 ]
+"157
+[; ;app_sm.c: 157:                 }
+}
+[e :U 67 ]
+[e :U 66 ]
+"158
+[; ;app_sm.c: 158:                 break;
+[e $U 32  ]
 "159
-[; ;app_sm.c: 159:                 break;
-[e $U 32  ]
+[; ;app_sm.c: 159:             case FSM_STATE_EXPORT_CSV:
+[e :U 68 ]
 "160
-[; ;app_sm.c: 160:             case FSM_STATE_FAULT:
-[e :U 69 ]
+[; ;app_sm.c: 160:                 if (event == FSM_EVT_EXPORT_DONE) {
+[e $ ! == -> _event `ui -> . `E433 6 `ui 69  ]
+{
 "161
-[; ;app_sm.c: 161:             default:
-[e :U 70 ]
+[; ;app_sm.c: 161:                     ctx->export_requested = 0;
+[e = . *U _ctx 4 -> -> 0 `i `a ]
 "162
-[; ;app_sm.c: 162:                 ret = transition_to_fault(ctx, STATUS_ERR_INVALID_STATE);
-[e = _ret ( _transition_to_fault (2 , _ctx . `E209 4 ]
+[; ;app_sm.c: 162:                     ret = enter_state(ctx, FSM_STATE_IDLE);
+[e = _ret ( _enter_state (2 , _ctx . `E425 0 ]
 "163
-[; ;app_sm.c: 163:                 break;
-[e $U 32  ]
+[; ;app_sm.c: 163:                 }
+}
+[e :U 69 ]
 "164
-[; ;app_sm.c: 164:         }
+[; ;app_sm.c: 164:                 break;
+[e $U 32  ]
+"165
+[; ;app_sm.c: 165:             case FSM_STATE_FAULT:
+[e :U 70 ]
+"166
+[; ;app_sm.c: 166:             default:
+[e :U 71 ]
+"167
+[; ;app_sm.c: 167:                 ret = transition_to_fault(ctx, STATUS_ERR_INVALID_STATE);
+[e = _ret ( _transition_to_fault (2 , _ctx . `E209 4 ]
+"168
+[; ;app_sm.c: 168:                 break;
+[e $U 32  ]
+"169
+[; ;app_sm.c: 169:         }
 }
 [e $U 32  ]
 [e :U 33 ]
-[e [\ -> . *U _ctx 0 `ui , $ -> . `E420 0 `ui 34
- , $ -> . `E420 1 `ui 38
- , $ -> . `E420 2 `ui 52
- , $ -> . `E420 3 `ui 59
- , $ -> . `E420 4 `ui 67
- , $ -> . `E420 5 `ui 69
- 70 ]
+[e [\ -> . *U _ctx 0 `ui , $ -> . `E425 0 `ui 34
+ , $ -> . `E425 1 `ui 38
+ , $ -> . `E425 2 `ui 52
+ , $ -> . `E425 3 `ui 60
+ , $ -> . `E425 4 `ui 68
+ , $ -> . `E425 5 `ui 70
+ 71 ]
 [e :U 32 ]
-"165
-[; ;app_sm.c: 165:     }
+"170
+[; ;app_sm.c: 170:     }
 }
 [e :U 31 ]
 [e :U 28 ]
 [e :U 26 ]
-"166
-[; ;app_sm.c: 166:     return ret;
+"171
+[; ;app_sm.c: 171:     return ret;
 [e ) _ret ]
 [e $UE 24  ]
-"167
-[; ;app_sm.c: 167: }
+"172
+[; ;app_sm.c: 172: }
 [e :UE 24 ]
 }
-"169
-[; ;app_sm.c: 169: status_t fsm_get_state(const signal_fsm_ctx_t * const ctx, fsm_state_t * const out_state) {
-[v _fsm_get_state `(E209 ~T0 @X0 1 ef2`C*CS7`C*E420 ]
+"174
+[; ;app_sm.c: 174: status_t fsm_get_state(const signal_fsm_ctx_t * const ctx, fsm_state_t * const out_state) {
+[v _fsm_get_state `(E209 ~T0 @X0 1 ef2`C*CS7`C*E425 ]
 {
 [e :U _fsm_get_state ]
-[v F525 `*CS7 ~T0 @X0 1 t ]
+[v F548 `*CS7 ~T0 @X0 1 t ]
 [v _ctx `C*CS7 ~T0 @X0 1 r1 ]
-[v F527 `*E420 ~T0 @X0 1 t ]
-[v _out_state `C*E420 ~T0 @X0 1 r2 ]
+[v F550 `*E425 ~T0 @X0 1 t ]
+[v _out_state `C*E425 ~T0 @X0 1 r2 ]
 [f ]
-"170
-[; ;app_sm.c: 170:     status_t ret = STATUS_OK;
+"175
+[; ;app_sm.c: 175:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"171
-[; ;app_sm.c: 171:     if ((ctx == ((void*)0)) || (out_state == ((void*)0))) {
-[e $ ! || == _ctx -> -> -> 0 `i `*v `*CS7 == _out_state -> -> -> 0 `i `*v `*E420 72  ]
-{
-"172
-[; ;app_sm.c: 172:         ret = STATUS_ERR_NULL_PTR;
-[e = _ret . `E209 1 ]
-"173
-[; ;app_sm.c: 173:     } else {
-}
-[e $U 73  ]
-[e :U 72 ]
-{
-"174
-[; ;app_sm.c: 174:         *out_state = ctx->state;
-[e = *U _out_state . *U _ctx 0 ]
-"175
-[; ;app_sm.c: 175:     }
-}
-[e :U 73 ]
 "176
-[; ;app_sm.c: 176:     return ret;
-[e ) _ret ]
-[e $UE 71  ]
+[; ;app_sm.c: 176:     if ((ctx == ((void*)0)) || (out_state == ((void*)0))) {
+[e $ ! || == _ctx -> -> -> 0 `i `*v `*CS7 == _out_state -> -> -> 0 `i `*v `*E425 73  ]
+{
 "177
-[; ;app_sm.c: 177: }
-[e :UE 71 ]
+[; ;app_sm.c: 177:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"178
+[; ;app_sm.c: 178:     } else {
 }
+[e $U 74  ]
+[e :U 73 ]
+{
 "179
-[; ;app_sm.c: 179: status_t fsm_consume_export_request(signal_fsm_ctx_t * const ctx, _Bool * const out_requested) {
+[; ;app_sm.c: 179:         *out_state = ctx->state;
+[e = *U _out_state . *U _ctx 0 ]
+"180
+[; ;app_sm.c: 180:     }
+}
+[e :U 74 ]
+"181
+[; ;app_sm.c: 181:     return ret;
+[e ) _ret ]
+[e $UE 72  ]
+"182
+[; ;app_sm.c: 182: }
+[e :UE 72 ]
+}
+"184
+[; ;app_sm.c: 184: status_t fsm_consume_export_request(signal_fsm_ctx_t * const ctx, _Bool * const out_requested) {
 [v _fsm_consume_export_request `(E209 ~T0 @X0 1 ef2`C*S7`C*a ]
 {
 [e :U _fsm_consume_export_request ]
-[v F533 `*S7 ~T0 @X0 1 t ]
+[v F556 `*S7 ~T0 @X0 1 t ]
 [v _ctx `C*S7 ~T0 @X0 1 r1 ]
-[v F535 `*a ~T0 @X0 1 t ]
+[v F558 `*a ~T0 @X0 1 t ]
 [v _out_requested `C*a ~T0 @X0 1 r2 ]
 [f ]
-"180
-[; ;app_sm.c: 180:     status_t ret = STATUS_OK;
+"185
+[; ;app_sm.c: 185:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"181
-[; ;app_sm.c: 181:     if ((ctx == ((void*)0)) || (out_requested == ((void*)0))) {
-[e $ ! || == _ctx -> -> -> 0 `i `*v `*S7 == _out_requested -> -> -> 0 `i `*v `*a 75  ]
-{
-"182
-[; ;app_sm.c: 182:         ret = STATUS_ERR_NULL_PTR;
-[e = _ret . `E209 1 ]
-"183
-[; ;app_sm.c: 183:     } else {
-}
-[e $U 76  ]
-[e :U 75 ]
-{
-"184
-[; ;app_sm.c: 184:         *out_requested = ctx->export_requested;
-[e = *U _out_requested . *U _ctx 4 ]
-"185
-[; ;app_sm.c: 185:         ctx->export_requested = 0;
-[e = . *U _ctx 4 -> -> 0 `i `a ]
 "186
-[; ;app_sm.c: 186:     }
-}
-[e :U 76 ]
+[; ;app_sm.c: 186:     if ((ctx == ((void*)0)) || (out_requested == ((void*)0))) {
+[e $ ! || == _ctx -> -> -> 0 `i `*v `*S7 == _out_requested -> -> -> 0 `i `*v `*a 76  ]
+{
 "187
-[; ;app_sm.c: 187:     return ret;
-[e ) _ret ]
-[e $UE 74  ]
+[; ;app_sm.c: 187:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
 "188
-[; ;app_sm.c: 188: }
-[e :UE 74 ]
+[; ;app_sm.c: 188:     } else {
+}
+[e $U 77  ]
+[e :U 76 ]
+{
+"189
+[; ;app_sm.c: 189:         *out_requested = ctx->export_requested;
+[e = *U _out_requested . *U _ctx 4 ]
+"190
+[; ;app_sm.c: 190:         ctx->export_requested = 0;
+[e = . *U _ctx 4 -> -> 0 `i `a ]
+"191
+[; ;app_sm.c: 191:     }
+}
+[e :U 77 ]
+"192
+[; ;app_sm.c: 192:     return ret;
+[e ) _ret ]
+[e $UE 75  ]
+"193
+[; ;app_sm.c: 193: }
+[e :UE 75 ]
 }

@@ -1,4 +1,5 @@
 #include "uart.h"
+#include "signal_process.h"
 
 static void emit_str(uart_write_str_fn_t write_fn, const char * const s) {
     if ((write_fn != NULL)&&(s != NULL)) {
@@ -166,9 +167,9 @@ status_t uart_parse_line(const char * const line, uart_line_kind_t * const out_k
     return ret;
 }
 
-status_t uart_export_csv(const signal_buffer_t * const buf, uart_write_str_fn_t write_fn) {
+status_t uart_export_csv(const signal_buffer_t * const buf, const data_ctx_t * const proc_ctx, uart_write_str_fn_t write_fn) {
     status_t ret = STATUS_OK;
-    if ((buf == NULL) || (write_fn == NULL)) {
+    if ((buf == NULL) || (write_fn == NULL) || (proc_ctx == NULL)) {
         ret = STATUS_ERR_NULL_PTR;
     } else if ((buf->count == 0U) || (!buf->imported_done)) {
         ret = STATUS_ERR_INVALID_STATE;
@@ -178,9 +179,13 @@ status_t uart_export_csv(const signal_buffer_t * const buf, uart_write_str_fn_t 
         emit_str(write_fn, "\r\n---CSV_START---\r\n");
         while (i < buf->count) {
             sample_t c_val = 0;
-            ret = sigbuf_get_sample(buf, i, &c_val);
-            if (ret != STATUS_OK) {
-                break;
+            if (proc_ctx->threshold_applied) {
+                c_val = proc_ctx->exported_result[i];
+            } else {
+                ret = sigbuf_get_sample(buf, i, &c_val);
+                if (ret != STATUS_OK) {
+                    break;
+                }
             }
             u16_to_dec((uint16_t) i, num_buf, (uint8_t)sizeof (num_buf));
             emit_str(write_fn, num_buf);

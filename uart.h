@@ -3,6 +3,7 @@
 #define	UART_H
 
 #include "signal_buffer.h"
+#include "signal_process.h"
 #define UART_LINE_MAX_LEN (24U)
 
 typedef void(*uart_write_str_fn_t)(const char *str);
@@ -25,7 +26,7 @@ typedef struct{
 status_t uart_rx_init(uart_line_rx_ctx_t*const ctx);
 status_t uart_rx_feed_byte(uart_line_rx_ctx_t*const ctx, uint8_t byte_val, bool * const out_line_ready);
 status_t uart_parse_line(const char * const line, uart_line_kind_t*const out_kind, sample_t *const out_sample);
-status_t uart_export_csv(const signal_buffer_t*const buf, uart_write_str_fn_t write_fn);
+status_t uart_export_csv(const signal_buffer_t*const buf, const data_ctx_t*const proc_ctx, uart_write_str_fn_t write_fn);
 status_t uart_rx_reset_line(uart_line_rx_ctx_t*const ctx);
 
 #endif	

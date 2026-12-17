@@ -14,6 +14,9 @@
 #define BTN_DEBOUNCE_WINDOW_MS (30U)
 #define UART_DEFAULT_SEED      (0xACE1U)
 
+#define POT_THRESHOLD_MIN (0)
+#define POT_THRESHOLD_MAX (50)
+
 #define RX_RING_SIZE (128U)
 static volatile bool g_tick_10ms = false;
 static volatile uint8_t g_rx_ring[RX_RING_SIZE];
@@ -27,7 +30,7 @@ void __interrupt() isr_main(void) {
             RC1STAbits.CREN = 1U;
         }
         uint8_t data = RC1REG;
-        uint8_t next_head = (uint8_t)((g_rx_head + 1U) & (RX_RING_SIZE - 1U));
+        uint8_t next_head = (uint8_t) ((g_rx_head + 1U) & (RX_RING_SIZE - 1U));
         if (next_head != g_rx_tail) {
             g_rx_ring[g_rx_head] = data;
             g_rx_head = next_head;
@@ -40,34 +43,61 @@ void __interrupt() isr_main(void) {
     }
 }
 
-
-
-static void pic18_clock_16mhz_init(void)
-{
+static void pic18_clock_16mhz_init(void) {
 #ifndef HOST_TEST
-    OSCCON1bits.NOSC = 0b110;      
-    OSCCON1bits.NDIV = 0b0000;     
-    OSCFRQbits.HFFRQ = 0b0101;     
-    
-    while (OSCSTATbits.HFOR == 0U) { }
-    while (OSCCON2bits.COSC != 0b110) { }
-    while (OSCCON2bits.CDIV != 0b0000) { }
+    OSCCON1bits.NOSC = 0b110;
+    OSCCON1bits.NDIV = 0b0000;
+    OSCFRQbits.HFFRQ = 0b0101;
+
+    while (OSCSTATbits.HFOR == 0U) {
+    }
+    while (OSCCON2bits.COSC != 0b110) {
+    }
+    while (OSCCON2bits.CDIV != 0b0000) {
+    }
 #endif
 }
 
+static void pic18_adc_ra0_init(void) {
+#ifndef HOST_TEST
+    ANSELAbits.ANSELA0 = 1U;
+    TRISAbits.TRISA0 = 1U;
 
-static void pic18_timer0_10ms_init(void)
-{
+    ADREF = 0x00U;
+    ADCLK = 0x0FU;
+    ADACQ = 10U;
+    ADPCH = 0x00U;
+
+    ADCON0bits.ADFM = 1U;
+    ADCON0bits.ADCS = 0U;
+    ADCON0bits.ADCONT = 0U;
+    ADCON0bits.ADON = 1U;
+#endif
+}
+
+static uint16_t hal_read_pot_raw(void) {
+#ifndef HOST_TEST
+    ADPCH = 0x00U;
+    ADCON0bits.ADGO = 1U;
+    while (ADCON0bits.ADGO != 0U) {
+    }
+    return (uint16_t) (((uint16_t) ADRESH << 8) | (uint16_t) ADRESL);
+#else
+    return 0U;
+#endif
+}
+
+static void pic18_timer0_10ms_init(void) {
 #ifndef HOST_TEST
     T0CON0bits.T0EN = 0U;
-    T0CON0bits.T016BIT = 0U;      
-    T0CON0bits.T0OUTPS = 0b0000;  
-    T0CON1bits.T0CS = 0b010;      
+    T0CON0bits.T016BIT = 0U;
+    T0CON0bits.T0OUTPS = 0b0000;
+    T0CON1bits.T0CS = 0b010;
     T0CON1bits.T0ASYNC = 0U;
-    T0CON1bits.T0CKPS = 0b1000;   
+    T0CON1bits.T0CKPS = 0b1000;
 
     TMR0L = 0x00U;
-    TMR0H = 155U;                 
+    TMR0H = 155U;
 
     PIR0bits.TMR0IF = 0U;
     PIE0bits.TMR0IE = 1U;
@@ -89,10 +119,10 @@ static void pic18_uart1_9600_init(void) {
     RC1STA = 0x00U;
     BAUD1CONbits.BRG16 = 1U;
     TX1STAbits.BRGH = 1U;
-    
+
     SP1BRGH = 0x01U; //baud rate speed
     SP1BRGL = 0x9FU;
-    
+
     TX1STAbits.TXEN = 1U;
     RC1STAbits.CREN = 1U;
     RC1STAbits.SPEN = 1U;
@@ -116,12 +146,13 @@ static void hal_init_peripherials(void) {
 
     ANSELCbits.ANSELC5 = 0U;
     TRISCbits.TRISC5 = 1U;
-    
-    WPUBbits.WPUB4 = 1U; 
-    WPUCbits.WPUC5 = 1U; 
+
+    WPUBbits.WPUB4 = 1U;
+    WPUCbits.WPUC5 = 1U;
     pic18_uart1_9600_init();
     pic18_timer0_10ms_init();
-    
+    pic18_adc_ra0_init();
+
 #endif
 }
 
@@ -177,7 +208,7 @@ static bool hal_uart_try_read_byte(uint8_t * const out_byte) {
         return false;
     }
     *out_byte = g_rx_ring[g_rx_tail];
-    g_rx_tail = (uint8_t)((g_rx_tail + 1U) & (RX_RING_SIZE - 1U));
+    g_rx_tail = (uint8_t) ((g_rx_tail + 1U) & (RX_RING_SIZE - 1U));
     return true;
 }
 
@@ -191,6 +222,12 @@ static void hal_uart_write_char(char c) {
 #endif
 }
 
+static threshold_t hal_read_pot_threshold(void) {
+    uint16_t raw = hal_read_pot_raw();
+    int32_t span = (int32_t) POT_THRESHOLD_MAX - (int32_t) POT_THRESHOLD_MIN;
+    int32_t mapped = (int32_t) POT_THRESHOLD_MIN + (((int32_t) raw * span) / 1023);
+    return (threshold_t) mapped;
+}
 
 static void hal_uart_write_str(const char * s) {
     if (s != NULL) {
@@ -262,7 +299,7 @@ static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx, fsm_sta
                     hal_uart_write_str("\r\n[STATE] LOAD_SIGNAL (Send Data + Enter, then END or S2)\r\n");
                     break;
                 case FSM_STATE_SET_PRAG:
-                    hal_uart_write_str("\r\n[STATE] SET_PRAG (S1= Set the  threshold to 10, S2 = Continue)\r\n");
+                    hal_uart_write_str("\r\n[STATE] SET_PRAG (S1= Set the  threshold via potentiometer, S2 = Continue)\r\n");
                     break;
                 case FSM_STATE_RETRY_CHOICE:
                     hal_uart_write_str("\r\n[STATE] RETRY_CHOICE (S1 = RETRY, S2 = Export CSV)\r\n");
@@ -279,14 +316,88 @@ static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx, fsm_sta
     }
 }
 
+static void log_pot_threshold(threshold_t val) {
+    char buf[12];
+    int32_t v = (int32_t) val;
+    uint8_t pos = 0U;
+    if (v < 0) {
+        buf[pos++] = '-';
+        v = -v;
+    }
+    char rev[10];
+    uint8_t r = 0U;
+    if (v == 0) {
+        rev[r++] = '0';
+    } else {
+        while ((v > 0) && (r < (uint8_t)sizeof (rev))) {
+            rev[r++] = (char) ('0' + (char) (v % 10));
+            v /= 10;
+        }
+    }
+    while (r > 0U) {
+        buf[pos++] = rev[--r];
+    }
+    buf[pos] = '\0';
+    hal_uart_write_str("PRAG=");
+    hal_uart_write_str(buf);
+    hal_uart_write_str("\r\n");
+}
+
+static void pot_live_monitor_tick(const signal_fsm_ctx_t * const fsm_ctx) {
+    static uint8_t div_ticks = 0U;
+    static threshold_t last_printed = (threshold_t) 0;
+    static bool has_printed = false;
+    fsm_state_t st_now;
+    if ((fsm_get_state(fsm_ctx, &st_now) != STATUS_OK) || (st_now != FSM_STATE_SET_PRAG)) {
+        div_ticks = 0U;
+        has_printed = false;
+        return;
+    }
+    div_ticks++;
+    if (div_ticks < 10U) {
+        return;
+    }
+    div_ticks = 0U;
+    threshold_t cur = hal_read_pot_threshold();
+    if ((!has_printed) || (cur != last_printed)) {
+        last_printed = cur;
+        has_printed = true;
+        hal_uart_write_str("\rThresholf = ");
+        char buf[12];
+        int32_t v = (int32_t) cur;
+        uint8_t pos = 0U;
+        if (v < 0) {
+            buf[pos++] = '-';
+            v = -v;
+        }
+        char rev[10];
+        uint8_t r = 0U;
+        if (v == 0) {
+            rev[r++] = '0';
+        } else {
+            while ((v > 0) && (r < (uint8_t)sizeof (rev))) {
+                rev[r++] = (char) ('0' + (char) (v % 10));
+                v /= 10;
+            }
+        }
+        while (r > 0U) {
+            buf[pos++] = rev[--r];
+        }
+        buf[pos] = '\0';
+        hal_uart_write_str(buf);
+        hal_uart_write_str("    ");
+    }
+}
+
 int main(void) {
-   static signal_buffer_t sig_buf;
-   static data_ctx_t proc_ctx;
-   static led_ctx_t led_ctx;
-   static btn_debounce_ctx_t btn1_ctx;
-   static btn_debounce_ctx_t btn2_ctx;
-   static signal_fsm_ctx_t fsm_ctx;
-   static uart_line_rx_ctx_t rx_ctx;
+    static signal_buffer_t sig_buf;
+    static data_ctx_t proc_ctx;
+    static led_ctx_t led_ctx;
+    static btn_debounce_ctx_t btn1_ctx;
+    static btn_debounce_ctx_t btn2_ctx;
+    static signal_fsm_ctx_t fsm_ctx;
+    static uart_line_rx_ctx_t rx_ctx;
+    //static pot_read_fn_t pot_fn;
 
     hal_init_peripherials();
     //LATAbits.LATA4 = 1U;
@@ -304,24 +415,24 @@ int main(void) {
     if (btn_init(&btn2_ctx, hal_read_btn2_pressed, 30U) != STATUS_OK) {
         init_ok = false;
     }
-    if (led_init(&led_ctx, hal_write_step_led, hal_write_fault_led,1U) != STATUS_OK) {
+    if (led_init(&led_ctx, hal_write_step_led, hal_write_fault_led, 1U) != STATUS_OK) {
         init_ok = false;
     }
     if (uart_rx_init(&rx_ctx) != STATUS_OK) {
         init_ok = false;
     }
-    if (fsm_init(&fsm_ctx, &sig_buf, &led_ctx, &proc_ctx) != STATUS_OK) {
+    if (fsm_init(&fsm_ctx, &sig_buf, &led_ctx, &proc_ctx, hal_read_pot_threshold) != STATUS_OK) {
         init_ok = false;
     }
-    
-    fsm_state_t prev_state = (fsm_state_t)255; 
-    
+
+    fsm_state_t prev_state = (fsm_state_t) 255;
+
     if (!init_ok) {
         led_set_fault(&led_ctx, true);
     }
-    
+
     hal_uart_write_str("READY: S1=Next/Cycle, S2=Confirm, UART: <sample>|END|ERR|CLR\r\n");
-    
+
     while (1) {
         uint8_t rx_byte = 0U;
         while (hal_uart_try_read_byte(&rx_byte)) {
@@ -342,6 +453,10 @@ int main(void) {
             if (btn_update(&btn1_ctx, MAIN_LOOP_TICK_MS, &evt1) == STATUS_OK) {
                 if (evt1 == BTN_EVT_PRESSED) {
                     (void) fsm_handle_event(&fsm_ctx, FSM_EVT_BTN1_CYCLE);
+                    fsm_state_t st_now;
+                    if ((fsm_get_state(&fsm_ctx, &st_now) == STATUS_OK) && (st_now == FSM_STATE_SET_PRAG)) {
+                        log_pot_threshold(hal_read_pot_threshold());
+                    }
                 }
             }
             if (btn_update(&btn2_ctx, MAIN_LOOP_TICK_MS, &evt2) == STATUS_OK) {
@@ -350,11 +465,12 @@ int main(void) {
                 }
             }
             (void) led_tick(&led_ctx, MAIN_LOOP_TICK_MS);
+            pot_live_monitor_tick(&fsm_ctx);
         }
 
         bool export_now = false;
         if ((fsm_consume_export_request(&fsm_ctx, &export_now) == STATUS_OK) && export_now) {
-            if (uart_export_csv(&sig_buf, hal_uart_write_str) == STATUS_OK) {
+            if (uart_export_csv(&sig_buf,&proc_ctx, hal_uart_write_str) == STATUS_OK) {
                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_EXPORT_DONE);
             } else {
                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_UART_ERROR);

@@ -320,6 +320,7 @@ status_t threshold_read_current(const data_ctx_t * const ctx, threshold_t * cons
 
 
 
+
 typedef void(*uart_write_str_fn_t)(const char *str);
 
 typedef enum {
@@ -340,9 +341,12 @@ typedef struct{
 status_t uart_rx_init(uart_line_rx_ctx_t*const ctx);
 status_t uart_rx_feed_byte(uart_line_rx_ctx_t*const ctx, uint8_t byte_val, _Bool * const out_line_ready);
 status_t uart_parse_line(const char * const line, uart_line_kind_t*const out_kind, sample_t *const out_sample);
-status_t uart_export_csv(const signal_buffer_t*const buf, uart_write_str_fn_t write_fn);
+status_t uart_export_csv(const signal_buffer_t*const buf, const data_ctx_t*const proc_ctx, uart_write_str_fn_t write_fn);
 status_t uart_rx_reset_line(uart_line_rx_ctx_t*const ctx);
 # 10 "./app_sm.h" 2
+
+typedef threshold_t (*pot_read_fn_t)(void);
+
 
 typedef enum {
     FSM_STATE_IDLE = 0U,
@@ -371,9 +375,10 @@ typedef struct {
     status_t last_error;
     _Bool export_requested;
     data_ctx_t* exported_data;
+    pot_read_fn_t read_threshold;
 } signal_fsm_ctx_t;
 
-status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t*const proc_ctx);
+status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t*const proc_ctx,pot_read_fn_t pot_fn );
 status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event);
 status_t fsm_get_state(const signal_fsm_ctx_t * const ctx, fsm_state_t * const out_state);
 status_t fsm_consume_export_request(signal_fsm_ctx_t * const ctx, _Bool*const out_requested);
@@ -431,7 +436,7 @@ static status_t transition_to_fault(signal_fsm_ctx_t * const ctx, status_t err_c
     return enter_state(ctx, FSM_STATE_FAULT);
 }
 
-status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t * const proc_ctx) {
+status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t * const proc_ctx,pot_read_fn_t pot_fn) {
     status_t ret = STATUS_OK;
     if ((ctx == ((void*)0)) || (buf == ((void*)0)) || (proc_ctx == ((void*)0)) || (led == ((void*)0))) {
         ret = STATUS_ERR_NULL_PTR;
@@ -441,6 +446,7 @@ status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led
         ctx->exported_data = proc_ctx;
         ctx->export_requested = 0;
         ctx->led = led;
+        ctx->read_threshold = pot_fn;
         ret = enter_state(ctx, FSM_STATE_IDLE);
     }
     return ret;
@@ -496,13 +502,17 @@ status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event) {
                 break;
             case FSM_STATE_SET_PRAG:
                 if (event == FSM_EVT_BTN1_CYCLE) {
-                    threshold_t new_val = 10;
+                    threshold_t new_val = (ctx->read_threshold!=((void*)0))?ctx->read_threshold():(threshold_t)10;
                     status_t st = threshold_set(ctx->exported_data, new_val);
                     if (st != STATUS_OK) {
                         ret = transition_to_fault(ctx, st);
                     }
                 } else if (event == FSM_EVT_BTN2_CONFIRM) {
-                    status_t st = threshold_apply_to_buffer(ctx->exported_data, ctx->buf);
+                    threshold_t chosen = (ctx->read_threshold!=((void*)0))?ctx->read_threshold():(threshold_t)10;
+                    status_t st = threshold_set(ctx->exported_data, chosen);
+                    if(st == STATUS_OK){
+                        status_t st = threshold_apply_to_buffer(ctx->exported_data, ctx->buf);
+                    }
                     if (st != STATUS_OK) {
                         ret = transition_to_fault(ctx, st);
                     } else {

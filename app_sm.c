@@ -52,7 +52,7 @@ static status_t transition_to_fault(signal_fsm_ctx_t * const ctx, status_t err_c
     return enter_state(ctx, FSM_STATE_FAULT);
 }
 
-status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t * const proc_ctx) {
+status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t * const proc_ctx,pot_read_fn_t  pot_fn) {
     status_t ret = STATUS_OK;
     if ((ctx == NULL) || (buf == NULL) || (proc_ctx == NULL) || (led == NULL)) {
         ret = STATUS_ERR_NULL_PTR;
@@ -62,6 +62,7 @@ status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led
         ctx->exported_data = proc_ctx;
         ctx->export_requested = false;
         ctx->led = led;
+        ctx->read_threshold = pot_fn;
         ret = enter_state(ctx, FSM_STATE_IDLE);
     }
     return ret;
@@ -117,13 +118,17 @@ status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event) {
                 break;
             case FSM_STATE_SET_PRAG:
                 if (event == FSM_EVT_BTN1_CYCLE) {
-                    threshold_t new_val = 10;
+                    threshold_t new_val = (ctx->read_threshold!=NULL)?ctx->read_threshold():(threshold_t)10;
                     status_t st = threshold_set(ctx->exported_data, new_val); //pot_value or button_value - > to be implemented
                     if (st != STATUS_OK) {
                         ret = transition_to_fault(ctx, st);
                     }
                 } else if (event == FSM_EVT_BTN2_CONFIRM) {
-                    status_t st = threshold_apply_to_buffer(ctx->exported_data, ctx->buf);
+                    threshold_t chosen = (ctx->read_threshold!=NULL)?ctx->read_threshold():(threshold_t)10;
+                    status_t st = threshold_set(ctx->exported_data, chosen);
+                    if(st == STATUS_OK){
+                        status_t st = threshold_apply_to_buffer(ctx->exported_data, ctx->buf);
+                    }
                     if (st != STATUS_OK) {
                         ret = transition_to_fault(ctx, st);
                     } else {
