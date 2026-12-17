@@ -1,0 +1,366 @@
+#include "app_sm.h"
+#include "button.h"
+#include "led.h"
+#include "signal_buffer.h"
+#include "signal_process.h"
+#include "type.h"
+#include "uart.h"
+//BAUD RATE 9600 8N1
+#ifndef HOST_TEST
+#include <xc.h>
+#endif
+
+#define MAIN_LOOP_TICK_MS      (10U)
+#define BTN_DEBOUNCE_WINDOW_MS (30U)
+#define UART_DEFAULT_SEED      (0xACE1U)
+
+#define RX_RING_SIZE (128U)
+static volatile bool g_tick_10ms = false;
+static volatile uint8_t g_rx_ring[RX_RING_SIZE];
+static volatile uint8_t g_rx_head = 0U;
+static volatile uint8_t g_rx_tail = 0U;
+
+void __interrupt() isr_main(void) {
+    if ((PIE3bits.RC1IE != 0U) && (PIR3bits.RC1IF != 0U)) {
+        if (RC1STAbits.OERR != 0U) {
+            RC1STAbits.CREN = 0U;
+            RC1STAbits.CREN = 1U;
+        }
+        uint8_t data = RC1REG;
+        uint8_t next_head = (uint8_t)((g_rx_head + 1U) & (RX_RING_SIZE - 1U));
+        if (next_head != g_rx_tail) {
+            g_rx_ring[g_rx_head] = data;
+            g_rx_head = next_head;
+        }
+    }
+
+    if ((PIE0bits.TMR0IE != 0U) && (PIR0bits.TMR0IF != 0U)) {
+        PIR0bits.TMR0IF = 0U;
+        g_tick_10ms = true;
+    }
+}
+
+
+
+static void pic18_clock_16mhz_init(void)
+{
+#ifndef HOST_TEST
+    OSCCON1bits.NOSC = 0b110;      
+    OSCCON1bits.NDIV = 0b0000;     
+    OSCFRQbits.HFFRQ = 0b0101;     
+    
+    while (OSCSTATbits.HFOR == 0U) { }
+    while (OSCCON2bits.COSC != 0b110) { }
+    while (OSCCON2bits.CDIV != 0b0000) { }
+#endif
+}
+
+
+static void pic18_timer0_10ms_init(void)
+{
+#ifndef HOST_TEST
+    T0CON0bits.T0EN = 0U;
+    T0CON0bits.T016BIT = 0U;      
+    T0CON0bits.T0OUTPS = 0b0000;  
+    T0CON1bits.T0CS = 0b010;      
+    T0CON1bits.T0ASYNC = 0U;
+    T0CON1bits.T0CKPS = 0b1000;   
+
+    TMR0L = 0x00U;
+    TMR0H = 155U;                 
+
+    PIR0bits.TMR0IF = 0U;
+    PIE0bits.TMR0IE = 1U;
+    INTCONbits.PEIE = 1U;
+    INTCONbits.GIE = 1U;
+    T0CON0bits.T0EN = 1U;
+#endif
+}
+
+static void pic18_uart1_9600_init(void) {
+#ifndef HOST_TEST
+    ANSELCbits.ANSELC6 = 0U;
+    ANSELCbits.ANSELC7 = 0U;
+    TRISCbits.TRISC6 = 0U;
+    TRISCbits.TRISC7 = 1U;
+    RX1PPS = 0x17U;
+    RC6PPS = 0x09U;
+    TX1STA = 0x00U;
+    RC1STA = 0x00U;
+    BAUD1CONbits.BRG16 = 1U;
+    TX1STAbits.BRGH = 1U;
+    
+    SP1BRGH = 0x01U; //baud rate speed
+    SP1BRGL = 0x9FU;
+    
+    TX1STAbits.TXEN = 1U;
+    RC1STAbits.CREN = 1U;
+    RC1STAbits.SPEN = 1U;
+    PIE3bits.RC1IE = 1U;
+
+#endif
+}
+
+static void hal_init_peripherials(void) {
+#ifndef HOST_TEST
+    pic18_clock_16mhz_init();
+    ANSELAbits.ANSELA4 = 0U;
+    ANSELAbits.ANSELA5 = 0U;
+    TRISAbits.TRISA4 = 0U;
+    TRISAbits.TRISA5 = 0U;
+    LATAbits.LATA4 = 0U;
+    LATAbits.LATA5 = 0U;
+
+    ANSELBbits.ANSELB4 = 0U;
+    TRISBbits.TRISB4 = 1U;
+
+    ANSELCbits.ANSELC5 = 0U;
+    TRISCbits.TRISC5 = 1U;
+    
+    WPUBbits.WPUB4 = 1U; 
+    WPUCbits.WPUC5 = 1U; 
+    pic18_uart1_9600_init();
+    pic18_timer0_10ms_init();
+    
+#endif
+}
+
+static bool hal_consume_10ms_tick(void) {
+#ifndef HOST_TEST
+    bool fired = false;
+    PIE0bits.TMR0IE = 0U;
+    if (g_tick_10ms) {
+        g_tick_10ms = false;
+        fired = true;
+    }
+    PIE0bits.TMR0IE = 1U;
+    return fired;
+#else
+    return false;
+#endif
+}
+
+static void hal_write_step_led(bool state) {
+#ifndef HOST_TEST
+    LATAbits.LATA4 = state ? 1U : 0U;
+#else
+    (void) state;
+#endif
+}
+
+static void hal_write_fault_led(bool state) {
+#ifndef HOST_TEST
+    LATAbits.LATA5 = state ? 1U : 0U;
+#else
+    (void) state;
+#endif
+}
+
+static bool hal_read_btn1_pressed(void) {
+#ifndef HOST_TEST
+    return (PORTBbits.RB4 == 0U);
+#else
+    return false;
+#endif
+}
+
+static bool hal_read_btn2_pressed(void) {
+#ifndef HOST_TEST
+    return (PORTCbits.RC5 == 0U);
+#else
+    return false;
+#endif
+}
+
+static bool hal_uart_try_read_byte(uint8_t * const out_byte) {
+    if ((out_byte == NULL) || (g_rx_head == g_rx_tail)) {
+        return false;
+    }
+    *out_byte = g_rx_ring[g_rx_tail];
+    g_rx_tail = (uint8_t)((g_rx_tail + 1U) & (RX_RING_SIZE - 1U));
+    return true;
+}
+
+static void hal_uart_write_char(char c) {
+#ifndef HOST_TEST
+    while (PIR3bits.TX1IF == 0U) {
+    }
+    TX1REG = (uint8_t) c;
+#else
+    (void) c;
+#endif
+}
+
+
+static void hal_uart_write_str(const char * s) {
+    if (s != NULL) {
+        size_t i = 0U;
+        while (s[i] != '\0') {
+            hal_uart_write_char(s[i]);
+            i++;
+        }
+    }
+}
+
+static void process_uart_line(signal_fsm_ctx_t * const fsm_ctx, uart_line_rx_ctx_t * const rx_ctx) {
+    if ((fsm_ctx != NULL)&&(rx_ctx != NULL)) {
+        if (rx_ctx->overflow_flag) {
+            (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
+            (void) uart_rx_reset_line(rx_ctx);
+        } else {
+            uart_line_kind_t kind = UART_LINE_EMPTY;
+            sample_t parsed_sample = 0;
+            status_t st = uart_parse_line(rx_ctx->line_buf, &kind, &parsed_sample);
+            if (st != STATUS_OK) {
+                (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
+            } else {
+                switch (kind) {
+                    case UART_LINE_EMPTY:
+                        break;
+                    case UART_LINE_SAMPLE:
+                        if (fsm_ctx->state == FSM_STATE_LOAD_SIGNAL) {
+                            status_t app_st = sigbuf_append_data(fsm_ctx->buf, parsed_sample);
+                            if (app_st != STATUS_OK) {
+                                (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
+                            } else {
+                                hal_uart_write_str("OK_SAMPLE\r\n");
+                            }
+                        }
+                        break;
+                    case UART_LINE_END_STREAM:
+                        (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_END_STREAM);
+                        hal_uart_write_str("STREAM_END\r\n");
+                        break;
+                    case UART_LINE_SIM_ERROR:
+                        (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
+                        hal_uart_write_str("FAULT_INJECTED\r\n");
+                        break;
+                    case UART_LINE_CLEAR_FAULT:
+                        (void) fsm_handle_event(fsm_ctx, FSM_EVT_CLEAR_FAULT);
+                        break;
+                    case UART_LINE_INVALID:
+                    default:
+                        (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
+                        break;
+                }
+            }
+            (void) uart_rx_reset_line(rx_ctx);
+        }
+    }
+}
+
+static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx, fsm_state_t * const last_state) {
+    fsm_state_t current_state;
+    if (fsm_get_state(fsm_ctx, &current_state) == STATUS_OK) {
+        if (current_state != *last_state) {
+            *last_state = current_state;
+            switch (current_state) {
+                case FSM_STATE_IDLE:
+                    hal_uart_write_str("\r\n[STATE] IDLE (Press S1/S2 to start)\r\n");
+                    break;
+                case FSM_STATE_LOAD_SIGNAL:
+                    hal_uart_write_str("\r\n[STATE] LOAD_SIGNAL (Send Data + Enter, then END or S2)\r\n");
+                    break;
+                case FSM_STATE_SET_PRAG:
+                    hal_uart_write_str("\r\n[STATE] SET_PRAG (S1= Set the  threshold to 10, S2 = Continue)\r\n");
+                    break;
+                case FSM_STATE_RETRY_CHOICE:
+                    hal_uart_write_str("\r\n[STATE] RETRY_CHOICE (S1 = RETRY, S2 = Export CSV)\r\n");
+                    break;
+                case FSM_STATE_EXPORT_CSV:
+                    hal_uart_write_str("\r\n[STATE] EXPORT_CSV \r\n");
+                    break;
+                case FSM_STATE_FAULT:
+                default:
+                    hal_uart_write_str("\r\n[STATE] FAULT! (Type CLR for reset)\r\n");
+                    break;
+            }
+        }
+    }
+}
+
+int main(void) {
+   static signal_buffer_t sig_buf;
+   static data_ctx_t proc_ctx;
+   static led_ctx_t led_ctx;
+   static btn_debounce_ctx_t btn1_ctx;
+   static btn_debounce_ctx_t btn2_ctx;
+   static signal_fsm_ctx_t fsm_ctx;
+   static uart_line_rx_ctx_t rx_ctx;
+
+    hal_init_peripherials();
+    //LATAbits.LATA4 = 1U;
+
+    bool init_ok = true;
+    if (sigbuf_init(&sig_buf) != STATUS_OK) {
+        init_ok = false;
+    }
+    if (threshold_init(&proc_ctx) != STATUS_OK) {
+        init_ok = false;
+    }
+    if (btn_init(&btn1_ctx, hal_read_btn1_pressed, 30U) != STATUS_OK) {
+        init_ok = false;
+    }
+    if (btn_init(&btn2_ctx, hal_read_btn2_pressed, 30U) != STATUS_OK) {
+        init_ok = false;
+    }
+    if (led_init(&led_ctx, hal_write_step_led, hal_write_fault_led,1U) != STATUS_OK) {
+        init_ok = false;
+    }
+    if (uart_rx_init(&rx_ctx) != STATUS_OK) {
+        init_ok = false;
+    }
+    if (fsm_init(&fsm_ctx, &sig_buf, &led_ctx, &proc_ctx) != STATUS_OK) {
+        init_ok = false;
+    }
+    
+    fsm_state_t prev_state = (fsm_state_t)255; 
+    
+    if (!init_ok) {
+        led_set_fault(&led_ctx, true);
+    }
+    
+    hal_uart_write_str("READY: S1=Next/Cycle, S2=Confirm, UART: <sample>|END|ERR|CLR\r\n");
+    
+    while (1) {
+        uint8_t rx_byte = 0U;
+        while (hal_uart_try_read_byte(&rx_byte)) {
+            bool line_ready = false;
+            if (uart_rx_feed_byte(&rx_ctx, rx_byte, &line_ready) == STATUS_OK) {
+                if (line_ready) {
+                    process_uart_line(&fsm_ctx, &rx_ctx);
+                }
+            } else {
+                (void) fsm_handle_event(&fsm_ctx, FSM_EVT_UART_ERROR);
+            }
+        }
+
+        if (hal_consume_10ms_tick()) {
+            btn_event_t evt1 = BTN_EVT_NONE;
+            btn_event_t evt2 = BTN_EVT_NONE;
+
+            if (btn_update(&btn1_ctx, MAIN_LOOP_TICK_MS, &evt1) == STATUS_OK) {
+                if (evt1 == BTN_EVT_PRESSED) {
+                    (void) fsm_handle_event(&fsm_ctx, FSM_EVT_BTN1_CYCLE);
+                }
+            }
+            if (btn_update(&btn2_ctx, MAIN_LOOP_TICK_MS, &evt2) == STATUS_OK) {
+                if (evt2 == BTN_EVT_PRESSED) {
+                    (void) fsm_handle_event(&fsm_ctx, FSM_EVT_BTN2_CONFIRM);
+                }
+            }
+            (void) led_tick(&led_ctx, MAIN_LOOP_TICK_MS);
+        }
+
+        bool export_now = false;
+        if ((fsm_consume_export_request(&fsm_ctx, &export_now) == STATUS_OK) && export_now) {
+            if (uart_export_csv(&sig_buf, hal_uart_write_str) == STATUS_OK) {
+                (void) fsm_handle_event(&fsm_ctx, FSM_EVT_EXPORT_DONE);
+            } else {
+                (void) fsm_handle_event(&fsm_ctx, FSM_EVT_UART_ERROR);
+            }
+        }
+        log_fsm_state_change(&fsm_ctx, &prev_state);
+    }
+    return 0;
+}
