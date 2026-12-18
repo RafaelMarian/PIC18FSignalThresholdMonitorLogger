@@ -400,26 +400,40 @@ static void log_pot_threshold(threshold_t val) {
     hal_uart_write_str("\r\n");
 }
 
-static void pot_live_monitor_tick(const signal_fsm_ctx_t * const fsm_ctx) {
+static void pot_live_monitor_tick(const signal_fsm_ctx_t * const fsm_ctx,
+                                  const data_ctx_t * const proc_ctx) {
     static uint8_t div_ticks = 0U;
     static threshold_t last_printed = (threshold_t) 0;
+    static uint8_t last_step = 255U;
     static bool has_printed = false;
+
     fsm_state_t st_now;
     if ((fsm_get_state(fsm_ctx, &st_now) != STATUS_OK) || (st_now != FSM_STATE_SET_PRAG)) {
         div_ticks = 0U;
         has_printed = false;
+        last_step = 255U;
         return;
     }
+
     div_ticks++;
     if (div_ticks < 10U) {
         return;
     }
     div_ticks = 0U;
-    threshold_t cur = hal_read_pot_threshold();
-    if ((!has_printed) || (cur != last_printed)) {
+
+    uint8_t step = proc_ctx->prag_step;
+    threshold_t mag = hal_read_pot_threshold();
+    threshold_t cur = (step == 0U) ? mag : (threshold_t) (-(int32_t) mag);
+
+    if ((!has_printed) || (cur != last_printed) || (step != last_step)) {
+        if (has_printed && (step != last_step)) {
+            hal_uart_write_str("\r\n");
+        }
         last_printed = cur;
+        last_step = step;
         has_printed = true;
-        hal_uart_write_str("\rThresholf = ");
+
+        hal_uart_write_str((step == 0U) ? "\rPRAG_POS = " : "\rPRAG_NEG = ");
         char buf[12];
         int32_t v = (int32_t) cur;
         uint8_t pos = 0U;
@@ -432,7 +446,7 @@ static void pot_live_monitor_tick(const signal_fsm_ctx_t * const fsm_ctx) {
         if (v == 0) {
             rev[r++] = '0';
         } else {
-            while ((v > 0) && (r < (uint8_t)sizeof (rev))) {
+            while ((v > 0) && (r < (uint8_t) sizeof (rev))) {
                 rev[r++] = (char) ('0' + (char) (v % 10));
                 v /= 10;
             }
@@ -457,10 +471,8 @@ int main(void) {
     static uart_line_rx_ctx_t rx_ctx;
     static noise_ctx_t noise_ctx;
     static filter_ctx_t filter_ctx;
-    //static pot_read_fn_t pot_fn;
 
     hal_init_peripherials();
-    //LATAbits.LATA4 = 1U;
 
     bool init_ok = true;
     if (sigbuf_init(&sig_buf) != STATUS_OK) {
@@ -522,7 +534,9 @@ int main(void) {
                     fsm_state_t st_now;
                     if (fsm_get_state(&fsm_ctx, &st_now) == STATUS_OK) {
                         if (st_now == FSM_STATE_SET_PRAG) {
-                            log_pot_threshold(hal_read_pot_threshold());
+                            threshold_t mag = hal_read_pot_threshold();
+                            threshold_t signed_val = (proc_ctx.prag_step == 0U) ? mag : (threshold_t) (-(int32_t) mag);
+                            log_pot_threshold(signed_val);
                         } else if (st_now == FSM_STATE_ADD_NOISE) {
                             log_noise_level(&noise_ctx);
                         } else if (st_now == FSM_STATE_FILTER_SIGNAL) {
@@ -537,7 +551,7 @@ int main(void) {
                 }
             }
             (void) led_tick(&led_ctx, MAIN_LOOP_TICK_MS);
-            pot_live_monitor_tick(&fsm_ctx);
+            pot_live_monitor_tick(&fsm_ctx, &proc_ctx);
         }
 
         bool export_now = false;

@@ -308,16 +308,19 @@ status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample);
 
 typedef struct {
     _Bool threshold_applied;
-    threshold_t prag;
+    threshold_t prag_pos;
+    threshold_t prag_neg;
+    uint8_t prag_step;
     sample_t exported_result[(256U)];
 } data_ctx_t;
 
 status_t threshold_init(data_ctx_t * const ctx);
 status_t threshold_apply_to_buffer(data_ctx_t * const ctx, signal_buffer_t * const buf);
-
 status_t threshold_reset(data_ctx_t * const ctx);
-status_t threshold_set(data_ctx_t * const ctx, threshold_t new_prag);
-status_t threshold_read_current(const data_ctx_t * const ctx, threshold_t * const out_prag);
+status_t threshold_set_pos(data_ctx_t * const ctx, threshold_t new_pos);
+status_t threshold_set_neg(data_ctx_t * const ctx, threshold_t new_neg);
+status_t threshold_read_current_pos(const data_ctx_t * const ctx, threshold_t * const out_prag);
+status_t threshold_read_current_neg(const data_ctx_t * const ctx, threshold_t * const out_prag);
 # 9 "./app_sm.h" 2
 # 1 "./uart.h" 1
 
@@ -22827,26 +22830,40 @@ static void log_pot_threshold(threshold_t val) {
     hal_uart_write_str("\r\n");
 }
 
-static void pot_live_monitor_tick(const signal_fsm_ctx_t * const fsm_ctx) {
+static void pot_live_monitor_tick(const signal_fsm_ctx_t * const fsm_ctx,
+                                  const data_ctx_t * const proc_ctx) {
     static uint8_t div_ticks = 0U;
     static threshold_t last_printed = (threshold_t) 0;
+    static uint8_t last_step = 255U;
     static _Bool has_printed = 0;
+
     fsm_state_t st_now;
     if ((fsm_get_state(fsm_ctx, &st_now) != STATUS_OK) || (st_now != FSM_STATE_SET_PRAG)) {
         div_ticks = 0U;
         has_printed = 0;
+        last_step = 255U;
         return;
     }
+
     div_ticks++;
     if (div_ticks < 10U) {
         return;
     }
     div_ticks = 0U;
-    threshold_t cur = hal_read_pot_threshold();
-    if ((!has_printed) || (cur != last_printed)) {
+
+    uint8_t step = proc_ctx->prag_step;
+    threshold_t mag = hal_read_pot_threshold();
+    threshold_t cur = (step == 0U) ? mag : (threshold_t) (-(int32_t) mag);
+
+    if ((!has_printed) || (cur != last_printed) || (step != last_step)) {
+        if (has_printed && (step != last_step)) {
+            hal_uart_write_str("\r\n");
+        }
         last_printed = cur;
+        last_step = step;
         has_printed = 1;
-        hal_uart_write_str("\rThresholf = ");
+
+        hal_uart_write_str((step == 0U) ? "\rPRAG_POS = " : "\rPRAG_NEG = ");
         char buf[12];
         int32_t v = (int32_t) cur;
         uint8_t pos = 0U;
@@ -22859,7 +22876,7 @@ static void pot_live_monitor_tick(const signal_fsm_ctx_t * const fsm_ctx) {
         if (v == 0) {
             rev[r++] = '0';
         } else {
-            while ((v > 0) && (r < (uint8_t)sizeof (rev))) {
+            while ((v > 0) && (r < (uint8_t) sizeof (rev))) {
                 rev[r++] = (char) ('0' + (char) (v % 10));
                 v /= 10;
             }
@@ -22885,9 +22902,7 @@ int main(void) {
     static noise_ctx_t noise_ctx;
     static filter_ctx_t filter_ctx;
 
-
     hal_init_peripherials();
-
 
     _Bool init_ok = 1;
     if (sigbuf_init(&sig_buf) != STATUS_OK) {
@@ -22949,7 +22964,9 @@ int main(void) {
                     fsm_state_t st_now;
                     if (fsm_get_state(&fsm_ctx, &st_now) == STATUS_OK) {
                         if (st_now == FSM_STATE_SET_PRAG) {
-                            log_pot_threshold(hal_read_pot_threshold());
+                            threshold_t mag = hal_read_pot_threshold();
+                            threshold_t signed_val = (proc_ctx.prag_step == 0U) ? mag : (threshold_t) (-(int32_t) mag);
+                            log_pot_threshold(signed_val);
                         } else if (st_now == FSM_STATE_ADD_NOISE) {
                             log_noise_level(&noise_ctx);
                         } else if (st_now == FSM_STATE_FILTER_SIGNAL) {
@@ -22964,7 +22981,7 @@ int main(void) {
                 }
             }
             (void) led_tick(&led_ctx, (10U));
-            pot_live_monitor_tick(&fsm_ctx);
+            pot_live_monitor_tick(&fsm_ctx, &proc_ctx);
         }
 
         _Bool export_now = 0;

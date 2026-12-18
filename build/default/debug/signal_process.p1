@@ -1,27 +1,27 @@
 Version 4.0 HI-TECH Software Intermediate Code
 "8 ./signal_process.h
 [; ;./signal_process.h: 8: typedef struct {
-[s S3 `a 1 `s 1 `s -> 256 `i ]
-[n S3 . threshold_applied prag exported_result ]
-[v F305 `*S3 ~T0 @X0 1 t ]
+[s S3 `a 1 `s 1 `s 1 `uc 1 `s -> 256 `i ]
+[n S3 . threshold_applied prag_pos prag_neg prag_step exported_result ]
+[v F319 `*S3 ~T0 @X0 1 t ]
 "3 signal_process.c
 [; ;signal_process.c: 3: status_t threshold_init(data_ctx_t * const ctx) {
 [c E209 0 1 2 3 4 5 .. ]
 [n E209 . STATUS_OK STATUS_ERR_NULL_PTR STATUS_ERR_OUT_OF_BOUNDS STATUS_ERR_OVERFLOW STATUS_ERR_INVALID_STATE STATUS_ERR_INVALID_ARG  ]
-[v F310 `*S3 ~T0 @X0 1 t ]
+[v F324 `*S3 ~T0 @X0 1 t ]
 "12 ./signal_buffer.h
 [; ;./signal_buffer.h: 12: typedef struct {
 [s S2 `s -> 256 `i `s -> 256 `i `s -> 256 `i `us 1 `a 1 `a 1 `a 1 ]
 [n S2 . input_data noisy filtered count imported_done has_noisy has_filtered ]
-[v F311 `*S2 ~T0 @X0 1 t ]
+[v F325 `*S2 ~T0 @X0 1 t ]
 [v F240 `*CS2 ~T0 @X0 1 t ]
 [v F241 `*us ~T0 @X0 1 t ]
 "24
 [; ;./signal_buffer.h: 24: status_t sigbuf_count(const signal_buffer_t * const buf, sample_idx_t * const out_count);
 [v _sigbuf_count `(E209 ~T0 @X0 0 ef2`C*CS2`C*us ]
 [v F247 `*CS2 ~T0 @X0 1 t ]
-"29 signal_process.c
-[; ;signal_process.c: 29:             ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &out_value);
+"30 signal_process.c
+[; ;signal_process.c: 30:             ret = sigbuf_get_sample(buf, SIGNAL_STAGE_FILTERED, i, &out_value);
 [c E217 0 1 2 .. ]
 [n E217 . SIGNAL_STAGE_CLEAN SIGNAL_STAGE_NOISY SIGNAL_STAGE_FILTERED  ]
 [v F248 `*s ~T0 @X0 1 t ]
@@ -32,16 +32,19 @@ Version 4.0 HI-TECH Software Intermediate Code
 "27
 [; ;./signal_buffer.h: 27: status_t sigbuf_finalize_stage(signal_buffer_t * const buf,signal_stage_t stage);
 [v _sigbuf_finalize_stage `(E209 ~T0 @X0 0 ef2`C*S2`E217 ]
-[v F321 `*S3 ~T0 @X0 1 t ]
-[v F327 `*CS3 ~T0 @X0 1 t ]
-[v F328 `*s ~T0 @X0 1 t ]
-[v F335 `*S3 ~T0 @X0 1 t ]
+[v F336 `*S3 ~T0 @X0 1 t ]
+[v F343 `*S3 ~T0 @X0 1 t ]
+[v F350 `*CS3 ~T0 @X0 1 t ]
+[v F351 `*s ~T0 @X0 1 t ]
+[v F358 `*CS3 ~T0 @X0 1 t ]
+[v F359 `*s ~T0 @X0 1 t ]
+[v F366 `*S3 ~T0 @X0 1 t ]
 "3 signal_process.c
 [; ;signal_process.c: 3: status_t threshold_init(data_ctx_t * const ctx) {
 [v _threshold_init `(E209 ~T0 @X0 1 ef1`C*S3 ]
 {
 [e :U _threshold_init ]
-[v F307 `*S3 ~T0 @X0 1 t ]
+[v F321 `*S3 ~T0 @X0 1 t ]
 [v _ctx `C*S3 ~T0 @X0 1 r1 ]
 [f ]
 "4
@@ -62,280 +65,400 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 5 ]
 {
 "8
-[; ;signal_process.c: 8:         ctx->prag = ((threshold_t)0);
-[e = . *U _ctx 1 -> -> 0 `i `s ]
+[; ;signal_process.c: 8:         ctx->prag_neg = ((threshold_t)0);
+[e = . *U _ctx 2 -> -> 0 `i `s ]
 "9
-[; ;signal_process.c: 9:         ctx->threshold_applied = 0;
-[e = . *U _ctx 0 -> -> 0 `i `a ]
+[; ;signal_process.c: 9:         ctx->prag_pos = ((threshold_t)0);
+[e = . *U _ctx 1 -> -> 0 `i `s ]
 "10
-[; ;signal_process.c: 10:     }
+[; ;signal_process.c: 10:         ctx->threshold_applied = 0;
+[e = . *U _ctx 0 -> -> 0 `i `a ]
+"11
+[; ;signal_process.c: 11:     }
 }
 [e :U 6 ]
-"11
-[; ;signal_process.c: 11:     return ret;
+"12
+[; ;signal_process.c: 12:     return ret;
 [e ) _ret ]
 [e $UE 4  ]
-"12
-[; ;signal_process.c: 12: }
+"13
+[; ;signal_process.c: 13: }
 [e :UE 4 ]
 }
-"14
-[; ;signal_process.c: 14: status_t threshold_apply_to_buffer(data_ctx_t * const ctx, signal_buffer_t * const buf) {
+"15
+[; ;signal_process.c: 15: status_t threshold_apply_to_buffer(data_ctx_t * const ctx, signal_buffer_t * const buf) {
 [v _threshold_apply_to_buffer `(E209 ~T0 @X0 1 ef2`C*S3`C*S2 ]
 {
 [e :U _threshold_apply_to_buffer ]
-[v F313 `*S3 ~T0 @X0 1 t ]
+[v F327 `*S3 ~T0 @X0 1 t ]
 [v _ctx `C*S3 ~T0 @X0 1 r1 ]
-[v F315 `*S2 ~T0 @X0 1 t ]
+[v F329 `*S2 ~T0 @X0 1 t ]
 [v _buf `C*S2 ~T0 @X0 1 r2 ]
 [f ]
-"15
-[; ;signal_process.c: 15:     status_t ret = STATUS_OK;
+"16
+[; ;signal_process.c: 16:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"16
-[; ;signal_process.c: 16:     sample_idx_t total_count = 0U;
+"17
+[; ;signal_process.c: 17:     sample_idx_t total_count = 0U;
 [v _total_count `us ~T0 @X0 1 a ]
 [e = _total_count -> -> 0 `ui `us ]
-"17
-[; ;signal_process.c: 17:     if ((buf == ((void*)0)) || (ctx == ((void*)0))) {
+"18
+[; ;signal_process.c: 18:     if ((buf == ((void*)0)) || (ctx == ((void*)0))) {
 [e $ ! || == _buf -> -> -> 0 `i `*v `*S2 == _ctx -> -> -> 0 `i `*v `*S3 8  ]
 {
-"18
-[; ;signal_process.c: 18:         ret = STATUS_ERR_NULL_PTR;
-[e = _ret . `E209 1 ]
 "19
-[; ;signal_process.c: 19:     } else if (buf->imported_done && buf->count > 0U) {
+[; ;signal_process.c: 19:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"20
+[; ;signal_process.c: 20:     } else if (buf->imported_done && buf->count > 0U) {
 }
 [e $U 9  ]
 [e :U 8 ]
 [e $ ! && != -> . *U _buf 4 `i -> 0 `i > -> . *U _buf 3 `ui -> 0 `ui 10  ]
 {
-"20
-[; ;signal_process.c: 20:         ret = sigbuf_count(buf, &total_count);
-[e = _ret ( _sigbuf_count (2 , -> _buf `*CS2 &U _total_count ]
 "21
-[; ;signal_process.c: 21:     } else {
+[; ;signal_process.c: 21:         ret = sigbuf_count(buf, &total_count);
+[e = _ret ( _sigbuf_count (2 , -> _buf `*CS2 &U _total_count ]
+"22
+[; ;signal_process.c: 22:     } else {
 }
 [e $U 11  ]
 [e :U 10 ]
 {
-"22
-[; ;signal_process.c: 22:         ret = STATUS_ERR_INVALID_STATE;
-[e = _ret . `E209 4 ]
 "23
-[; ;signal_process.c: 23:     }
+[; ;signal_process.c: 23:         ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"24
+[; ;signal_process.c: 24:     }
 }
 [e :U 11 ]
 [e :U 9 ]
-"24
-[; ;signal_process.c: 24:     if (ret == STATUS_OK) {
+"25
+[; ;signal_process.c: 25:     if (ret == STATUS_OK) {
 [e $ ! == -> _ret `ui -> . `E209 0 `ui 12  ]
 {
-"25
-[; ;signal_process.c: 25:         sample_idx_t i = 0U;
+"26
+[; ;signal_process.c: 26:         sample_idx_t i = 0U;
 [v _i `us ~T0 @X0 1 a ]
 [e = _i -> -> 0 `ui `us ]
-"26
-[; ;signal_process.c: 26:         ctx->threshold_applied = 0;
-[e = . *U _ctx 0 -> -> 0 `i `a ]
 "27
-[; ;signal_process.c: 27:         while (i < total_count) {
+[; ;signal_process.c: 27:         ctx->threshold_applied = 0;
+[e = . *U _ctx 0 -> -> 0 `i `a ]
+"28
+[; ;signal_process.c: 28:         while (i < total_count) {
 [e $U 13  ]
 [e :U 14 ]
 {
-"28
-[; ;signal_process.c: 28:             sample_t out_value = 0;
+"29
+[; ;signal_process.c: 29:             sample_t out_value = 0;
 [v _out_value `s ~T0 @X0 1 a ]
 [e = _out_value -> -> 0 `i `s ]
-"29
-[; ;signal_process.c: 29:             ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &out_value);
-[e = _ret ( _sigbuf_get_sample (4 , , , -> _buf `*CS2 . `E217 2 _i &U _out_value ]
 "30
-[; ;signal_process.c: 30:             if (ret == STATUS_OK) {
+[; ;signal_process.c: 30:             ret = sigbuf_get_sample(buf, SIGNAL_STAGE_FILTERED, i, &out_value);
+[e = _ret ( _sigbuf_get_sample (4 , , , -> _buf `*CS2 . `E217 2 _i &U _out_value ]
+"31
+[; ;signal_process.c: 31:             if (ret == STATUS_OK) {
 [e $ ! == -> _ret `ui -> . `E209 0 `ui 16  ]
 {
-"31
-[; ;signal_process.c: 31:                 if (out_value < ctx->prag) {
-[e $ ! < -> _out_value `i -> . *U _ctx 1 `i 17  ]
-{
 "32
-[; ;signal_process.c: 32:                     ctx->exported_result[i] = out_value;
-[e = *U + &U . *U _ctx 2 * -> _i `ux -> -> # *U &U . *U _ctx 2 `ui `ux _out_value ]
+[; ;signal_process.c: 32:                 int32_t sample = (int32_t) out_value;
+[v _sample `l ~T0 @X0 1 a ]
+[e = _sample -> _out_value `l ]
 "33
-[; ;signal_process.c: 33:                 } else {
+[; ;signal_process.c: 33:                 if ((sample > (int32_t) ctx->prag_neg) && (sample < (int32_t) ctx->prag_pos)) {
+[e $ ! && > _sample -> . *U _ctx 2 `l < _sample -> . *U _ctx 1 `l 17  ]
+{
+"34
+[; ;signal_process.c: 34:                     ctx->exported_result[i] = out_value;
+[e = *U + &U . *U _ctx 4 * -> _i `ux -> -> # *U &U . *U _ctx 4 `ui `ux _out_value ]
+"35
+[; ;signal_process.c: 35:                 } else {
 }
 [e $U 18  ]
 [e :U 17 ]
 {
-"34
-[; ;signal_process.c: 34:                     ctx->exported_result[i] = 0;
-[e = *U + &U . *U _ctx 2 * -> _i `ux -> -> # *U &U . *U _ctx 2 `ui `ux -> -> 0 `i `s ]
-"35
-[; ;signal_process.c: 35:                 }
+"36
+[; ;signal_process.c: 36:                     ctx->exported_result[i] = 0;
+[e = *U + &U . *U _ctx 4 * -> _i `ux -> -> # *U &U . *U _ctx 4 `ui `ux -> -> 0 `i `s ]
+"37
+[; ;signal_process.c: 37:                 }
 }
 [e :U 18 ]
-"36
-[; ;signal_process.c: 36:             }
+"38
+[; ;signal_process.c: 38:             }
 }
 [e :U 16 ]
-"37
-[; ;signal_process.c: 37:             i = (sample_idx_t) (i + 1U);
+"39
+[; ;signal_process.c: 39:             i = (sample_idx_t) (i + 1U);
 [e = _i -> + -> _i `ui -> 1 `ui `us ]
-"38
-[; ;signal_process.c: 38:         }
+"40
+[; ;signal_process.c: 40:         }
 }
 [e :U 13 ]
-"27
-[; ;signal_process.c: 27:         while (i < total_count) {
+"28
+[; ;signal_process.c: 28:         while (i < total_count) {
 [e $ < -> _i `ui -> _total_count `ui 14  ]
 [e :U 15 ]
-"39
-[; ;signal_process.c: 39:         if (ret == STATUS_OK) {
+"41
+[; ;signal_process.c: 41:         if (ret == STATUS_OK) {
 [e $ ! == -> _ret `ui -> . `E209 0 `ui 19  ]
 {
-"40
-[; ;signal_process.c: 40:             ret = sigbuf_finalize_stage(buf,SIGNAL_STAGE_FILTERED);
-[e = _ret ( _sigbuf_finalize_stage (2 , _buf . `E217 2 ]
-"41
-[; ;signal_process.c: 41:             ctx->threshold_applied = 1;
-[e = . *U _ctx 0 -> -> 1 `i `a ]
 "42
-[; ;signal_process.c: 42:         }
+[; ;signal_process.c: 42:             ret = sigbuf_finalize_stage(buf, SIGNAL_STAGE_FILTERED);
+[e = _ret ( _sigbuf_finalize_stage (2 , _buf . `E217 2 ]
+"43
+[; ;signal_process.c: 43:             ctx->threshold_applied = 1;
+[e = . *U _ctx 0 -> -> 1 `i `a ]
+"44
+[; ;signal_process.c: 44:         }
 }
 [e :U 19 ]
-"43
-[; ;signal_process.c: 43:     }
+"45
+[; ;signal_process.c: 45:     }
 }
 [e :U 12 ]
-"44
-[; ;signal_process.c: 44:     return ret;
+"46
+[; ;signal_process.c: 46:     return ret;
 [e ) _ret ]
 [e $UE 7  ]
-"45
-[; ;signal_process.c: 45: }
+"47
+[; ;signal_process.c: 47: }
 [e :UE 7 ]
 }
-"47
-[; ;signal_process.c: 47: status_t threshold_set(data_ctx_t * const ctx, threshold_t new_prag) {
-[v _threshold_set `(E209 ~T0 @X0 1 ef2`C*S3`s ]
+"49
+[; ;signal_process.c: 49: status_t threshold_set_pos(data_ctx_t * const ctx, threshold_t new_pos) {
+[v _threshold_set_pos `(E209 ~T0 @X0 1 ef2`C*S3`s ]
 {
-[e :U _threshold_set ]
-[v F323 `*S3 ~T0 @X0 1 t ]
+[e :U _threshold_set_pos ]
+[v F338 `*S3 ~T0 @X0 1 t ]
 [v _ctx `C*S3 ~T0 @X0 1 r1 ]
-[v _new_prag `s ~T0 @X0 1 r2 ]
+[v _new_pos `s ~T0 @X0 1 r2 ]
 [f ]
-"48
-[; ;signal_process.c: 48:     status_t ret = STATUS_OK;
+"50
+[; ;signal_process.c: 50:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"49
-[; ;signal_process.c: 49:     if (ctx == ((void*)0)) {
+"51
+[; ;signal_process.c: 51:     if (ctx == ((void*)0)) {
 [e $ ! == _ctx -> -> -> 0 `i `*v `*S3 21  ]
 {
-"50
-[; ;signal_process.c: 50:         ret = STATUS_ERR_NULL_PTR;
+"52
+[; ;signal_process.c: 52:         ret = STATUS_ERR_NULL_PTR;
 [e = _ret . `E209 1 ]
-"51
-[; ;signal_process.c: 51:     } else {
+"53
+[; ;signal_process.c: 53:     } else {
 }
 [e $U 22  ]
 [e :U 21 ]
 {
-"52
-[; ;signal_process.c: 52:         ctx->prag = new_prag;
-[e = . *U _ctx 1 _new_prag ]
-"53
-[; ;signal_process.c: 53:     }
+"54
+[; ;signal_process.c: 54:         int32_t mag = (int32_t) new_pos;
+[v _mag `l ~T0 @X0 1 a ]
+[e = _mag -> _new_pos `l ]
+"55
+[; ;signal_process.c: 55:         if (mag < 0) {
+[e $ ! < _mag -> -> 0 `i `l 23  ]
+{
+"56
+[; ;signal_process.c: 56:             mag = -mag;
+[e = _mag -U _mag ]
+"57
+[; ;signal_process.c: 57:         }
+}
+[e :U 23 ]
+"58
+[; ;signal_process.c: 58:         ctx->prag_pos = (threshold_t) mag;
+[e = . *U _ctx 1 -> _mag `s ]
+"59
+[; ;signal_process.c: 59:     }
 }
 [e :U 22 ]
-"54
-[; ;signal_process.c: 54:     return ret;
+"60
+[; ;signal_process.c: 60:     return ret;
 [e ) _ret ]
 [e $UE 20  ]
-"55
-[; ;signal_process.c: 55: }
+"61
+[; ;signal_process.c: 61: }
 [e :UE 20 ]
 }
-"57
-[; ;signal_process.c: 57: status_t threshold_read_current(const data_ctx_t * const ctx, threshold_t * const out_prag) {
-[v _threshold_read_current `(E209 ~T0 @X0 1 ef2`C*CS3`C*s ]
-{
-[e :U _threshold_read_current ]
-[v F330 `*CS3 ~T0 @X0 1 t ]
-[v _ctx `C*CS3 ~T0 @X0 1 r1 ]
-[v F332 `*s ~T0 @X0 1 t ]
-[v _out_prag `C*s ~T0 @X0 1 r2 ]
-[f ]
-"58
-[; ;signal_process.c: 58:     status_t ret = STATUS_OK;
-[v _ret `E209 ~T0 @X0 1 a ]
-[e = _ret . `E209 0 ]
-"59
-[; ;signal_process.c: 59:     if ((ctx == ((void*)0)) || (out_prag == ((void*)0))) {
-[e $ ! || == _ctx -> -> -> 0 `i `*v `*CS3 == _out_prag -> -> -> 0 `i `*v `*s 24  ]
-{
-"60
-[; ;signal_process.c: 60:         ret = STATUS_ERR_NULL_PTR;
-[e = _ret . `E209 1 ]
-"61
-[; ;signal_process.c: 61:     } else {
-}
-[e $U 25  ]
-[e :U 24 ]
-{
-"62
-[; ;signal_process.c: 62:         *out_prag = ctx->prag;
-[e = *U _out_prag . *U _ctx 1 ]
 "63
-[; ;signal_process.c: 63:     }
-}
-[e :U 25 ]
-"64
-[; ;signal_process.c: 64:     return ret;
-[e ) _ret ]
-[e $UE 23  ]
-"65
-[; ;signal_process.c: 65: }
-[e :UE 23 ]
-}
-"67
-[; ;signal_process.c: 67: status_t threshold_reset(data_ctx_t * const ctx) {
-[v _threshold_reset `(E209 ~T0 @X0 1 ef1`C*S3 ]
+[; ;signal_process.c: 63: status_t threshold_set_neg(data_ctx_t * const ctx, threshold_t new_neg) {
+[v _threshold_set_neg `(E209 ~T0 @X0 1 ef2`C*S3`s ]
 {
-[e :U _threshold_reset ]
-[v F337 `*S3 ~T0 @X0 1 t ]
+[e :U _threshold_set_neg ]
+[v F345 `*S3 ~T0 @X0 1 t ]
 [v _ctx `C*S3 ~T0 @X0 1 r1 ]
+[v _new_neg `s ~T0 @X0 1 r2 ]
 [f ]
-"68
-[; ;signal_process.c: 68:     status_t ret = STATUS_OK;
+"64
+[; ;signal_process.c: 64:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
+"65
+[; ;signal_process.c: 65:     if (ctx == ((void*)0)) {
+[e $ ! == _ctx -> -> -> 0 `i `*v `*S3 25  ]
+{
+"66
+[; ;signal_process.c: 66:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"67
+[; ;signal_process.c: 67:     } else {
+}
+[e $U 26  ]
+[e :U 25 ]
+{
+"68
+[; ;signal_process.c: 68:         int32_t mag = (int32_t) new_neg;
+[v _mag `l ~T0 @X0 1 a ]
+[e = _mag -> _new_neg `l ]
 "69
-[; ;signal_process.c: 69:     if (ctx == ((void*)0)) {
-[e $ ! == _ctx -> -> -> 0 `i `*v `*S3 27  ]
+[; ;signal_process.c: 69:         if (mag > 0) {
+[e $ ! > _mag -> -> 0 `i `l 27  ]
 {
 "70
-[; ;signal_process.c: 70:         ret = STATUS_ERR_NULL_PTR;
-[e = _ret . `E209 1 ]
+[; ;signal_process.c: 70:             mag = -mag;
+[e = _mag -U _mag ]
 "71
-[; ;signal_process.c: 71:     } else {
+[; ;signal_process.c: 71:         }
 }
-[e $U 28  ]
 [e :U 27 ]
-{
 "72
-[; ;signal_process.c: 72:         ret = threshold_init(ctx);
-[e = _ret ( _threshold_init (1 _ctx ]
+[; ;signal_process.c: 72:         ctx->prag_neg = (threshold_t) mag;
+[e = . *U _ctx 2 -> _mag `s ]
 "73
 [; ;signal_process.c: 73:     }
 }
-[e :U 28 ]
+[e :U 26 ]
 "74
 [; ;signal_process.c: 74:     return ret;
 [e ) _ret ]
-[e $UE 26  ]
+[e $UE 24  ]
 "75
 [; ;signal_process.c: 75: }
-[e :UE 26 ]
+[e :UE 24 ]
+}
+"77
+[; ;signal_process.c: 77: status_t threshold_read_current_pos(const data_ctx_t * const ctx, threshold_t * const out_prag) {
+[v _threshold_read_current_pos `(E209 ~T0 @X0 1 ef2`C*CS3`C*s ]
+{
+[e :U _threshold_read_current_pos ]
+[v F353 `*CS3 ~T0 @X0 1 t ]
+[v _ctx `C*CS3 ~T0 @X0 1 r1 ]
+[v F355 `*s ~T0 @X0 1 t ]
+[v _out_prag `C*s ~T0 @X0 1 r2 ]
+[f ]
+"78
+[; ;signal_process.c: 78:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"79
+[; ;signal_process.c: 79:     if ((ctx == ((void*)0)) || (out_prag == ((void*)0))) {
+[e $ ! || == _ctx -> -> -> 0 `i `*v `*CS3 == _out_prag -> -> -> 0 `i `*v `*s 29  ]
+{
+"80
+[; ;signal_process.c: 80:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"81
+[; ;signal_process.c: 81:     } else {
+}
+[e $U 30  ]
+[e :U 29 ]
+{
+"82
+[; ;signal_process.c: 82:         *out_prag = ctx->prag_pos;
+[e = *U _out_prag . *U _ctx 1 ]
+"83
+[; ;signal_process.c: 83:     }
+}
+[e :U 30 ]
+"84
+[; ;signal_process.c: 84:     return ret;
+[e ) _ret ]
+[e $UE 28  ]
+"85
+[; ;signal_process.c: 85: }
+[e :UE 28 ]
+}
+"86
+[; ;signal_process.c: 86: status_t threshold_read_current_neg(const data_ctx_t * const ctx, threshold_t * const out_prag) {
+[v _threshold_read_current_neg `(E209 ~T0 @X0 1 ef2`C*CS3`C*s ]
+{
+[e :U _threshold_read_current_neg ]
+[v F361 `*CS3 ~T0 @X0 1 t ]
+[v _ctx `C*CS3 ~T0 @X0 1 r1 ]
+[v F363 `*s ~T0 @X0 1 t ]
+[v _out_prag `C*s ~T0 @X0 1 r2 ]
+[f ]
+"87
+[; ;signal_process.c: 87:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"88
+[; ;signal_process.c: 88:     if ((ctx == ((void*)0)) || (out_prag == ((void*)0))) {
+[e $ ! || == _ctx -> -> -> 0 `i `*v `*CS3 == _out_prag -> -> -> 0 `i `*v `*s 32  ]
+{
+"89
+[; ;signal_process.c: 89:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"90
+[; ;signal_process.c: 90:     } else {
+}
+[e $U 33  ]
+[e :U 32 ]
+{
+"91
+[; ;signal_process.c: 91:         *out_prag = ctx->prag_neg;
+[e = *U _out_prag . *U _ctx 2 ]
+"92
+[; ;signal_process.c: 92:     }
+}
+[e :U 33 ]
+"93
+[; ;signal_process.c: 93:     return ret;
+[e ) _ret ]
+[e $UE 31  ]
+"94
+[; ;signal_process.c: 94: }
+[e :UE 31 ]
+}
+"96
+[; ;signal_process.c: 96: status_t threshold_reset(data_ctx_t * const ctx) {
+[v _threshold_reset `(E209 ~T0 @X0 1 ef1`C*S3 ]
+{
+[e :U _threshold_reset ]
+[v F368 `*S3 ~T0 @X0 1 t ]
+[v _ctx `C*S3 ~T0 @X0 1 r1 ]
+[f ]
+"97
+[; ;signal_process.c: 97:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"98
+[; ;signal_process.c: 98:     if (ctx == ((void*)0)) {
+[e $ ! == _ctx -> -> -> 0 `i `*v `*S3 35  ]
+{
+"99
+[; ;signal_process.c: 99:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"100
+[; ;signal_process.c: 100:     } else {
+}
+[e $U 36  ]
+[e :U 35 ]
+{
+"101
+[; ;signal_process.c: 101:         ret = threshold_init(ctx);
+[e = _ret ( _threshold_init (1 _ctx ]
+"102
+[; ;signal_process.c: 102:     }
+}
+[e :U 36 ]
+"103
+[; ;signal_process.c: 103:     return ret;
+[e ) _ret ]
+[e $UE 34  ]
+"104
+[; ;signal_process.c: 104: }
+[e :UE 34 ]
 }

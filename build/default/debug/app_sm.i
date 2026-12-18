@@ -308,16 +308,19 @@ status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample);
 
 typedef struct {
     _Bool threshold_applied;
-    threshold_t prag;
+    threshold_t prag_pos;
+    threshold_t prag_neg;
+    uint8_t prag_step;
     sample_t exported_result[(256U)];
 } data_ctx_t;
 
 status_t threshold_init(data_ctx_t * const ctx);
 status_t threshold_apply_to_buffer(data_ctx_t * const ctx, signal_buffer_t * const buf);
-
 status_t threshold_reset(data_ctx_t * const ctx);
-status_t threshold_set(data_ctx_t * const ctx, threshold_t new_prag);
-status_t threshold_read_current(const data_ctx_t * const ctx, threshold_t * const out_prag);
+status_t threshold_set_pos(data_ctx_t * const ctx, threshold_t new_pos);
+status_t threshold_set_neg(data_ctx_t * const ctx, threshold_t new_neg);
+status_t threshold_read_current_pos(const data_ctx_t * const ctx, threshold_t * const out_prag);
+status_t threshold_read_current_neg(const data_ctx_t * const ctx, threshold_t * const out_prag);
 # 9 "./app_sm.h" 2
 # 1 "./uart.h" 1
 
@@ -491,6 +494,9 @@ static uint8_t blinks_for_state(fsm_state_t state) {
 static status_t enter_state(signal_fsm_ctx_t * const ctx, fsm_state_t next_state) {
     status_t ret = STATUS_OK;
     ctx->state = next_state;
+    if ((next_state == FSM_STATE_SET_PRAG) && (ctx->exported_data != ((void*)0))) {
+        ctx->exported_data->prag_step = 0U;
+    }
     if (ctx->led != ((void*)0)) {
         _Bool is_fault = (next_state == FSM_STATE_FAULT);
         ret = led_set_fault(ctx->led, is_fault);
@@ -557,6 +563,7 @@ status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event) {
                         ret = transition_to_fault(ctx, st);
                     } else {
                         ret = enter_state(ctx, FSM_STATE_SET_PRAG);
+
                     }
                 } else if (event == FSM_EVT_BTN2_CONFIRM) {
                     status_t st = sigbuf_finalize_stage(ctx->buf, SIGNAL_STAGE_CLEAN);
@@ -575,19 +582,30 @@ status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event) {
                 break;
             case FSM_STATE_SET_PRAG:
                 if (event == FSM_EVT_BTN1_CYCLE) {
-                    threshold_t new_val = (ctx->read_threshold != ((void*)0)) ? ctx->read_threshold() : (threshold_t) 10;
-                    status_t st = threshold_set(ctx->exported_data, new_val);
+                    threshold_t val = (ctx->read_threshold != ((void*)0)) ? ctx->read_threshold() : (threshold_t) 10;
+                    status_t st = (ctx->exported_data->prag_step == 0U)
+                            ? threshold_set_pos(ctx->exported_data, val)
+                            : threshold_set_neg(ctx->exported_data, val);
                     if (st != STATUS_OK) {
                         ret = transition_to_fault(ctx, st);
                     }
                 } else if (event == FSM_EVT_BTN2_CONFIRM) {
                     threshold_t chosen = (ctx->read_threshold != ((void*)0)) ? ctx->read_threshold() : (threshold_t) 10;
-                    status_t st = threshold_set(ctx->exported_data, chosen);
-                    if (st != STATUS_OK) {
-                        ret = transition_to_fault(ctx, st);
+                    if (ctx->exported_data->prag_step == 0U) {
+                        status_t st = threshold_set_pos(ctx->exported_data, chosen);
+                        if (st != STATUS_OK) {
+                            ret = transition_to_fault(ctx, st);
+                        } else {
+                            ctx->exported_data->prag_step = 1U;
+                        }
                     } else {
-                        ctx->exported_data->threshold_applied = 0;
-                        ret = enter_state(ctx, FSM_STATE_ADD_NOISE);
+                        status_t st = threshold_set_neg(ctx->exported_data, chosen);
+                        if (st != STATUS_OK) {
+                            ret = transition_to_fault(ctx, st);
+                        } else {
+                            ctx->exported_data->threshold_applied = 0;
+                            ret = enter_state(ctx, FSM_STATE_ADD_NOISE);
+                        }
                     }
                 }
                 break;
