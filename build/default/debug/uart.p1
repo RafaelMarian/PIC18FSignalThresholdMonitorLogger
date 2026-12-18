@@ -1,33 +1,34 @@
 Version 4.0 HI-TECH Software Intermediate Code
-[v F373 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F375 `*Cuc ~T0 @X0 1 t ]
-[v F377 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F381 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F384 `*uc ~T0 @X0 1 t ]
-[v F394 `*uc ~T0 @X0 1 t ]
-[v F402 `*Cuc ~T0 @X0 1 t ]
-[v F403 `*s ~T0 @X0 1 t ]
-"20 ./uart.h
-[; ;./uart.h: 20: typedef struct{
-[s S4 `uc -> 24 `i `uc 1 `a 1 ]
-[n S4 . line_buf len overflow_flag ]
-[v F416 `*S4 ~T0 @X0 1 t ]
-"101 uart.c
-[; ;uart.c: 101: status_t uart_rx_init(uart_line_rx_ctx_t * const ctx) {
+[v F456 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F458 `*Cuc ~T0 @X0 1 t ]
+[v F460 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F464 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F467 `*uc ~T0 @X0 1 t ]
+[v F477 `*uc ~T0 @X0 1 t ]
+[v F485 `*Cuc ~T0 @X0 1 t ]
+[v F486 `*s ~T0 @X0 1 t ]
+[v F499 `*uc ~T0 @X0 1 t ]
+"23 ./uart.h
+[; ;./uart.h: 23: typedef struct{
+[s S6 `uc -> 24 `i `uc 1 `a 1 ]
+[n S6 . line_buf len overflow_flag ]
+[v F512 `*S6 ~T0 @X0 1 t ]
+"127 uart.c
+[; ;uart.c: 127: status_t uart_rx_init(uart_line_rx_ctx_t * const ctx) {
 [c E209 0 1 2 3 4 5 .. ]
 [n E209 . STATUS_OK STATUS_ERR_NULL_PTR STATUS_ERR_OUT_OF_BOUNDS STATUS_ERR_OVERFLOW STATUS_ERR_INVALID_STATE STATUS_ERR_INVALID_ARG  ]
 "29 C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h
 [; ;C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h: 29: void *memset (void *, int, size_t);
 [v _memset `(*v ~T0 @X0 0 ef3`*v`i`ui ]
-[v F421 `*S4 ~T0 @X0 1 t ]
-[v F422 `*a ~T0 @X0 1 t ]
-[v F430 `*Cuc ~T0 @X0 1 t ]
-"143 uart.c
-[; ;uart.c: 143: status_t uart_parse_line(const char * const line, uart_line_kind_t * const out_kind, sample_t * const out_sample) {
-[c E321 0 1 2 3 4 5 .. ]
-[n E321 . UART_LINE_EMPTY UART_LINE_SAMPLE UART_LINE_END_STREAM UART_LINE_SIM_ERROR UART_LINE_CLEAR_FAULT UART_LINE_INVALID  ]
-[v F431 `*E321 ~T0 @X0 1 t ]
-[v F432 `*s ~T0 @X0 1 t ]
+[v F517 `*S6 ~T0 @X0 1 t ]
+[v F518 `*a ~T0 @X0 1 t ]
+[v F526 `*Cuc ~T0 @X0 1 t ]
+"169 uart.c
+[; ;uart.c: 169: status_t uart_parse_line(const char * const line, uart_line_kind_t * const out_kind, sample_t * const out_sample) {
+[c E398 0 1 2 3 4 5 .. ]
+[n E398 . UART_LINE_EMPTY UART_LINE_SAMPLE UART_LINE_END_STREAM UART_LINE_SIM_ERROR UART_LINE_CLEAR_FAULT UART_LINE_INVALID  ]
+[v F527 `*E398 ~T0 @X0 1 t ]
+[v F528 `*s ~T0 @X0 1 t ]
 "39 C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h
 [; ;C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h: 39: int strcmp (const char *, const char *);
 [v _strcmp `(i ~T0 @X0 0 ef2`*Cuc`*Cuc ]
@@ -35,37 +36,64 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;./signal_buffer.h: 12: typedef struct {
 [s S2 `s -> 256 `i `s -> 256 `i `s -> 256 `i `us 1 `a 1 `a 1 `a 1 ]
 [n S2 . input_data noisy filtered count imported_done has_noisy has_filtered ]
-[v F442 `*CS2 ~T0 @X0 1 t ]
+[v F538 `*CS2 ~T0 @X0 1 t ]
 "8 ./signal_process.h
 [; ;./signal_process.h: 8: typedef struct {
 [s S3 `a 1 `s 1 `s 1 `uc 1 `s -> 256 `i ]
 [n S3 . threshold_applied prag_pos prag_neg prag_step exported_result ]
-[v F443 `*CS3 ~T0 @X0 1 t ]
-[v F444 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F451 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F454 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F539 `*CS3 ~T0 @X0 1 t ]
+"196 uart.c
+[; ;uart.c: 196: status_t uart_export_csv(const signal_buffer_t * const buf,
+[c E318 0 1 2 3 4 .. ]
+[n E318 . NOISE_LEVEL_OFF NOISE_LEVEL_LOW NOISE_LEVEL_MED NOISE_LEVEL_HIGH NOISE_LEVEL_COUNT  ]
+"15 ./noise_gen.h
+[; ;./noise_gen.h: 15: typedef struct{
+[s S4 `us 1 `E318 1 ]
+[n S4 . lfsr_state level ]
+[v F540 `*CS4 ~T0 @X0 1 t ]
+"196 uart.c
+[; ;uart.c: 196: status_t uart_export_csv(const signal_buffer_t * const buf,
+[c E358 0 1 2 3 .. ]
+[n E358 . FILTER_TYPE_MOVING_AVG FILTER_TYPE_EMA FILTER_TYPE_MEDIAN_3 FILTER_TYPE_COUNT  ]
+"14 ./signal_filter.h
+[; ;./signal_filter.h: 14: typedef struct{
+[s S5 `E358 1 `s 1 `a 1 ]
+[n S5 . type ema_state ema_initialized ]
+[v F541 `*CS5 ~T0 @X0 1 t ]
+[v F542 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F553 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F556 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F345 `*CS4 ~T0 @X0 1 t ]
+[v F346 `*E318 ~T0 @X0 1 t ]
+"23 ./noise_gen.h
+[; ;./noise_gen.h: 23: status_t noise_get_level(const noise_ctx_t*const ctx,noise_level_t*const out_level);
+[v _noise_get_level `(E209 ~T0 @X0 0 ef2`C*CS4`C*E318 ]
+[v F384 `*CS5 ~T0 @X0 1 t ]
+"23 ./signal_filter.h
+[; ;./signal_filter.h: 23: status_t filter_get_type(const filter_ctx_t*const ctx, filter_type_t*out_type);
+[v _filter_get_type `(E209 ~T0 @X0 0 ef2`C*CS5`*E358 ]
 [v F247 `*CS2 ~T0 @X0 1 t ]
-"185 uart.c
-[; ;uart.c: 185:                 ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &c_val);
+"254 uart.c
+[; ;uart.c: 254:             ret = sigbuf_get_sample(buf, SIGNAL_STAGE_CLEAN, i, &clean_v);
 [c E217 0 1 2 .. ]
 [n E217 . SIGNAL_STAGE_CLEAN SIGNAL_STAGE_NOISY SIGNAL_STAGE_FILTERED  ]
 [v F248 `*s ~T0 @X0 1 t ]
 "25 ./signal_buffer.h
 [; ;./signal_buffer.h: 25: status_t sigbuf_get_sample(const signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t * const out_sample);
 [v _sigbuf_get_sample `(E209 ~T0 @X0 0 ef4`C*CS2`E217`us`C*s ]
-[v F460 `*S4 ~T0 @X0 1 t ]
+[v F573 `*S6 ~T0 @X0 1 t ]
 "4 uart.c
 [; ;uart.c: 4: static void emit_str(uart_write_str_fn_t write_fn, const char * const s) {
-[v _emit_str `(v ~T0 @X0 1 sf2`*F373`C*Cuc ]
+[v _emit_str `(v ~T0 @X0 1 sf2`*F456`C*Cuc ]
 {
 [e :U _emit_str ]
-[v _write_fn `*F377 ~T0 @X0 1 r1 ]
-[v F380 `*Cuc ~T0 @X0 1 t ]
+[v _write_fn `*F460 ~T0 @X0 1 r1 ]
+[v F463 `*Cuc ~T0 @X0 1 t ]
 [v _s `C*Cuc ~T0 @X0 1 r2 ]
 [f ]
 "5
 [; ;uart.c: 5:     if ((write_fn != ((void*)0))&&(s != ((void*)0))) {
-[e $ ! && != _write_fn -> -> -> 0 `i `*v `*F381 != _s -> -> -> 0 `i `*v `*Cuc 6  ]
+[e $ ! && != _write_fn -> -> -> 0 `i `*v `*F464 != _s -> -> -> 0 `i `*v `*Cuc 8  ]
 {
 "6
 [; ;uart.c: 6:         write_fn(s);
@@ -73,10 +101,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 "7
 [; ;uart.c: 7:     }
 }
-[e :U 6 ]
+[e :U 8 ]
 "8
 [; ;uart.c: 8: }
-[e :UE 5 ]
+[e :UE 7 ]
 }
 "10
 [; ;uart.c: 10: static void u16_to_dec(uint16_t val, char* const out_buf, uint8_t buf_size) {
@@ -84,7 +112,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 [e :U _u16_to_dec ]
 [v _val `us ~T0 @X0 1 r1 ]
-[v F387 `*uc ~T0 @X0 1 t ]
+[v F470 `*uc ~T0 @X0 1 t ]
 [v _out_buf `C*uc ~T0 @X0 1 r2 ]
 [v _buf_size `uc ~T0 @X0 1 r3 ]
 [f ]
@@ -101,11 +129,11 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _out_idx -> -> 0 `ui `uc ]
 "14
 [; ;uart.c: 14:     if ((out_buf != ((void*)0))&&(buf_size > 1U)) {
-[e $ ! && != _out_buf -> -> -> 0 `i `*v `*uc > -> _buf_size `ui -> 1 `ui 8  ]
+[e $ ! && != _out_buf -> -> -> 0 `i `*v `*uc > -> _buf_size `ui -> 1 `ui 10  ]
 {
 "15
 [; ;uart.c: 15:         if (val == 0U) {
-[e $ ! == -> _val `ui -> 0 `ui 9  ]
+[e $ ! == -> _val `ui -> 0 `ui 11  ]
 {
 "16
 [; ;uart.c: 16:             tmp[idx] = '0';
@@ -116,8 +144,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 "18
 [; ;uart.c: 18:         } else {
 }
-[e $U 10  ]
-[e :U 9 ]
+[e $U 12  ]
+[e :U 11 ]
 {
 "19
 [; ;uart.c: 19:             uint16_t v = val;
@@ -125,8 +153,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _v _val ]
 "20
 [; ;uart.c: 20:             while ((v > 0U)&&(idx < (uint8_t)sizeof (tmp))) {
-[e $U 11  ]
-[e :U 12 ]
+[e $U 13  ]
+[e :U 14 ]
 {
 "21
 [; ;uart.c: 21:                 tmp[idx] = (char) ('0' + (char) (v % 10U));
@@ -140,19 +168,19 @@ Version 4.0 HI-TECH Software Intermediate Code
 "24
 [; ;uart.c: 24:             }
 }
-[e :U 11 ]
+[e :U 13 ]
 "20
 [; ;uart.c: 20:             while ((v > 0U)&&(idx < (uint8_t)sizeof (tmp))) {
-[e $ && > -> _v `ui -> 0 `ui < -> _idx `i -> -> -> # _tmp `ui `uc `i 12  ]
-[e :U 13 ]
+[e $ && > -> _v `ui -> 0 `ui < -> _idx `i -> -> -> # _tmp `ui `uc `i 14  ]
+[e :U 15 ]
 "25
 [; ;uart.c: 25:         }
 }
-[e :U 10 ]
+[e :U 12 ]
 "26
 [; ;uart.c: 26:         while ((idx > 0U)&&(out_idx < (uint8_t) (buf_size - 1U))) {
-[e $U 14  ]
-[e :U 15 ]
+[e $U 16  ]
+[e :U 17 ]
 {
 "27
 [; ;uart.c: 27:             idx = (uint8_t) (idx - 1U);
@@ -166,21 +194,21 @@ Version 4.0 HI-TECH Software Intermediate Code
 "30
 [; ;uart.c: 30:         }
 }
-[e :U 14 ]
+[e :U 16 ]
 "26
 [; ;uart.c: 26:         while ((idx > 0U)&&(out_idx < (uint8_t) (buf_size - 1U))) {
-[e $ && > -> _idx `ui -> 0 `ui < -> _out_idx `i -> -> - -> _buf_size `ui -> 1 `ui `uc `i 15  ]
-[e :U 16 ]
+[e $ && > -> _idx `ui -> 0 `ui < -> _out_idx `i -> -> - -> _buf_size `ui -> 1 `ui `uc `i 17  ]
+[e :U 18 ]
 "31
 [; ;uart.c: 31:         out_buf[out_idx] = '\0';
 [e = *U + _out_buf * -> _out_idx `ux -> -> # *U _out_buf `ui `ux -> -> 0 `ui `uc ]
 "32
 [; ;uart.c: 32:     }
 }
-[e :U 8 ]
+[e :U 10 ]
 "33
 [; ;uart.c: 33: }
-[e :UE 7 ]
+[e :UE 9 ]
 }
 "35
 [; ;uart.c: 35: static void i16_to_dec(int16_t val, char*const out_buf, uint16_t buf_size) {
@@ -188,7 +216,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 [e :U _i16_to_dec ]
 [v _val `s ~T0 @X0 1 r1 ]
-[v F397 `*uc ~T0 @X0 1 t ]
+[v F480 `*uc ~T0 @X0 1 t ]
 [v _out_buf `C*uc ~T0 @X0 1 r2 ]
 [v _buf_size `us ~T0 @X0 1 r3 ]
 [f ]
@@ -198,7 +226,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _pos -> -> 0 `ui `uc ]
 "37
 [; ;uart.c: 37:     if ((out_buf != ((void*)0))&&(buf_size > 1U)) {
-[e $ ! && != _out_buf -> -> -> 0 `i `*v `*uc > -> _buf_size `ui -> 1 `ui 18  ]
+[e $ ! && != _out_buf -> -> -> 0 `i `*v `*uc > -> _buf_size `ui -> 1 `ui 20  ]
 {
 "38
 [; ;uart.c: 38:         uint16_t mag = 0U;
@@ -206,7 +234,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _mag -> -> 0 `ui `us ]
 "39
 [; ;uart.c: 39:         if (val < 0) {
-[e $ ! < -> _val `i -> 0 `i 19  ]
+[e $ ! < -> _val `i -> 0 `i 21  ]
 {
 "40
 [; ;uart.c: 40:             out_buf[0] = '-';
@@ -216,7 +244,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _pos -> -> 1 `ui `uc ]
 "42
 [; ;uart.c: 42:             if (val == (-1-0x7fff)) {
-[e $ ! == -> _val `i - -U -> 1 `i -> 32767 `i 20  ]
+[e $ ! == -> _val `i - -U -> 1 `i -> 32767 `i 22  ]
 {
 "43
 [; ;uart.c: 43:                 mag = 32768U;
@@ -224,8 +252,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 "44
 [; ;uart.c: 44:             } else {
 }
-[e $U 21  ]
-[e :U 20 ]
+[e $U 23  ]
+[e :U 22 ]
 {
 "45
 [; ;uart.c: 45:                 mag = (uint16_t) (-val);
@@ -233,12 +261,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 "46
 [; ;uart.c: 46:             }
 }
-[e :U 21 ]
+[e :U 23 ]
 "47
 [; ;uart.c: 47:         } else {
 }
-[e $U 22  ]
-[e :U 19 ]
+[e $U 24  ]
+[e :U 21 ]
 {
 "48
 [; ;uart.c: 48:             mag = (uint16_t) val;
@@ -246,10 +274,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 "49
 [; ;uart.c: 49:         }
 }
-[e :U 22 ]
+[e :U 24 ]
 "50
 [; ;uart.c: 50:         if (pos < (uint8_t) (buf_size - 1U)) {
-[e $ ! < -> _pos `i -> -> - -> _buf_size `ui -> 1 `ui `uc `i 23  ]
+[e $ ! < -> _pos `i -> -> - -> _buf_size `ui -> 1 `ui `uc `i 25  ]
 {
 "51
 [; ;uart.c: 51:             u16_to_dec(mag, &out_buf[pos], (uint8_t) (buf_size - pos));
@@ -257,8 +285,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 "53
 [; ;uart.c: 53:         } else {
 }
-[e $U 24  ]
-[e :U 23 ]
+[e $U 26  ]
+[e :U 25 ]
 {
 "54
 [; ;uart.c: 54:             out_buf[0] = '\0';
@@ -266,23 +294,23 @@ Version 4.0 HI-TECH Software Intermediate Code
 "55
 [; ;uart.c: 55:         }
 }
-[e :U 24 ]
+[e :U 26 ]
 "56
 [; ;uart.c: 56:     }
 }
-[e :U 18 ]
+[e :U 20 ]
 "57
 [; ;uart.c: 57: }
-[e :UE 17 ]
+[e :UE 19 ]
 }
 "59
 [; ;uart.c: 59: static _Bool parse_int16_strict(const char* const s, sample_t * const out_val) {
 [v _parse_int16_strict `(a ~T0 @X0 1 sf2`C*Cuc`C*s ]
 {
 [e :U _parse_int16_strict ]
-[v F405 `*Cuc ~T0 @X0 1 t ]
+[v F488 `*Cuc ~T0 @X0 1 t ]
 [v _s `C*Cuc ~T0 @X0 1 r1 ]
-[v F407 `*s ~T0 @X0 1 t ]
+[v F490 `*s ~T0 @X0 1 t ]
 [v _out_val `C*s ~T0 @X0 1 r2 ]
 [f ]
 "60
@@ -307,11 +335,11 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _acc -> -> 0 `i `l ]
 "65
 [; ;uart.c: 65:     if ((s != ((void*)0))&&(out_val != ((void*)0))) {
-[e $ ! && != _s -> -> -> 0 `i `*v `*Cuc != _out_val -> -> -> 0 `i `*v `*s 26  ]
+[e $ ! && != _s -> -> -> 0 `i `*v `*Cuc != _out_val -> -> -> 0 `i `*v `*s 28  ]
 {
 "66
 [; ;uart.c: 66:         if (s[i] == '-') {
-[e $ ! == -> *U + _s * -> _i `ux -> -> # *U _s `ui `ux `ui -> 45 `ui 27  ]
+[e $ ! == -> *U + _s * -> _i `ux -> -> # *U _s `ui `ux `ui -> 45 `ui 29  ]
 {
 "67
 [; ;uart.c: 67:             negative = 1;
@@ -322,9 +350,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 "69
 [; ;uart.c: 69:         } else if (s[i] == '+') {
 }
-[e $U 28  ]
-[e :U 27 ]
-[e $ ! == -> *U + _s * -> _i `ux -> -> # *U _s `ui `ux `ui -> 43 `ui 29  ]
+[e $U 30  ]
+[e :U 29 ]
+[e $ ! == -> *U + _s * -> _i `ux -> -> # *U _s `ui `ux `ui -> 43 `ui 31  ]
 {
 "70
 [; ;uart.c: 70:             i = (uint8_t) (i + 1U);
@@ -332,18 +360,18 @@ Version 4.0 HI-TECH Software Intermediate Code
 "71
 [; ;uart.c: 71:         } else {
 }
-[e $U 30  ]
-[e :U 29 ]
+[e $U 32  ]
+[e :U 31 ]
 {
 "73
 [; ;uart.c: 73:         }
 }
+[e :U 32 ]
 [e :U 30 ]
-[e :U 28 ]
 "74
 [; ;uart.c: 74:         while (s[i] != '\0') {
-[e $U 31  ]
-[e :U 32 ]
+[e $U 33  ]
+[e :U 34 ]
 {
 "75
 [; ;uart.c: 75:             char c = s[i];
@@ -351,18 +379,18 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _c *U + _s * -> _i `ux -> -> # *U _s `ui `ux ]
 "76
 [; ;uart.c: 76:             if ((c < '0') || (c > '9')) {
-[e $ ! || < -> _c `ui -> 48 `ui > -> _c `ui -> 57 `ui 34  ]
+[e $ ! || < -> _c `ui -> 48 `ui > -> _c `ui -> 57 `ui 36  ]
 {
 "77
 [; ;uart.c: 77:                 has_digits = 0;
 [e = _has_digits -> -> 0 `i `a ]
 "78
 [; ;uart.c: 78:                 break;
-[e $U 33  ]
+[e $U 35  ]
 "79
 [; ;uart.c: 79:             }
 }
-[e :U 34 ]
+[e :U 36 ]
 "80
 [; ;uart.c: 80:             has_digits = 1;
 [e = _has_digits -> -> 1 `i `a ]
@@ -371,46 +399,46 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _acc + * _acc -> -> 10 `i `l -> - -> _c `ui -> 48 `ui `l ]
 "82
 [; ;uart.c: 82:             if (!negative && (acc > (int32_t) (0x7fff))) {
-[e $ ! && ! != -> _negative `i -> 0 `i > _acc -> -> 32767 `i `l 35  ]
+[e $ ! && ! != -> _negative `i -> 0 `i > _acc -> -> 32767 `i `l 37  ]
 {
 "83
 [; ;uart.c: 83:                 has_digits = 0;
 [e = _has_digits -> -> 0 `i `a ]
 "84
 [; ;uart.c: 84:                 break;
-[e $U 33  ]
+[e $U 35  ]
 "85
 [; ;uart.c: 85:             }
 }
-[e :U 35 ]
+[e :U 37 ]
 "86
 [; ;uart.c: 86:             if (negative && ((-acc)<(int32_t) (-1-0x7fff))) {
-[e $ ! && != -> _negative `i -> 0 `i < -U _acc -> - -U -> 1 `i -> 32767 `i `l 36  ]
+[e $ ! && != -> _negative `i -> 0 `i < -U _acc -> - -U -> 1 `i -> 32767 `i `l 38  ]
 {
 "87
 [; ;uart.c: 87:                 has_digits = 0;
 [e = _has_digits -> -> 0 `i `a ]
 "88
 [; ;uart.c: 88:                 break;
-[e $U 33  ]
+[e $U 35  ]
 "89
 [; ;uart.c: 89:             }
 }
-[e :U 36 ]
+[e :U 38 ]
 "90
 [; ;uart.c: 90:             i = (uint8_t) (i + 1U);
 [e = _i -> + -> _i `ui -> 1 `ui `uc ]
 "91
 [; ;uart.c: 91:         }
 }
-[e :U 31 ]
+[e :U 33 ]
 "74
 [; ;uart.c: 74:         while (s[i] != '\0') {
-[e $ != -> *U + _s * -> _i `ux -> -> # *U _s `ui `ux `ui -> 0 `ui 32  ]
-[e :U 33 ]
+[e $ != -> *U + _s * -> _i `ux -> -> # *U _s `ui `ux `ui -> 0 `ui 34  ]
+[e :U 35 ]
 "92
 [; ;uart.c: 92:         if (has_digits) {
-[e $ ! != -> _has_digits `i -> 0 `i 37  ]
+[e $ ! != -> _has_digits `i -> 0 `i 39  ]
 {
 "93
 [; ;uart.c: 93:             int32_t signed_val = negative ? (-acc) : acc;
@@ -425,236 +453,229 @@ Version 4.0 HI-TECH Software Intermediate Code
 "96
 [; ;uart.c: 96:         }
 }
-[e :U 37 ]
+[e :U 39 ]
 "97
 [; ;uart.c: 97:     }
 }
-[e :U 26 ]
+[e :U 28 ]
 "98
 [; ;uart.c: 98:     return ok;
 [e ) _ok ]
-[e $UE 25  ]
+[e $UE 27  ]
 "99
 [; ;uart.c: 99: }
-[e :UE 25 ]
+[e :UE 27 ]
 }
 "101
-[; ;uart.c: 101: status_t uart_rx_init(uart_line_rx_ctx_t * const ctx) {
-[v _uart_rx_init `(E209 ~T0 @X0 1 ef1`C*S4 ]
+[; ;uart.c: 101: static void u32_to_dec(uint32_t val, char * const out_buf, uint8_t buf_size) {
+[v _u32_to_dec `(v ~T0 @X0 1 sf3`ul`C*uc`uc ]
 {
-[e :U _uart_rx_init ]
-[v F418 `*S4 ~T0 @X0 1 t ]
-[v _ctx `C*S4 ~T0 @X0 1 r1 ]
+[e :U _u32_to_dec ]
+[v _val `ul ~T0 @X0 1 r1 ]
+[v F502 `*uc ~T0 @X0 1 t ]
+[v _out_buf `C*uc ~T0 @X0 1 r2 ]
+[v _buf_size `uc ~T0 @X0 1 r3 ]
 [f ]
 "102
-[; ;uart.c: 102:     status_t ret = STATUS_OK;
-[v _ret `E209 ~T0 @X0 1 a ]
-[e = _ret . `E209 0 ]
+[; ;uart.c: 102:     char tmp[11];
+[v _tmp `uc ~T0 @X0 -> 11 `i a ]
 "103
-[; ;uart.c: 103:     if (ctx == ((void*)0)) {
-[e $ ! == _ctx -> -> -> 0 `i `*v `*S4 39  ]
-{
+[; ;uart.c: 103:     uint8_t idx = 0U;
+[v _idx `uc ~T0 @X0 1 a ]
+[e = _idx -> -> 0 `ui `uc ]
 "104
-[; ;uart.c: 104:         ret = STATUS_ERR_NULL_PTR;
-[e = _ret . `E209 1 ]
+[; ;uart.c: 104:     uint8_t out_idx = 0U;
+[v _out_idx `uc ~T0 @X0 1 a ]
+[e = _out_idx -> -> 0 `ui `uc ]
 "105
-[; ;uart.c: 105:     } else {
-}
-[e $U 40  ]
-[e :U 39 ]
+[; ;uart.c: 105:     if ((out_buf != ((void*)0)) && (buf_size > 1U)) {
+[e $ ! && != _out_buf -> -> -> 0 `i `*v `*uc > -> _buf_size `ui -> 1 `ui 41  ]
 {
 "106
-[; ;uart.c: 106:         (void) memset(ctx->line_buf, 0, sizeof (ctx->line_buf));
-[e ( _memset (3 , , -> &U . *U _ctx 0 `*v -> 0 `i * -> # *U &U . *U _ctx 0 `ui -> -> 24 `i `ui ]
+[; ;uart.c: 106:         if (val == 0UL) {
+[e $ ! == _val -> 0 `ul 42  ]
+{
 "107
-[; ;uart.c: 107:         ctx->len = 0U;
-[e = . *U _ctx 1 -> -> 0 `ui `uc ]
+[; ;uart.c: 107:             tmp[idx++] = '0';
+[e = *U + &U _tmp * -> ++ _idx -> -> 1 `i `uc `ux -> -> # *U &U _tmp `ui `ux -> -> 48 `ui `uc ]
 "108
-[; ;uart.c: 108:         ctx->overflow_flag = 0;
-[e = . *U _ctx 2 -> -> 0 `i `a ]
-"109
-[; ;uart.c: 109:     }
-}
-[e :U 40 ]
-"110
-[; ;uart.c: 110:     return ret;
-[e ) _ret ]
-[e $UE 38  ]
-"111
-[; ;uart.c: 111: }
-[e :UE 38 ]
-}
-"113
-[; ;uart.c: 113: status_t uart_rx_feed_byte(uart_line_rx_ctx_t * const ctx, uint8_t byte_val, _Bool * const out_line_ready) {
-[v _uart_rx_feed_byte `(E209 ~T0 @X0 1 ef3`C*S4`uc`C*a ]
-{
-[e :U _uart_rx_feed_byte ]
-[v F424 `*S4 ~T0 @X0 1 t ]
-[v _ctx `C*S4 ~T0 @X0 1 r1 ]
-[v _byte_val `uc ~T0 @X0 1 r2 ]
-[v F427 `*a ~T0 @X0 1 t ]
-[v _out_line_ready `C*a ~T0 @X0 1 r3 ]
-[f ]
-"114
-[; ;uart.c: 114:     status_t ret = STATUS_OK;
-[v _ret `E209 ~T0 @X0 1 a ]
-[e = _ret . `E209 0 ]
-"115
-[; ;uart.c: 115:     if ((ctx == ((void*)0)) || (out_line_ready == ((void*)0))) {
-[e $ ! || == _ctx -> -> -> 0 `i `*v `*S4 == _out_line_ready -> -> -> 0 `i `*v `*a 42  ]
-{
-"116
-[; ;uart.c: 116:         ret = STATUS_ERR_NULL_PTR;
-[e = _ret . `E209 1 ]
-"117
-[; ;uart.c: 117:     } else {
+[; ;uart.c: 108:         } else {
 }
 [e $U 43  ]
 [e :U 42 ]
 {
-"118
-[; ;uart.c: 118:         *out_line_ready = 0;
-[e = *U _out_line_ready -> -> 0 `i `a ]
-"125
-[; ;uart.c: 125:         if ((byte_val == (uint8_t) '\n') || (byte_val == (uint8_t) '\r')) {
-[e $ ! || == -> _byte_val `i -> -> -> 10 `ui `uc `i == -> _byte_val `i -> -> -> 13 `ui `uc `i 44  ]
-{
-"126
-[; ;uart.c: 126:             if (ctx->len > 0U) {
-[e $ ! > -> . *U _ctx 1 `ui -> 0 `ui 45  ]
-{
-"127
-[; ;uart.c: 127:                 ctx->line_buf[ctx->len] = '\0';
-[e = *U + &U . *U _ctx 0 * -> . *U _ctx 1 `ux -> -> # *U &U . *U _ctx 0 `ui `ux -> -> 0 `ui `uc ]
-"128
-[; ;uart.c: 128:                 *out_line_ready = 1;
-[e = *U _out_line_ready -> -> 1 `i `a ]
-"129
-[; ;uart.c: 129:             }
-}
+"109
+[; ;uart.c: 109:             while ((val > 0UL) && (idx < (uint8_t) sizeof (tmp))) {
+[e $U 44  ]
 [e :U 45 ]
-"130
-[; ;uart.c: 130:         } else if (byte_val == (uint8_t) '\r') {
+{
+"110
+[; ;uart.c: 110:                 tmp[idx++] = (char) ('0' + (char) (val % 10UL));
+[e = *U + &U _tmp * -> ++ _idx -> -> 1 `i `uc `ux -> -> # *U &U _tmp `ui `ux -> + -> 48 `ui -> -> % _val -> 10 `ul `uc `ui `uc ]
+"111
+[; ;uart.c: 111:                 val /= 10UL;
+[e =/ _val -> 10 `ul ]
+"112
+[; ;uart.c: 112:             }
 }
-[e $U 46  ]
 [e :U 44 ]
-[e $ ! == -> _byte_val `i -> -> -> 13 `ui `uc `i 47  ]
-{
-"131
-[; ;uart.c: 131:         } else {
-}
-[e $U 48  ]
-[e :U 47 ]
-{
-"132
-[; ;uart.c: 132:             if ((!ctx->overflow_flag)&&(ctx->len < (uint8_t) ((24U) - 1U))) {
-[e $ ! && ! != -> . *U _ctx 2 `i -> 0 `i < -> . *U _ctx 1 `i -> -> - -> 24 `ui -> 1 `ui `uc `i 49  ]
-{
-"133
-[; ;uart.c: 133:                 ctx->line_buf[ctx->len] = (char) byte_val;
-[e = *U + &U . *U _ctx 0 * -> . *U _ctx 1 `ux -> -> # *U &U . *U _ctx 0 `ui `ux -> _byte_val `uc ]
-"134
-[; ;uart.c: 134:                 ctx->len = (uint8_t) (ctx->len + 1U);
-[e = . *U _ctx 1 -> + -> . *U _ctx 1 `ui -> 1 `ui `uc ]
-"135
-[; ;uart.c: 135:             } else {
-}
-[e $U 50  ]
-[e :U 49 ]
-{
-"136
-[; ;uart.c: 136:                 ctx->overflow_flag = 1;
-[e = . *U _ctx 2 -> -> 1 `i `a ]
-"137
-[; ;uart.c: 137:             }
-}
-[e :U 50 ]
-"138
-[; ;uart.c: 138:         }
-}
-[e :U 48 ]
+"109
+[; ;uart.c: 109:             while ((val > 0UL) && (idx < (uint8_t) sizeof (tmp))) {
+[e $ && > _val -> 0 `ul < -> _idx `i -> -> -> # _tmp `ui `uc `i 45  ]
 [e :U 46 ]
-"139
-[; ;uart.c: 139:     }
+"113
+[; ;uart.c: 113:         }
 }
 [e :U 43 ]
-"140
-[; ;uart.c: 140:     return ret;
-[e ) _ret ]
-[e $UE 41  ]
-"141
-[; ;uart.c: 141: }
-[e :UE 41 ]
-}
-"143
-[; ;uart.c: 143: status_t uart_parse_line(const char * const line, uart_line_kind_t * const out_kind, sample_t * const out_sample) {
-[v _uart_parse_line `(E209 ~T0 @X0 1 ef3`C*Cuc`C*E321`C*s ]
+"114
+[; ;uart.c: 114:         while ((idx > 0U) && (out_idx < (uint8_t) (buf_size - 1U))) {
+[e $U 47  ]
+[e :U 48 ]
 {
-[e :U _uart_parse_line ]
-[v F434 `*Cuc ~T0 @X0 1 t ]
-[v _line `C*Cuc ~T0 @X0 1 r1 ]
-[v F436 `*E321 ~T0 @X0 1 t ]
-[v _out_kind `C*E321 ~T0 @X0 1 r2 ]
-[v F438 `*s ~T0 @X0 1 t ]
-[v _out_sample `C*s ~T0 @X0 1 r3 ]
+"115
+[; ;uart.c: 115:             out_buf[out_idx++] = tmp[--idx];
+[e = *U + _out_buf * -> ++ _out_idx -> -> 1 `i `uc `ux -> -> # *U _out_buf `ui `ux *U + &U _tmp * -> =- _idx -> -> 1 `i `uc `ux -> -> # *U &U _tmp `ui `ux ]
+"116
+[; ;uart.c: 116:         }
+}
+[e :U 47 ]
+"114
+[; ;uart.c: 114:         while ((idx > 0U) && (out_idx < (uint8_t) (buf_size - 1U))) {
+[e $ && > -> _idx `ui -> 0 `ui < -> _out_idx `i -> -> - -> _buf_size `ui -> 1 `ui `uc `i 48  ]
+[e :U 49 ]
+"117
+[; ;uart.c: 117:         out_buf[out_idx] = '\0';
+[e = *U + _out_buf * -> _out_idx `ux -> -> # *U _out_buf `ui `ux -> -> 0 `ui `uc ]
+"118
+[; ;uart.c: 118:     }
+}
+[e :U 41 ]
+"119
+[; ;uart.c: 119: }
+[e :UE 40 ]
+}
+"121
+[; ;uart.c: 121: static uint32_t abs_diff_sample(sample_t a, sample_t b) {
+[v _abs_diff_sample `(ul ~T0 @X0 1 sf2`s`s ]
+{
+[e :U _abs_diff_sample ]
+[v _a `s ~T0 @X0 1 r1 ]
+[v _b `s ~T0 @X0 1 r2 ]
 [f ]
-"144
-[; ;uart.c: 144:     status_t ret = STATUS_OK;
+"122
+[; ;uart.c: 122:     int32_t d = (int32_t) a - (int32_t) b;
+[v _d `l ~T0 @X0 1 a ]
+[e = _d - -> _a `l -> _b `l ]
+"123
+[; ;uart.c: 123:     return (d >= 0) ? (uint32_t) d : (uint32_t) (-d);
+[e ) ? >= _d -> -> 0 `i `l : -> _d `ul -> -U _d `ul ]
+[e $UE 50  ]
+"124
+[; ;uart.c: 124: }
+[e :UE 50 ]
+}
+"127
+[; ;uart.c: 127: status_t uart_rx_init(uart_line_rx_ctx_t * const ctx) {
+[v _uart_rx_init `(E209 ~T0 @X0 1 ef1`C*S6 ]
+{
+[e :U _uart_rx_init ]
+[v F514 `*S6 ~T0 @X0 1 t ]
+[v _ctx `C*S6 ~T0 @X0 1 r1 ]
+[f ]
+"128
+[; ;uart.c: 128:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"145
-[; ;uart.c: 145:     if ((line == ((void*)0)) || (out_kind == ((void*)0)) || (out_sample == ((void*)0))) {
-[e $ ! || || == _line -> -> -> 0 `i `*v `*Cuc == _out_kind -> -> -> 0 `i `*v `*E321 == _out_sample -> -> -> 0 `i `*v `*s 52  ]
+"129
+[; ;uart.c: 129:     if (ctx == ((void*)0)) {
+[e $ ! == _ctx -> -> -> 0 `i `*v `*S6 52  ]
 {
-"146
-[; ;uart.c: 146:         ret = STATUS_ERR_NULL_PTR;
+"130
+[; ;uart.c: 130:         ret = STATUS_ERR_NULL_PTR;
 [e = _ret . `E209 1 ]
-"147
-[; ;uart.c: 147:     } else {
+"131
+[; ;uart.c: 131:     } else {
 }
 [e $U 53  ]
 [e :U 52 ]
 {
-"148
-[; ;uart.c: 148:         *out_sample = 0;
-[e = *U _out_sample -> -> 0 `i `s ]
-"149
-[; ;uart.c: 149:         if (line[0] == '\0') {
-[e $ ! == -> *U + _line * -> -> 0 `i `x -> -> # *U _line `i `x `ui -> 0 `ui 54  ]
-{
-"150
-[; ;uart.c: 150:             *out_kind = UART_LINE_EMPTY;
-[e = *U _out_kind . `E321 0 ]
-"151
-[; ;uart.c: 151:         } else if ((strcmp(line, "END") == 0) || (strcmp(line, ".") == 0)) {
+"132
+[; ;uart.c: 132:         (void) memset(ctx->line_buf, 0, sizeof (ctx->line_buf));
+[e ( _memset (3 , , -> &U . *U _ctx 0 `*v -> 0 `i * -> # *U &U . *U _ctx 0 `ui -> -> 24 `i `ui ]
+"133
+[; ;uart.c: 133:         ctx->len = 0U;
+[e = . *U _ctx 1 -> -> 0 `ui `uc ]
+"134
+[; ;uart.c: 134:         ctx->overflow_flag = 0;
+[e = . *U _ctx 2 -> -> 0 `i `a ]
+"135
+[; ;uart.c: 135:     }
 }
-[e $U 55  ]
-[e :U 54 ]
-[e $ ! || == ( _strcmp (2 , _line :s 1C -> 0 `i == ( _strcmp (2 , _line :s 2C -> 0 `i 56  ]
+[e :U 53 ]
+"136
+[; ;uart.c: 136:     return ret;
+[e ) _ret ]
+[e $UE 51  ]
+"137
+[; ;uart.c: 137: }
+[e :UE 51 ]
+}
+"139
+[; ;uart.c: 139: status_t uart_rx_feed_byte(uart_line_rx_ctx_t * const ctx, uint8_t byte_val, _Bool * const out_line_ready) {
+[v _uart_rx_feed_byte `(E209 ~T0 @X0 1 ef3`C*S6`uc`C*a ]
+{
+[e :U _uart_rx_feed_byte ]
+[v F520 `*S6 ~T0 @X0 1 t ]
+[v _ctx `C*S6 ~T0 @X0 1 r1 ]
+[v _byte_val `uc ~T0 @X0 1 r2 ]
+[v F523 `*a ~T0 @X0 1 t ]
+[v _out_line_ready `C*a ~T0 @X0 1 r3 ]
+[f ]
+"140
+[; ;uart.c: 140:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"141
+[; ;uart.c: 141:     if ((ctx == ((void*)0)) || (out_line_ready == ((void*)0))) {
+[e $ ! || == _ctx -> -> -> 0 `i `*v `*S6 == _out_line_ready -> -> -> 0 `i `*v `*a 55  ]
+{
+"142
+[; ;uart.c: 142:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"143
+[; ;uart.c: 143:     } else {
+}
+[e $U 56  ]
+[e :U 55 ]
+{
+"144
+[; ;uart.c: 144:         *out_line_ready = 0;
+[e = *U _out_line_ready -> -> 0 `i `a ]
+"151
+[; ;uart.c: 151:         if ((byte_val == (uint8_t) '\n') || (byte_val == (uint8_t) '\r')) {
+[e $ ! || == -> _byte_val `i -> -> -> 10 `ui `uc `i == -> _byte_val `i -> -> -> 13 `ui `uc `i 57  ]
 {
 "152
-[; ;uart.c: 152:             *out_kind = UART_LINE_END_STREAM;
-[e = *U _out_kind . `E321 2 ]
-"153
-[; ;uart.c: 153:         } else if (strcmp(line, "ERR") == 0) {
-}
-[e $U 57  ]
-[e :U 56 ]
-[e $ ! == ( _strcmp (2 , _line :s 3C -> 0 `i 58  ]
+[; ;uart.c: 152:             if (ctx->len > 0U) {
+[e $ ! > -> . *U _ctx 1 `ui -> 0 `ui 58  ]
 {
+"153
+[; ;uart.c: 153:                 ctx->line_buf[ctx->len] = '\0';
+[e = *U + &U . *U _ctx 0 * -> . *U _ctx 1 `ux -> -> # *U &U . *U _ctx 0 `ui `ux -> -> 0 `ui `uc ]
 "154
-[; ;uart.c: 154:             *out_kind = UART_LINE_SIM_ERROR;
-[e = *U _out_kind . `E321 3 ]
+[; ;uart.c: 154:                 *out_line_ready = 1;
+[e = *U _out_line_ready -> -> 1 `i `a ]
 "155
-[; ;uart.c: 155:         } else if (strcmp(line, "CLR") == 0) {
+[; ;uart.c: 155:             }
+}
+[e :U 58 ]
+"156
+[; ;uart.c: 156:         } else if (byte_val == (uint8_t) '\r') {
 }
 [e $U 59  ]
-[e :U 58 ]
-[e $ ! == ( _strcmp (2 , _line :s 4C -> 0 `i 60  ]
+[e :U 57 ]
+[e $ ! == -> _byte_val `i -> -> -> 13 `ui `uc `i 60  ]
 {
-"156
-[; ;uart.c: 156:             *out_kind = UART_LINE_CLEAR_FAULT;
-[e = *U _out_kind . `E321 4 ]
 "157
 [; ;uart.c: 157:         } else {
 }
@@ -662,243 +683,631 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 60 ]
 {
 "158
-[; ;uart.c: 158:             sample_t parsed = 0;
-[v _parsed `s ~T0 @X0 1 a ]
-[e = _parsed -> -> 0 `i `s ]
-"159
-[; ;uart.c: 159:             if (parse_int16_strict(line, &parsed)) {
-[e $ ! != -> ( _parse_int16_strict (2 , _line &U _parsed `i -> 0 `i 62  ]
+[; ;uart.c: 158:             if ((!ctx->overflow_flag)&&(ctx->len < (uint8_t) ((24U) - 1U))) {
+[e $ ! && ! != -> . *U _ctx 2 `i -> 0 `i < -> . *U _ctx 1 `i -> -> - -> 24 `ui -> 1 `ui `uc `i 62  ]
 {
+"159
+[; ;uart.c: 159:                 ctx->line_buf[ctx->len] = (char) byte_val;
+[e = *U + &U . *U _ctx 0 * -> . *U _ctx 1 `ux -> -> # *U &U . *U _ctx 0 `ui `ux -> _byte_val `uc ]
 "160
-[; ;uart.c: 160:                 *out_sample = parsed;
-[e = *U _out_sample _parsed ]
+[; ;uart.c: 160:                 ctx->len = (uint8_t) (ctx->len + 1U);
+[e = . *U _ctx 1 -> + -> . *U _ctx 1 `ui -> 1 `ui `uc ]
 "161
-[; ;uart.c: 161:                 *out_kind = UART_LINE_SAMPLE;
-[e = *U _out_kind . `E321 1 ]
-"162
-[; ;uart.c: 162:             } else {
+[; ;uart.c: 161:             } else {
 }
 [e $U 63  ]
 [e :U 62 ]
 {
+"162
+[; ;uart.c: 162:                 ctx->overflow_flag = 1;
+[e = . *U _ctx 2 -> -> 1 `i `a ]
 "163
-[; ;uart.c: 163:                 *out_kind = UART_LINE_INVALID;
-[e = *U _out_kind . `E321 5 ]
-"164
-[; ;uart.c: 164:             }
+[; ;uart.c: 163:             }
 }
 [e :U 63 ]
-"165
-[; ;uart.c: 165:         }
+"164
+[; ;uart.c: 164:         }
 }
 [e :U 61 ]
 [e :U 59 ]
-[e :U 57 ]
-[e :U 55 ]
+"165
+[; ;uart.c: 165:     }
+}
+[e :U 56 ]
 "166
-[; ;uart.c: 166:     }
-}
-[e :U 53 ]
-"167
-[; ;uart.c: 167:     return ret;
+[; ;uart.c: 166:     return ret;
 [e ) _ret ]
-[e $UE 51  ]
-"168
-[; ;uart.c: 168: }
-[e :UE 51 ]
+[e $UE 54  ]
+"167
+[; ;uart.c: 167: }
+[e :UE 54 ]
 }
-"170
-[; ;uart.c: 170: status_t uart_export_csv(const signal_buffer_t * const buf, const data_ctx_t * const proc_ctx, uart_write_str_fn_t write_fn) {
-[v _uart_export_csv `(E209 ~T0 @X0 1 ef3`C*CS2`C*CS3`*F444 ]
+"169
+[; ;uart.c: 169: status_t uart_parse_line(const char * const line, uart_line_kind_t * const out_kind, sample_t * const out_sample) {
+[v _uart_parse_line `(E209 ~T0 @X0 1 ef3`C*Cuc`C*E398`C*s ]
 {
-[e :U _uart_export_csv ]
-[v F447 `*CS2 ~T0 @X0 1 t ]
-[v _buf `C*CS2 ~T0 @X0 1 r1 ]
-[v F449 `*CS3 ~T0 @X0 1 t ]
-[v _proc_ctx `C*CS3 ~T0 @X0 1 r2 ]
-[v _write_fn `*F451 ~T0 @X0 1 r3 ]
+[e :U _uart_parse_line ]
+[v F530 `*Cuc ~T0 @X0 1 t ]
+[v _line `C*Cuc ~T0 @X0 1 r1 ]
+[v F532 `*E398 ~T0 @X0 1 t ]
+[v _out_kind `C*E398 ~T0 @X0 1 r2 ]
+[v F534 `*s ~T0 @X0 1 t ]
+[v _out_sample `C*s ~T0 @X0 1 r3 ]
 [f ]
-"171
-[; ;uart.c: 171:     status_t ret = STATUS_OK;
+"170
+[; ;uart.c: 170:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"172
-[; ;uart.c: 172:     if ((buf == ((void*)0)) || (write_fn == ((void*)0)) || (proc_ctx == ((void*)0))) {
-[e $ ! || || == _buf -> -> -> 0 `i `*v `*CS2 == _write_fn -> -> -> 0 `i `*v `*F454 == _proc_ctx -> -> -> 0 `i `*v `*CS3 65  ]
+"171
+[; ;uart.c: 171:     if ((line == ((void*)0)) || (out_kind == ((void*)0)) || (out_sample == ((void*)0))) {
+[e $ ! || || == _line -> -> -> 0 `i `*v `*Cuc == _out_kind -> -> -> 0 `i `*v `*E398 == _out_sample -> -> -> 0 `i `*v `*s 65  ]
 {
-"173
-[; ;uart.c: 173:         ret = STATUS_ERR_NULL_PTR;
+"172
+[; ;uart.c: 172:         ret = STATUS_ERR_NULL_PTR;
 [e = _ret . `E209 1 ]
-"174
-[; ;uart.c: 174:     } else if ((buf->count == 0U) || (!buf->imported_done)) {
+"173
+[; ;uart.c: 173:     } else {
 }
 [e $U 66  ]
 [e :U 65 ]
-[e $ ! || == -> . *U _buf 3 `ui -> 0 `ui ! != -> . *U _buf 4 `i -> 0 `i 67  ]
 {
+"174
+[; ;uart.c: 174:         *out_sample = 0;
+[e = *U _out_sample -> -> 0 `i `s ]
 "175
-[; ;uart.c: 175:         ret = STATUS_ERR_INVALID_STATE;
-[e = _ret . `E209 4 ]
+[; ;uart.c: 175:         if (line[0] == '\0') {
+[e $ ! == -> *U + _line * -> -> 0 `i `x -> -> # *U _line `i `x `ui -> 0 `ui 67  ]
+{
 "176
-[; ;uart.c: 176:     } else {
+[; ;uart.c: 176:             *out_kind = UART_LINE_EMPTY;
+[e = *U _out_kind . `E398 0 ]
+"177
+[; ;uart.c: 177:         } else if ((strcmp(line, "END") == 0) || (strcmp(line, ".") == 0)) {
 }
 [e $U 68  ]
 [e :U 67 ]
+[e $ ! || == ( _strcmp (2 , _line :s 1C -> 0 `i == ( _strcmp (2 , _line :s 2C -> 0 `i 69  ]
 {
-"177
-[; ;uart.c: 177:         char num_buf[8];
-[v _num_buf `uc ~T0 @X0 -> 8 `i a ]
 "178
-[; ;uart.c: 178:         sample_idx_t i = 0U;
-[v _i `us ~T0 @X0 1 a ]
-[e = _i -> -> 0 `ui `us ]
+[; ;uart.c: 178:             *out_kind = UART_LINE_END_STREAM;
+[e = *U _out_kind . `E398 2 ]
 "179
-[; ;uart.c: 179:         emit_str(write_fn, "\r\n---CSV_START---\r\n");
-[e ( _emit_str (2 , _write_fn :s 5C ]
-"180
-[; ;uart.c: 180:         while (i < buf->count) {
-[e $U 69  ]
-[e :U 70 ]
-{
-"181
-[; ;uart.c: 181:             sample_t c_val = 0;
-[v _c_val `s ~T0 @X0 1 a ]
-[e = _c_val -> -> 0 `i `s ]
-"182
-[; ;uart.c: 182:             if (proc_ctx->threshold_applied) {
-[e $ ! != -> . *U _proc_ctx 0 `i -> 0 `i 72  ]
-{
-"183
-[; ;uart.c: 183:                 c_val = proc_ctx->exported_result[i];
-[e = _c_val *U + &U . *U _proc_ctx 4 * -> _i `ux -> -> # *U &U . *U _proc_ctx 4 `ui `ux ]
-"184
-[; ;uart.c: 184:             } else {
+[; ;uart.c: 179:         } else if (strcmp(line, "ERR") == 0) {
 }
-[e $U 73  ]
-[e :U 72 ]
+[e $U 70  ]
+[e :U 69 ]
+[e $ ! == ( _strcmp (2 , _line :s 3C -> 0 `i 71  ]
 {
+"180
+[; ;uart.c: 180:             *out_kind = UART_LINE_SIM_ERROR;
+[e = *U _out_kind . `E398 3 ]
+"181
+[; ;uart.c: 181:         } else if (strcmp(line, "CLR") == 0) {
+}
+[e $U 72  ]
+[e :U 71 ]
+[e $ ! == ( _strcmp (2 , _line :s 4C -> 0 `i 73  ]
+{
+"182
+[; ;uart.c: 182:             *out_kind = UART_LINE_CLEAR_FAULT;
+[e = *U _out_kind . `E398 4 ]
+"183
+[; ;uart.c: 183:         } else {
+}
+[e $U 74  ]
+[e :U 73 ]
+{
+"184
+[; ;uart.c: 184:             sample_t parsed = 0;
+[v _parsed `s ~T0 @X0 1 a ]
+[e = _parsed -> -> 0 `i `s ]
 "185
-[; ;uart.c: 185:                 ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &c_val);
-[e = _ret ( _sigbuf_get_sample (4 , , , _buf . `E217 2 _i &U _c_val ]
-"186
-[; ;uart.c: 186:                 if (ret != STATUS_OK) {
-[e $ ! != -> _ret `ui -> . `E209 0 `ui 74  ]
+[; ;uart.c: 185:             if (parse_int16_strict(line, &parsed)) {
+[e $ ! != -> ( _parse_int16_strict (2 , _line &U _parsed `i -> 0 `i 75  ]
 {
+"186
+[; ;uart.c: 186:                 *out_sample = parsed;
+[e = *U _out_sample _parsed ]
 "187
-[; ;uart.c: 187:                     break;
-[e $U 71  ]
+[; ;uart.c: 187:                 *out_kind = UART_LINE_SAMPLE;
+[e = *U _out_kind . `E398 1 ]
 "188
-[; ;uart.c: 188:                 }
+[; ;uart.c: 188:             } else {
+}
+[e $U 76  ]
+[e :U 75 ]
+{
+"189
+[; ;uart.c: 189:                 *out_kind = UART_LINE_INVALID;
+[e = *U _out_kind . `E398 5 ]
+"190
+[; ;uart.c: 190:             }
+}
+[e :U 76 ]
+"191
+[; ;uart.c: 191:         }
 }
 [e :U 74 ]
-"189
-[; ;uart.c: 189:             }
-}
-[e :U 73 ]
-"190
-[; ;uart.c: 190:             u16_to_dec((uint16_t) i, num_buf, (uint8_t)sizeof (num_buf));
-[e ( _u16_to_dec (3 , , _i &U _num_buf -> -> # _num_buf `ui `uc ]
-"191
-[; ;uart.c: 191:             emit_str(write_fn, num_buf);
-[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
-"192
-[; ;uart.c: 192:             emit_str(write_fn, ",");
-[e ( _emit_str (2 , _write_fn :s 6C ]
-"194
-[; ;uart.c: 194:             i16_to_dec(c_val, num_buf, (uint8_t)sizeof (num_buf));
-[e ( _i16_to_dec (3 , , _c_val &U _num_buf -> -> -> # _num_buf `ui `uc `us ]
-"195
-[; ;uart.c: 195:             emit_str(write_fn, num_buf);
-[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
-"196
-[; ;uart.c: 196:             emit_str(write_fn, "\r\n");
-[e ( _emit_str (2 , _write_fn :s 7C ]
-"197
-[; ;uart.c: 197:             i = (sample_idx_t) (i + 1U);
-[e = _i -> + -> _i `ui -> 1 `ui `us ]
-"198
-[; ;uart.c: 198:         }
-}
-[e :U 69 ]
-"180
-[; ;uart.c: 180:         while (i < buf->count) {
-[e $ < -> _i `ui -> . *U _buf 3 `ui 70  ]
-[e :U 71 ]
-"199
-[; ;uart.c: 199:         if (ret == STATUS_OK) {
-[e $ ! == -> _ret `ui -> . `E209 0 `ui 75  ]
-{
-"200
-[; ;uart.c: 200:             emit_str(write_fn, "---CSV_END---\r\n");
-[e ( _emit_str (2 , _write_fn :s 8C ]
-"201
-[; ;uart.c: 201:         }
-}
-[e :U 75 ]
-"202
-[; ;uart.c: 202:     }
-}
+[e :U 72 ]
+[e :U 70 ]
 [e :U 68 ]
+"192
+[; ;uart.c: 192:     }
+}
 [e :U 66 ]
-"203
-[; ;uart.c: 203:     return ret;
+"193
+[; ;uart.c: 193:     return ret;
 [e ) _ret ]
 [e $UE 64  ]
-"205
-[; ;uart.c: 205: }
+"194
+[; ;uart.c: 194: }
 [e :UE 64 ]
 }
-"207
-[; ;uart.c: 207: status_t uart_rx_reset_line(uart_line_rx_ctx_t * const ctx) {
-[v _uart_rx_reset_line `(E209 ~T0 @X0 1 ef1`C*S4 ]
+"196
+[; ;uart.c: 196: status_t uart_export_csv(const signal_buffer_t * const buf,
+[v _uart_export_csv `(E209 ~T0 @X0 1 ef5`C*CS2`C*CS3`C*CS4`C*CS5`*F542 ]
+"200
+[; ;uart.c: 200:                          uart_write_str_fn_t write_fn) {
 {
-[e :U _uart_rx_reset_line ]
-[v F462 `*S4 ~T0 @X0 1 t ]
-[v _ctx `C*S4 ~T0 @X0 1 r1 ]
+[e :U _uart_export_csv ]
+[v F545 `*CS2 ~T0 @X0 1 t ]
+"196
+[; ;uart.c: 196: status_t uart_export_csv(const signal_buffer_t * const buf,
+[v _buf `C*CS2 ~T0 @X0 1 r1 ]
+[v F547 `*CS3 ~T0 @X0 1 t ]
+"197
+[; ;uart.c: 197:                          const data_ctx_t * const proc_ctx,
+[v _proc_ctx `C*CS3 ~T0 @X0 1 r2 ]
+[v F549 `*CS4 ~T0 @X0 1 t ]
+"198
+[; ;uart.c: 198:                          const noise_ctx_t * const noise_ctx,
+[v _noise_ctx `C*CS4 ~T0 @X0 1 r3 ]
+[v F551 `*CS5 ~T0 @X0 1 t ]
+"199
+[; ;uart.c: 199:                          const filter_ctx_t * const filter_ctx,
+[v _filter_ctx `C*CS5 ~T0 @X0 1 r4 ]
+"200
+[; ;uart.c: 200:                          uart_write_str_fn_t write_fn) {
+[v _write_fn `*F553 ~T0 @X0 1 r5 ]
 [f ]
-"208
-[; ;uart.c: 208:     status_t ret = STATUS_OK;
+"201
+[; ;uart.c: 201:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"209
-[; ;uart.c: 209:     if (ctx == ((void*)0)) {
-[e $ ! == _ctx -> -> -> 0 `i `*v `*S4 77  ]
+"202
+[; ;uart.c: 202:     if ((buf == ((void*)0)) || (proc_ctx == ((void*)0)) || (write_fn == ((void*)0))) {
+[e $ ! || || == _buf -> -> -> 0 `i `*v `*CS2 == _proc_ctx -> -> -> 0 `i `*v `*CS3 == _write_fn -> -> -> 0 `i `*v `*F556 78  ]
 {
-"210
-[; ;uart.c: 210:         ret = STATUS_ERR_NULL_PTR;
+"203
+[; ;uart.c: 203:         ret = STATUS_ERR_NULL_PTR;
 [e = _ret . `E209 1 ]
-"211
-[; ;uart.c: 211:     } else {
+"204
+[; ;uart.c: 204:     } else if ((buf->count == 0U) || (!buf->imported_done)) {
 }
-[e $U 78  ]
-[e :U 77 ]
-{
-"212
-[; ;uart.c: 212:         ctx->len = 0U;
-[e = . *U _ctx 1 -> -> 0 `ui `uc ]
-"213
-[; ;uart.c: 213:         ctx->overflow_flag = 0;
-[e = . *U _ctx 2 -> -> 0 `i `a ]
-"214
-[; ;uart.c: 214:         ctx->line_buf[0] = '\0';
-[e = *U + &U . *U _ctx 0 * -> -> -> 0 `i `ui `ux -> -> # *U &U . *U _ctx 0 `ui `ux -> -> 0 `ui `uc ]
-"215
-[; ;uart.c: 215:     }
-}
+[e $U 79  ]
 [e :U 78 ]
-"216
-[; ;uart.c: 216:     return ret;
-[e ) _ret ]
-[e $UE 76  ]
-"217
-[; ;uart.c: 217: }
-[e :UE 76 ]
+[e $ ! || == -> . *U _buf 3 `ui -> 0 `ui ! != -> . *U _buf 4 `i -> 0 `i 80  ]
+{
+"205
+[; ;uart.c: 205:         ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"206
+[; ;uart.c: 206:     } else {
 }
+[e $U 81  ]
+[e :U 80 ]
+{
+"207
+[; ;uart.c: 207:         char num_buf[12];
+[v _num_buf `uc ~T0 @X0 -> 12 `i a ]
+"208
+[; ;uart.c: 208:         uint32_t sum_err_noisy = 0UL;
+[v _sum_err_noisy `ul ~T0 @X0 1 a ]
+[e = _sum_err_noisy -> 0 `ul ]
+"209
+[; ;uart.c: 209:         uint32_t sum_err_filtered = 0UL;
+[v _sum_err_filtered `ul ~T0 @X0 1 a ]
+[e = _sum_err_filtered -> 0 `ul ]
+"211
+[; ;uart.c: 211:         emit_str(write_fn, "\r\n---CSV_START---\r\n# prag_pos=");
+[e ( _emit_str (2 , _write_fn :s 5C ]
+"212
+[; ;uart.c: 212:         i16_to_dec((int16_t) proc_ctx->prag_pos, num_buf, (uint16_t) sizeof (num_buf));
+[e ( _i16_to_dec (3 , , . *U _proc_ctx 1 &U _num_buf -> -> # _num_buf `ui `us ]
+"213
+[; ;uart.c: 213:         emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"214
+[; ;uart.c: 214:         emit_str(write_fn, " prag_neg=");
+[e ( _emit_str (2 , _write_fn :s 6C ]
+"215
+[; ;uart.c: 215:         i16_to_dec((int16_t) proc_ctx->prag_neg, num_buf, (uint16_t) sizeof (num_buf));
+[e ( _i16_to_dec (3 , , . *U _proc_ctx 2 &U _num_buf -> -> # _num_buf `ui `us ]
+"216
+[; ;uart.c: 216:         emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"218
+[; ;uart.c: 218:         if (noise_ctx != ((void*)0)) {
+[e $ ! != _noise_ctx -> -> -> 0 `i `*v `*CS4 82  ]
+{
+"219
+[; ;uart.c: 219:             noise_level_t lvl = NOISE_LEVEL_OFF;
+[v _lvl `E318 ~T0 @X0 1 a ]
+[e = _lvl . `E318 0 ]
+"220
+[; ;uart.c: 220:             if (noise_get_level(noise_ctx, &lvl) == STATUS_OK) {
+[e $ ! == -> ( _noise_get_level (2 , _noise_ctx &U _lvl `ui -> . `E209 0 `ui 83  ]
+{
+"221
+[; ;uart.c: 221:                 emit_str(write_fn, " noise=");
+[e ( _emit_str (2 , _write_fn :s 7C ]
+"222
+[; ;uart.c: 222:                 switch (lvl) {
+[e $U 85  ]
+{
+"223
+[; ;uart.c: 223:                     case NOISE_LEVEL_OFF: emit_str(write_fn, "OFF"); break;
+[e :U 86 ]
+[e ( _emit_str (2 , _write_fn :s 8C ]
+[e $U 84  ]
+"224
+[; ;uart.c: 224:                     case NOISE_LEVEL_LOW: emit_str(write_fn, "LOW"); break;
+[e :U 87 ]
+[e ( _emit_str (2 , _write_fn :s 9C ]
+[e $U 84  ]
+"225
+[; ;uart.c: 225:                     case NOISE_LEVEL_MED: emit_str(write_fn, "MED"); break;
+[e :U 88 ]
+[e ( _emit_str (2 , _write_fn :s 10C ]
+[e $U 84  ]
+"226
+[; ;uart.c: 226:                     case NOISE_LEVEL_HIGH: emit_str(write_fn, "HIGH"); break;
+[e :U 89 ]
+[e ( _emit_str (2 , _write_fn :s 11C ]
+[e $U 84  ]
+"227
+[; ;uart.c: 227:                     default: emit_str(write_fn, "UNK"); break;
+[e :U 90 ]
+[e ( _emit_str (2 , _write_fn :s 12C ]
+[e $U 84  ]
+"228
+[; ;uart.c: 228:                 }
+}
+[e $U 84  ]
+[e :U 85 ]
+[e [\ -> _lvl `ui , $ -> . `E318 0 `ui 86
+ , $ -> . `E318 1 `ui 87
+ , $ -> . `E318 2 `ui 88
+ , $ -> . `E318 3 `ui 89
+ 90 ]
+[e :U 84 ]
+"229
+[; ;uart.c: 229:             }
+}
+[e :U 83 ]
+"230
+[; ;uart.c: 230:         }
+}
+[e :U 82 ]
+"232
+[; ;uart.c: 232:         if (filter_ctx != ((void*)0)) {
+[e $ ! != _filter_ctx -> -> -> 0 `i `*v `*CS5 91  ]
+{
+"233
+[; ;uart.c: 233:             filter_type_t ftype = FILTER_TYPE_MOVING_AVG;
+[v _ftype `E358 ~T0 @X0 1 a ]
+[e = _ftype . `E358 0 ]
+"234
+[; ;uart.c: 234:             if (filter_get_type(filter_ctx, &ftype) == STATUS_OK) {
+[e $ ! == -> ( _filter_get_type (2 , _filter_ctx &U _ftype `ui -> . `E209 0 `ui 92  ]
+{
+"235
+[; ;uart.c: 235:                 emit_str(write_fn, " filter=");
+[e ( _emit_str (2 , _write_fn :s 13C ]
+"236
+[; ;uart.c: 236:                 switch (ftype) {
+[e $U 94  ]
+{
+"237
+[; ;uart.c: 237:                     case FILTER_TYPE_MOVING_AVG: emit_str(write_fn, "MOVING_AVG"); break;
+[e :U 95 ]
+[e ( _emit_str (2 , _write_fn :s 14C ]
+[e $U 93  ]
+"238
+[; ;uart.c: 238:                     case FILTER_TYPE_EMA: emit_str(write_fn, "EMA"); break;
+[e :U 96 ]
+[e ( _emit_str (2 , _write_fn :s 15C ]
+[e $U 93  ]
+"239
+[; ;uart.c: 239:                     case FILTER_TYPE_MEDIAN_3: emit_str(write_fn, "MEDIAN_3"); break;
+[e :U 97 ]
+[e ( _emit_str (2 , _write_fn :s 16C ]
+[e $U 93  ]
+"240
+[; ;uart.c: 240:                     default: emit_str(write_fn, "UNK"); break;
+[e :U 98 ]
+[e ( _emit_str (2 , _write_fn :s 17C ]
+[e $U 93  ]
+"241
+[; ;uart.c: 241:                 }
+}
+[e $U 93  ]
+[e :U 94 ]
+[e [\ -> _ftype `ui , $ -> . `E358 0 `ui 95
+ , $ -> . `E358 1 `ui 96
+ , $ -> . `E358 2 `ui 97
+ 98 ]
+[e :U 93 ]
+"242
+[; ;uart.c: 242:             }
+}
+[e :U 92 ]
+"243
+[; ;uart.c: 243:         }
+}
+[e :U 91 ]
+"245
+[; ;uart.c: 245:         emit_str(write_fn, "\r\nidx,clean,noisy,filtered,final\r\n");
+[e ( _emit_str (2 , _write_fn :s 18C ]
+"247
+[; ;uart.c: 247:         sample_idx_t i = 0U;
+[v _i `us ~T0 @X0 1 a ]
+[e = _i -> -> 0 `ui `us ]
+"248
+[; ;uart.c: 248:         while (i < buf->count) {
+[e $U 99  ]
+[e :U 100 ]
+{
+"249
+[; ;uart.c: 249:             sample_t clean_v = 0;
+[v _clean_v `s ~T0 @X0 1 a ]
+[e = _clean_v -> -> 0 `i `s ]
+"250
+[; ;uart.c: 250:             sample_t noisy_v = 0;
+[v _noisy_v `s ~T0 @X0 1 a ]
+[e = _noisy_v -> -> 0 `i `s ]
+"251
+[; ;uart.c: 251:             sample_t filt_v = 0;
+[v _filt_v `s ~T0 @X0 1 a ]
+[e = _filt_v -> -> 0 `i `s ]
+"252
+[; ;uart.c: 252:             sample_t final_v = 0;
+[v _final_v `s ~T0 @X0 1 a ]
+[e = _final_v -> -> 0 `i `s ]
+"254
+[; ;uart.c: 254:             ret = sigbuf_get_sample(buf, SIGNAL_STAGE_CLEAN, i, &clean_v);
+[e = _ret ( _sigbuf_get_sample (4 , , , _buf . `E217 0 _i &U _clean_v ]
+"255
+[; ;uart.c: 255:             if (ret != STATUS_OK) {
+[e $ ! != -> _ret `ui -> . `E209 0 `ui 102  ]
+{
+"256
+[; ;uart.c: 256:                 break;
+[e $U 101  ]
+"257
+[; ;uart.c: 257:             }
+}
+[e :U 102 ]
+"258
+[; ;uart.c: 258:             noisy_v = buf->has_noisy ? buf->noisy[i] : clean_v;
+[e = _noisy_v -> ? != -> . *U _buf 5 `i -> 0 `i : -> *U + &U . *U _buf 1 * -> _i `ux -> -> # *U &U . *U _buf 1 `ui `ux `i -> _clean_v `i `s ]
+"259
+[; ;uart.c: 259:             filt_v = buf->has_filtered ? buf->filtered[i] : noisy_v;
+[e = _filt_v -> ? != -> . *U _buf 6 `i -> 0 `i : -> *U + &U . *U _buf 2 * -> _i `ux -> -> # *U &U . *U _buf 2 `ui `ux `i -> _noisy_v `i `s ]
+"260
+[; ;uart.c: 260:             final_v = proc_ctx->threshold_applied ? proc_ctx->exported_result[i] : filt_v;
+[e = _final_v -> ? != -> . *U _proc_ctx 0 `i -> 0 `i : -> *U + &U . *U _proc_ctx 4 * -> _i `ux -> -> # *U &U . *U _proc_ctx 4 `ui `ux `i -> _filt_v `i `s ]
+"262
+[; ;uart.c: 262:             sum_err_noisy += abs_diff_sample(clean_v, noisy_v);
+[e =+ _sum_err_noisy ( _abs_diff_sample (2 , _clean_v _noisy_v ]
+"263
+[; ;uart.c: 263:             sum_err_filtered += abs_diff_sample(clean_v, filt_v);
+[e =+ _sum_err_filtered ( _abs_diff_sample (2 , _clean_v _filt_v ]
+"265
+[; ;uart.c: 265:             u16_to_dec((uint16_t) i, num_buf, (uint8_t) sizeof (num_buf));
+[e ( _u16_to_dec (3 , , _i &U _num_buf -> -> # _num_buf `ui `uc ]
+"266
+[; ;uart.c: 266:             emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"267
+[; ;uart.c: 267:             emit_str(write_fn, ",");
+[e ( _emit_str (2 , _write_fn :s 19C ]
+"269
+[; ;uart.c: 269:             i16_to_dec(clean_v, num_buf, (uint16_t) sizeof (num_buf));
+[e ( _i16_to_dec (3 , , _clean_v &U _num_buf -> -> # _num_buf `ui `us ]
+"270
+[; ;uart.c: 270:             emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"271
+[; ;uart.c: 271:             emit_str(write_fn, ",");
+[e ( _emit_str (2 , _write_fn :s 20C ]
+"273
+[; ;uart.c: 273:             i16_to_dec(noisy_v, num_buf, (uint16_t) sizeof (num_buf));
+[e ( _i16_to_dec (3 , , _noisy_v &U _num_buf -> -> # _num_buf `ui `us ]
+"274
+[; ;uart.c: 274:             emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"275
+[; ;uart.c: 275:             emit_str(write_fn, ",");
+[e ( _emit_str (2 , _write_fn :s 21C ]
+"277
+[; ;uart.c: 277:             i16_to_dec(filt_v, num_buf, (uint16_t) sizeof (num_buf));
+[e ( _i16_to_dec (3 , , _filt_v &U _num_buf -> -> # _num_buf `ui `us ]
+"278
+[; ;uart.c: 278:             emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"279
+[; ;uart.c: 279:             emit_str(write_fn, ",");
+[e ( _emit_str (2 , _write_fn :s 22C ]
+"281
+[; ;uart.c: 281:             i16_to_dec(final_v, num_buf, (uint16_t) sizeof (num_buf));
+[e ( _i16_to_dec (3 , , _final_v &U _num_buf -> -> # _num_buf `ui `us ]
+"282
+[; ;uart.c: 282:             emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"283
+[; ;uart.c: 283:             emit_str(write_fn, "\r\n");
+[e ( _emit_str (2 , _write_fn :s 23C ]
+"285
+[; ;uart.c: 285:             i = (sample_idx_t) (i + 1U);
+[e = _i -> + -> _i `ui -> 1 `ui `us ]
+"286
+[; ;uart.c: 286:         }
+}
+[e :U 99 ]
+"248
+[; ;uart.c: 248:         while (i < buf->count) {
+[e $ < -> _i `ui -> . *U _buf 3 `ui 100  ]
+[e :U 101 ]
+"288
+[; ;uart.c: 288:         if (ret == STATUS_OK) {
+[e $ ! == -> _ret `ui -> . `E209 0 `ui 103  ]
+{
+"289
+[; ;uart.c: 289:             uint32_t mae_noisy = sum_err_noisy / (uint32_t) buf->count;
+[v _mae_noisy `ul ~T0 @X0 1 a ]
+[e = _mae_noisy / _sum_err_noisy -> . *U _buf 3 `ul ]
+"290
+[; ;uart.c: 290:             uint32_t mae_filtered = sum_err_filtered / (uint32_t) buf->count;
+[v _mae_filtered `ul ~T0 @X0 1 a ]
+[e = _mae_filtered / _sum_err_filtered -> . *U _buf 3 `ul ]
+"291
+[; ;uart.c: 291:             uint32_t mae_noisy_dec = ((sum_err_noisy % (uint32_t) buf->count) * 100UL) / (uint32_t) buf->count;
+[v _mae_noisy_dec `ul ~T0 @X0 1 a ]
+[e = _mae_noisy_dec / * % _sum_err_noisy -> . *U _buf 3 `ul -> 100 `ul -> . *U _buf 3 `ul ]
+"292
+[; ;uart.c: 292:             uint32_t mae_filt_dec = ((sum_err_filtered % (uint32_t) buf->count) * 100UL) / (uint32_t) buf->count;
+[v _mae_filt_dec `ul ~T0 @X0 1 a ]
+[e = _mae_filt_dec / * % _sum_err_filtered -> . *U _buf 3 `ul -> 100 `ul -> . *U _buf 3 `ul ]
+"294
+[; ;uart.c: 294:             emit_str(write_fn, "# mae_noisy=");
+[e ( _emit_str (2 , _write_fn :s 24C ]
+"295
+[; ;uart.c: 295:             u32_to_dec(mae_noisy, num_buf, (uint8_t) sizeof (num_buf));
+[e ( _u32_to_dec (3 , , _mae_noisy &U _num_buf -> -> # _num_buf `ui `uc ]
+"296
+[; ;uart.c: 296:             emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"297
+[; ;uart.c: 297:             emit_str(write_fn, (mae_noisy_dec < 10UL) ? ".0" : ".");
+[e ( _emit_str (2 , _write_fn -> ? < _mae_noisy_dec -> 10 `ul : :s 25C :s 26C `*Cuc ]
+"298
+[; ;uart.c: 298:             u32_to_dec(mae_noisy_dec, num_buf, (uint8_t) sizeof (num_buf));
+[e ( _u32_to_dec (3 , , _mae_noisy_dec &U _num_buf -> -> # _num_buf `ui `uc ]
+"299
+[; ;uart.c: 299:             emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"301
+[; ;uart.c: 301:             emit_str(write_fn, " mae_filtered=");
+[e ( _emit_str (2 , _write_fn :s 27C ]
+"302
+[; ;uart.c: 302:             u32_to_dec(mae_filtered, num_buf, (uint8_t) sizeof (num_buf));
+[e ( _u32_to_dec (3 , , _mae_filtered &U _num_buf -> -> # _num_buf `ui `uc ]
+"303
+[; ;uart.c: 303:             emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"304
+[; ;uart.c: 304:             emit_str(write_fn, (mae_filt_dec < 10UL) ? ".0" : ".");
+[e ( _emit_str (2 , _write_fn -> ? < _mae_filt_dec -> 10 `ul : :s 28C :s 29C `*Cuc ]
+"305
+[; ;uart.c: 305:             u32_to_dec(mae_filt_dec, num_buf, (uint8_t) sizeof (num_buf));
+[e ( _u32_to_dec (3 , , _mae_filt_dec &U _num_buf -> -> # _num_buf `ui `uc ]
+"306
+[; ;uart.c: 306:             emit_str(write_fn, num_buf);
+[e ( _emit_str (2 , _write_fn -> &U _num_buf `*Cuc ]
+"308
+[; ;uart.c: 308:             emit_str(write_fn, "\r\n---CSV_END---\r\n");
+[e ( _emit_str (2 , _write_fn :s 30C ]
+"309
+[; ;uart.c: 309:         }
+}
+[e :U 103 ]
+"310
+[; ;uart.c: 310:     }
+}
+[e :U 81 ]
+[e :U 79 ]
+"311
+[; ;uart.c: 311:     return ret;
+[e ) _ret ]
+[e $UE 77  ]
+"312
+[; ;uart.c: 312: }
+[e :UE 77 ]
+}
+"314
+[; ;uart.c: 314: status_t uart_rx_reset_line(uart_line_rx_ctx_t * const ctx) {
+[v _uart_rx_reset_line `(E209 ~T0 @X0 1 ef1`C*S6 ]
+{
+[e :U _uart_rx_reset_line ]
+[v F575 `*S6 ~T0 @X0 1 t ]
+[v _ctx `C*S6 ~T0 @X0 1 r1 ]
+[f ]
+"315
+[; ;uart.c: 315:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"316
+[; ;uart.c: 316:     if (ctx == ((void*)0)) {
+[e $ ! == _ctx -> -> -> 0 `i `*v `*S6 105  ]
+{
+"317
+[; ;uart.c: 317:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"318
+[; ;uart.c: 318:     } else {
+}
+[e $U 106  ]
+[e :U 105 ]
+{
+"319
+[; ;uart.c: 319:         ctx->len = 0U;
+[e = . *U _ctx 1 -> -> 0 `ui `uc ]
+"320
+[; ;uart.c: 320:         ctx->overflow_flag = 0;
+[e = . *U _ctx 2 -> -> 0 `i `a ]
+"321
+[; ;uart.c: 321:         ctx->line_buf[0] = '\0';
+[e = *U + &U . *U _ctx 0 * -> -> -> 0 `i `ui `ux -> -> # *U &U . *U _ctx 0 `ui `ux -> -> 0 `ui `uc ]
+"322
+[; ;uart.c: 322:     }
+}
+[e :U 106 ]
+"323
+[; ;uart.c: 323:     return ret;
+[e ) _ret ]
+[e $UE 104  ]
+"324
+[; ;uart.c: 324: }
+[e :UE 104 ]
+}
+[a 9C 76 79 87 0 ]
 [a 3C 69 82 82 0 ]
 [a 4C 67 76 82 0 ]
+[a 12C 85 78 75 0 ]
+[a 17C 85 78 75 0 ]
+[a 11C 72 73 71 72 0 ]
+[a 14C 77 79 86 73 78 71 95 65 86 71 0 ]
+[a 8C 79 70 70 0 ]
 [a 1C 69 78 68 0 ]
+[a 10C 77 69 68 0 ]
+[a 15C 69 77 65 0 ]
+[a 24C 35 32 109 97 101 95 110 111 105 115 121 61 0 ]
+[a 5C 13 10 45 45 45 67 83 86 95 83 84 65 82 84 45 45 45 13 10 35 32 112 114 97 103 95 112 111 115 61 0 ]
+[a 13C 32 102 105 108 116 101 114 61 0 ]
+[a 6C 32 112 114 97 103 95 110 101 103 61 0 ]
+[a 7C 32 110 111 105 115 101 61 0 ]
+[a 27C 32 109 97 101 95 102 105 108 116 101 114 101 100 61 0 ]
+[a 16C 77 69 68 73 65 78 95 51 0 ]
+[a 25C 46 48 0 ]
+[a 28C 46 48 0 ]
 [a 2C 46 0 ]
-[a 6C 44 0 ]
-[a 5C 13 10 45 45 45 67 83 86 95 83 84 65 82 84 45 45 45 13 10 0 ]
-[a 8C 45 45 45 67 83 86 95 69 78 68 45 45 45 13 10 0 ]
-[a 7C 13 10 0 ]
+[a 26C 46 0 ]
+[a 29C 46 0 ]
+[a 19C 44 0 ]
+[a 20C 44 0 ]
+[a 21C 44 0 ]
+[a 22C 44 0 ]
+[a 18C 13 10 105 100 120 44 99 108 101 97 110 44 110 111 105 115 121 44 102 105 108 116 101 114 101 100 44 102 105 110 97 108 13 10 0 ]
+[a 30C 13 10 45 45 45 67 83 86 95 69 78 68 45 45 45 13 10 0 ]
+[a 23C 13 10 0 ]

@@ -56,7 +56,7 @@ STATUS_ERR_INVALID_ARG 5
 BTN_EVT_NONE 0
 BTN_EVT_PRESSED 1
 ]
-"101 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\uart.c
+"127 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\uart.c
 [e E209 . `uc
 STATUS_OK 0
 STATUS_ERR_NULL_PTR 1
@@ -65,8 +65,8 @@ STATUS_ERR_OVERFLOW 3
 STATUS_ERR_INVALID_STATE 4
 STATUS_ERR_INVALID_ARG 5
 ]
-"143
-[e E321 . `uc
+"169
+[e E398 . `uc
 UART_LINE_EMPTY 0
 UART_LINE_SAMPLE 1
 UART_LINE_END_STREAM 2
@@ -74,14 +74,28 @@ UART_LINE_SIM_ERROR 3
 UART_LINE_CLEAR_FAULT 4
 UART_LINE_INVALID 5
 ]
-"185
+"196
+[e E318 . `uc
+NOISE_LEVEL_OFF 0
+NOISE_LEVEL_LOW 1
+NOISE_LEVEL_MED 2
+NOISE_LEVEL_HIGH 3
+NOISE_LEVEL_COUNT 4
+]
+[e E358 . `uc
+FILTER_TYPE_MOVING_AVG 0
+FILTER_TYPE_EMA 1
+FILTER_TYPE_MEDIAN_3 2
+FILTER_TYPE_COUNT 3
+]
+"254
 [e E217 . `uc
 SIGNAL_STAGE_CLEAN 0
 SIGNAL_STAGE_NOISY 1
 SIGNAL_STAGE_FILTERED 2
 ]
 "10 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\app_sm.c
-[e E528 . `uc
+[e E534 . `uc
 FSM_STATE_IDLE 0
 FSM_STATE_LOAD_SIGNAL 1
 FSM_STATE_SET_PRAG 2
@@ -100,21 +114,21 @@ STATUS_ERR_OVERFLOW 3
 STATUS_ERR_INVALID_STATE 4
 STATUS_ERR_INVALID_ARG 5
 ]
-[e E449 . `uc
+[e E395 . `uc
 NOISE_LEVEL_OFF 0
 NOISE_LEVEL_LOW 1
 NOISE_LEVEL_MED 2
 NOISE_LEVEL_HIGH 3
 NOISE_LEVEL_COUNT 4
 ]
-[e E489 . `uc
+[e E435 . `uc
 FILTER_TYPE_MOVING_AVG 0
 FILTER_TYPE_EMA 1
 FILTER_TYPE_MEDIAN_3 2
 FILTER_TYPE_COUNT 3
 ]
 "85
-[e E538 . `uc
+[e E544 . `uc
 FSM_EVT_NONE 0
 FSM_EVT_BTN1_CYCLE 1
 FSM_EVT_BTN2_CONFIRM 2
@@ -131,7 +145,7 @@ SIGNAL_STAGE_NOISY 1
 SIGNAL_STAGE_FILTERED 2
 ]
 "243 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\main.c
-[e E528 . `uc
+[e E534 . `uc
 FSM_STATE_IDLE 0
 FSM_STATE_LOAD_SIGNAL 1
 FSM_STATE_SET_PRAG 2
@@ -149,21 +163,21 @@ STATUS_ERR_OVERFLOW 3
 STATUS_ERR_INVALID_STATE 4
 STATUS_ERR_INVALID_ARG 5
 ]
-[e E449 . `uc
+[e E395 . `uc
 NOISE_LEVEL_OFF 0
 NOISE_LEVEL_LOW 1
 NOISE_LEVEL_MED 2
 NOISE_LEVEL_HIGH 3
 NOISE_LEVEL_COUNT 4
 ]
-[e E489 . `uc
+[e E435 . `uc
 FILTER_TYPE_MOVING_AVG 0
 FILTER_TYPE_EMA 1
 FILTER_TYPE_MEDIAN_3 2
 FILTER_TYPE_COUNT 3
 ]
 "246
-[e E538 . `uc
+[e E544 . `uc
 FSM_EVT_NONE 0
 FSM_EVT_BTN1_CYCLE 1
 FSM_EVT_BTN2_CONFIRM 2
@@ -174,7 +188,7 @@ FSM_EVT_EXPORT_DONE 6
 FSM_EVT_CLEAR_FAULT 7
 ]
 "249
-[e E398 . `uc
+[e E475 . `uc
 UART_LINE_EMPTY 0
 UART_LINE_SAMPLE 1
 UART_LINE_END_STREAM 2
@@ -448,18 +462,22 @@ STATUS_ERR_INVALID_ARG 5
 "59
 [v _parse_int16_strict parse_int16_strict `(a  1 s 1 parse_int16_strict ]
 "101
+[v _u32_to_dec u32_to_dec `(v  1 s 1 u32_to_dec ]
+"121
+[v _abs_diff_sample abs_diff_sample `(ul  1 s 4 abs_diff_sample ]
+"127
 [v _uart_rx_init uart_rx_init `(E209  1 e 1 0 ]
-"113
+"139
 [v _uart_rx_feed_byte uart_rx_feed_byte `(E209  1 e 1 0 ]
-"143
+"169
 [v _uart_parse_line uart_parse_line `(E209  1 e 1 0 ]
-"170
+"196
 [v _uart_export_csv uart_export_csv `(E209  1 e 1 0 ]
-"207
+"314
 [v _uart_rx_reset_line uart_rx_reset_line `(E209  1 e 1 0 ]
 "13644 C:/Users/Laptop/.mchp_packs/Microchip/PIC18F-Q_DFP/1.31.492/xc8\pic\include\proc/pic18f47q10.h
 [v _RX1PPS RX1PPS `VEuc  1 e 1 @3760 ]
-[s S1054 . 1 `uc 1 INT0IE 1 0 :1:0 
+[s S1145 . 1 `uc 1 INT0IE 1 0 :1:0 
 `uc 1 INT1IE 1 0 :1:1 
 `uc 1 INT2IE 1 0 :1:2 
 `uc 1 . 1 0 :1:3 
@@ -467,9 +485,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 TMR0IE 1 0 :1:5 
 ]
 "15214
-[u S1061 . 1 `S1054 1 . 1 0 ]
-[v _PIE0bits PIE0bits `VES1061  1 e 1 @3773 ]
-[s S964 . 1 `uc 1 SSPIE 1 0 :1:0 
+[u S1152 . 1 `S1145 1 . 1 0 ]
+[v _PIE0bits PIE0bits `VES1152  1 e 1 @3773 ]
+[s S1055 . 1 `uc 1 SSPIE 1 0 :1:0 
 `uc 1 BCLIE 1 0 :1:1 
 `uc 1 SSP2IE 1 0 :1:2 
 `uc 1 BCL2IE 1 0 :1:3 
@@ -479,15 +497,15 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 RC2IE 1 0 :1:7 
 ]
 "15346
-[s S973 . 1 `uc 1 SSP1IE 1 0 :1:0 
+[s S1064 . 1 `uc 1 SSP1IE 1 0 :1:0 
 `uc 1 BCL1IE 1 0 :1:1 
 `uc 1 . 1 0 :2:2 
 `uc 1 TX1IE 1 0 :1:4 
 `uc 1 RC1IE 1 0 :1:5 
 ]
-[u S979 . 1 `S964 1 . 1 0 `S973 1 . 1 0 ]
-[v _PIE3bits PIE3bits `VES979  1 e 1 @3776 ]
-[s S1071 . 1 `uc 1 INT0IF 1 0 :1:0 
+[u S1070 . 1 `S1055 1 . 1 0 `S1064 1 . 1 0 ]
+[v _PIE3bits PIE3bits `VES1070  1 e 1 @3776 ]
+[s S1162 . 1 `uc 1 INT0IF 1 0 :1:0 
 `uc 1 INT1IF 1 0 :1:1 
 `uc 1 INT2IF 1 0 :1:2 
 `uc 1 . 1 0 :1:3 
@@ -495,9 +513,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 TMR0IF 1 0 :1:5 
 ]
 "15631
-[u S1078 . 1 `S1071 1 . 1 0 ]
-[v _PIR0bits PIR0bits `VES1078  1 e 1 @3781 ]
-[s S998 . 1 `uc 1 SSPIF 1 0 :1:0 
+[u S1169 . 1 `S1162 1 . 1 0 ]
+[v _PIR0bits PIR0bits `VES1169  1 e 1 @3781 ]
+[s S1089 . 1 `uc 1 SSPIF 1 0 :1:0 
 `uc 1 BCLIF 1 0 :1:1 
 `uc 1 SSP2IF 1 0 :1:2 
 `uc 1 BCL2IF 1 0 :1:3 
@@ -507,19 +525,19 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 RC2IF 1 0 :1:7 
 ]
 "15763
-[s S1007 . 1 `uc 1 SSP1IF 1 0 :1:0 
+[s S1098 . 1 `uc 1 SSP1IF 1 0 :1:0 
 `uc 1 BCL1IF 1 0 :1:1 
 `uc 1 . 1 0 :2:2 
 `uc 1 TX1IF 1 0 :1:4 
 `uc 1 RC1IF 1 0 :1:5 
 ]
-[u S1013 . 1 `S998 1 . 1 0 `S1007 1 . 1 0 ]
-[v _PIR3bits PIR3bits `VES1013  1 e 1 @3784 ]
-[s S1088 . 1 `uc 1 NDIV 1 0 :4:0 
+[u S1104 . 1 `S1089 1 . 1 0 `S1098 1 . 1 0 ]
+[v _PIR3bits PIR3bits `VES1104  1 e 1 @3784 ]
+[s S1179 . 1 `uc 1 NDIV 1 0 :4:0 
 `uc 1 NOSC 1 0 :3:4 
 ]
 "16631
-[s S1091 . 1 `uc 1 NDIV0 1 0 :1:0 
+[s S1182 . 1 `uc 1 NDIV0 1 0 :1:0 
 `uc 1 NDIV1 1 0 :1:1 
 `uc 1 NDIV2 1 0 :1:2 
 `uc 1 NDIV3 1 0 :1:3 
@@ -527,13 +545,13 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 NOSC1 1 0 :1:5 
 `uc 1 NOSC2 1 0 :1:6 
 ]
-[u S1099 . 1 `S1088 1 . 1 0 `S1091 1 . 1 0 ]
-[v _OSCCON1bits OSCCON1bits `VES1099  1 e 1 @3795 ]
-[s S1153 . 1 `uc 1 CDIV 1 0 :4:0 
+[u S1190 . 1 `S1179 1 . 1 0 `S1182 1 . 1 0 ]
+[v _OSCCON1bits OSCCON1bits `VES1190  1 e 1 @3795 ]
+[s S1244 . 1 `uc 1 CDIV 1 0 :4:0 
 `uc 1 COSC 1 0 :3:4 
 ]
 "16701
-[s S1156 . 1 `uc 1 CDIV0 1 0 :1:0 
+[s S1247 . 1 `uc 1 CDIV0 1 0 :1:0 
 `uc 1 CDIV1 1 0 :1:1 
 `uc 1 CDIV2 1 0 :1:2 
 `uc 1 CDIV3 1 0 :1:3 
@@ -541,9 +559,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 COSC1 1 0 :1:5 
 `uc 1 COSC2 1 0 :1:6 
 ]
-[u S1164 . 1 `S1153 1 . 1 0 `S1156 1 . 1 0 ]
-[v _OSCCON2bits OSCCON2bits `VES1164  1 e 1 @3796 ]
-[s S1132 . 1 `uc 1 PLLR 1 0 :1:0 
+[u S1255 . 1 `S1244 1 . 1 0 `S1247 1 . 1 0 ]
+[v _OSCCON2bits OSCCON2bits `VES1255  1 e 1 @3796 ]
+[s S1223 . 1 `uc 1 PLLR 1 0 :1:0 
 `uc 1 . 1 0 :1:1 
 `uc 1 ADOR 1 0 :1:2 
 `uc 1 SOR 1 0 :1:3 
@@ -553,21 +571,21 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 EXTOR 1 0 :1:7 
 ]
 "16813
-[u S1141 . 1 `S1132 1 . 1 0 ]
-[v _OSCSTATbits OSCSTATbits `VES1141  1 e 1 @3798 ]
-[s S1114 . 1 `uc 1 HFFRQ 1 0 :4:0 
+[u S1232 . 1 `S1223 1 . 1 0 ]
+[v _OSCSTATbits OSCSTATbits `VES1232  1 e 1 @3798 ]
+[s S1205 . 1 `uc 1 HFFRQ 1 0 :4:0 
 ]
 "17033
-[s S1116 . 1 `uc 1 FRQ0 1 0 :1:0 
+[s S1207 . 1 `uc 1 FRQ0 1 0 :1:0 
 `uc 1 FRQ1 1 0 :1:1 
 `uc 1 FRQ2 1 0 :1:2 
 `uc 1 FRQ3 1 0 :1:3 
 ]
-[u S1121 . 1 `S1114 1 . 1 0 `S1116 1 . 1 0 ]
-[v _OSCFRQbits OSCFRQbits `VES1121  1 e 1 @3801 ]
+[u S1212 . 1 `S1205 1 . 1 0 `S1207 1 . 1 0 ]
+[v _OSCFRQbits OSCFRQbits `VES1212  1 e 1 @3801 ]
 "18497
 [v _RC6PPS RC6PPS `VEuc  1 e 1 @3832 ]
-[s S1179 . 1 `uc 1 ANSELA0 1 0 :1:0 
+[s S1270 . 1 `uc 1 ANSELA0 1 0 :1:0 
 `uc 1 ANSELA1 1 0 :1:1 
 `uc 1 ANSELA2 1 0 :1:2 
 `uc 1 ANSELA3 1 0 :1:3 
@@ -577,9 +595,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 ANSELA7 1 0 :1:7 
 ]
 "19520
-[u S1188 . 1 `S1179 1 . 1 0 ]
-[v _ANSELAbits ANSELAbits `VES1188  1 e 1 @3852 ]
-[s S1543 . 1 `uc 1 WPUB0 1 0 :1:0 
+[u S1279 . 1 `S1270 1 . 1 0 ]
+[v _ANSELAbits ANSELAbits `VES1279  1 e 1 @3852 ]
+[s S1634 . 1 `uc 1 WPUB0 1 0 :1:0 
 `uc 1 WPUB1 1 0 :1:1 
 `uc 1 WPUB2 1 0 :1:2 
 `uc 1 WPUB3 1 0 :1:3 
@@ -589,9 +607,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 WPUB7 1 0 :1:7 
 ]
 "19954
-[u S1552 . 1 `S1543 1 . 1 0 ]
-[v _WPUBbits WPUBbits `VES1552  1 e 1 @3859 ]
-[s S1501 . 1 `uc 1 ANSELB0 1 0 :1:0 
+[u S1643 . 1 `S1634 1 . 1 0 ]
+[v _WPUBbits WPUBbits `VES1643  1 e 1 @3859 ]
+[s S1592 . 1 `uc 1 ANSELB0 1 0 :1:0 
 `uc 1 ANSELB1 1 0 :1:1 
 `uc 1 ANSELB2 1 0 :1:2 
 `uc 1 ANSELB3 1 0 :1:3 
@@ -601,9 +619,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 ANSELB7 1 0 :1:7 
 ]
 "20016
-[u S1510 . 1 `S1501 1 . 1 0 ]
-[v _ANSELBbits ANSELBbits `VES1510  1 e 1 @3860 ]
-[s S1564 . 1 `uc 1 WPUC0 1 0 :1:0 
+[u S1601 . 1 `S1592 1 . 1 0 ]
+[v _ANSELBbits ANSELBbits `VES1601  1 e 1 @3860 ]
+[s S1655 . 1 `uc 1 WPUC0 1 0 :1:0 
 `uc 1 WPUC1 1 0 :1:1 
 `uc 1 WPUC2 1 0 :1:2 
 `uc 1 WPUC3 1 0 :1:3 
@@ -613,9 +631,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 WPUC7 1 0 :1:7 
 ]
 "20450
-[u S1573 . 1 `S1564 1 . 1 0 ]
-[v _WPUCbits WPUCbits `VES1573  1 e 1 @3867 ]
-[s S1390 . 1 `uc 1 ANSELC0 1 0 :1:0 
+[u S1664 . 1 `S1655 1 . 1 0 ]
+[v _WPUCbits WPUCbits `VES1664  1 e 1 @3867 ]
+[s S1481 . 1 `uc 1 ANSELC0 1 0 :1:0 
 `uc 1 ANSELC1 1 0 :1:1 
 `uc 1 ANSELC2 1 0 :1:2 
 `uc 1 ANSELC3 1 0 :1:3 
@@ -625,8 +643,8 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 ANSELC7 1 0 :1:7 
 ]
 "20512
-[u S1399 . 1 `S1390 1 . 1 0 ]
-[v _ANSELCbits ANSELCbits `VES1399  1 e 1 @3868 ]
+[u S1490 . 1 `S1481 1 . 1 0 ]
+[v _ANSELCbits ANSELCbits `VES1490  1 e 1 @3868 ]
 "24368
 [v _ADCLK ADCLK `VEuc  1 e 1 @3922 ]
 "24426
@@ -635,7 +653,7 @@ STATUS_ERR_INVALID_ARG 5
 [v _ADACQ ADACQ `VEuc  1 e 1 @3927 ]
 "24846
 [v _ADPCH ADPCH `VEuc  1 e 1 @3930 ]
-[s S1225 . 1 `uc 1 ADGO 1 0 :1:0 
+[s S1316 . 1 `uc 1 ADGO 1 0 :1:0 
 `uc 1 . 1 0 :1:1 
 `uc 1 ADFM 1 0 :1:2 
 `uc 1 . 1 0 :1:3 
@@ -645,26 +663,26 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 ADON 1 0 :1:7 
 ]
 "24939
-[s S1234 . 1 `uc 1 GO 1 0 :1:0 
+[s S1325 . 1 `uc 1 GO 1 0 :1:0 
 `uc 1 . 1 0 :1:1 
 `uc 1 ADFM0 1 0 :1:2 
 ]
-[s S1238 . 1 `uc 1 DONE 1 0 :1:0 
+[s S1329 . 1 `uc 1 DONE 1 0 :1:0 
 ]
-[s S1240 . 1 `uc 1 GO_NOT_DONE 1 0 :1:0 
+[s S1331 . 1 `uc 1 GO_NOT_DONE 1 0 :1:0 
 ]
-[s S1242 . 1 `uc 1 GO_nDONE 1 0 :1:0 
+[s S1333 . 1 `uc 1 GO_nDONE 1 0 :1:0 
 ]
-[s S1244 . 1 `uc 1 . 1 0 :7:0 
+[s S1335 . 1 `uc 1 . 1 0 :7:0 
 `uc 1 ADCAL 1 0 :1:7 
 ]
-[u S1247 . 1 `S1225 1 . 1 0 `S1234 1 . 1 0 `S1238 1 . 1 0 `S1240 1 . 1 0 `S1242 1 . 1 0 `S1244 1 . 1 0 ]
-[v _ADCON0bits ADCON0bits `VES1247  1 e 1 @3931 ]
+[u S1338 . 1 `S1316 1 . 1 0 `S1325 1 . 1 0 `S1329 1 . 1 0 `S1331 1 . 1 0 `S1333 1 . 1 0 `S1335 1 . 1 0 ]
+[v _ADCON0bits ADCON0bits `VES1338  1 e 1 @3931 ]
 "25153
 [v _ADRESL ADRESL `VEuc  1 e 1 @3934 ]
 "25223
 [v _ADRESH ADRESH `VEuc  1 e 1 @3935 ]
-[s S1480 . 1 `uc 1 LATA0 1 0 :1:0 
+[s S1571 . 1 `uc 1 LATA0 1 0 :1:0 
 `uc 1 LATA1 1 0 :1:1 
 `uc 1 LATA2 1 0 :1:2 
 `uc 1 LATA3 1 0 :1:3 
@@ -674,9 +692,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 LATA7 1 0 :1:7 
 ]
 "27491
-[u S1489 . 1 `S1480 1 . 1 0 ]
-[v _LATAbits LATAbits `VES1489  1 e 1 @3970 ]
-[s S1200 . 1 `uc 1 TRISA0 1 0 :1:0 
+[u S1580 . 1 `S1571 1 . 1 0 ]
+[v _LATAbits LATAbits `VES1580  1 e 1 @3970 ]
+[s S1291 . 1 `uc 1 TRISA0 1 0 :1:0 
 `uc 1 TRISA1 1 0 :1:1 
 `uc 1 TRISA2 1 0 :1:2 
 `uc 1 TRISA3 1 0 :1:3 
@@ -686,9 +704,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 TRISA7 1 0 :1:7 
 ]
 "27776
-[u S1209 . 1 `S1200 1 . 1 0 ]
-[v _TRISAbits TRISAbits `VES1209  1 e 1 @3975 ]
-[s S1522 . 1 `uc 1 TRISB0 1 0 :1:0 
+[u S1300 . 1 `S1291 1 . 1 0 ]
+[v _TRISAbits TRISAbits `VES1300  1 e 1 @3975 ]
+[s S1613 . 1 `uc 1 TRISB0 1 0 :1:0 
 `uc 1 TRISB1 1 0 :1:1 
 `uc 1 TRISB2 1 0 :1:2 
 `uc 1 TRISB3 1 0 :1:3 
@@ -698,9 +716,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 TRISB7 1 0 :1:7 
 ]
 "27898
-[u S1531 . 1 `S1522 1 . 1 0 ]
-[v _TRISBbits TRISBbits `VES1531  1 e 1 @3976 ]
-[s S1411 . 1 `uc 1 TRISC0 1 0 :1:0 
+[u S1622 . 1 `S1613 1 . 1 0 ]
+[v _TRISBbits TRISBbits `VES1622  1 e 1 @3976 ]
+[s S1502 . 1 `uc 1 TRISC0 1 0 :1:0 
 `uc 1 TRISC1 1 0 :1:1 
 `uc 1 TRISC2 1 0 :1:2 
 `uc 1 TRISC3 1 0 :1:3 
@@ -710,9 +728,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 TRISC7 1 0 :1:7 
 ]
 "28020
-[u S1420 . 1 `S1411 1 . 1 0 ]
-[v _TRISCbits TRISCbits `VES1420  1 e 1 @3977 ]
-[s S1585 . 1 `uc 1 RB0 1 0 :1:0 
+[u S1511 . 1 `S1502 1 . 1 0 ]
+[v _TRISCbits TRISCbits `VES1511  1 e 1 @3977 ]
+[s S1676 . 1 `uc 1 RB0 1 0 :1:0 
 `uc 1 RB1 1 0 :1:1 
 `uc 1 RB2 1 0 :1:2 
 `uc 1 RB3 1 0 :1:3 
@@ -722,9 +740,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 RB7 1 0 :1:7 
 ]
 "28383
-[u S1594 . 1 `S1585 1 . 1 0 ]
-[v _PORTBbits PORTBbits `VES1594  1 e 1 @3981 ]
-[s S1606 . 1 `uc 1 RC0 1 0 :1:0 
+[u S1685 . 1 `S1676 1 . 1 0 ]
+[v _PORTBbits PORTBbits `VES1685  1 e 1 @3981 ]
+[s S1697 . 1 `uc 1 RC0 1 0 :1:0 
 `uc 1 RC1 1 0 :1:1 
 `uc 1 RC2 1 0 :1:2 
 `uc 1 RC3 1 0 :1:3 
@@ -734,8 +752,8 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 RC7 1 0 :1:7 
 ]
 "28445
-[u S1615 . 1 `S1606 1 . 1 0 ]
-[v _PORTCbits PORTCbits `VES1615  1 e 1 @3982 ]
+[u S1706 . 1 `S1697 1 . 1 0 ]
+[v _PORTCbits PORTCbits `VES1706  1 e 1 @3982 ]
 "29623
 [v _RC1REG RC1REG `VEuc  1 e 1 @3992 ]
 "29677
@@ -746,7 +764,7 @@ STATUS_ERR_INVALID_ARG 5
 [v _SP1BRGH SP1BRGH `VEuc  1 e 1 @3995 ]
 "29851
 [v _RC1STA RC1STA `VEuc  1 e 1 @3996 ]
-[s S1032 . 1 `uc 1 RX9D 1 0 :1:0 
+[s S1123 . 1 `uc 1 RX9D 1 0 :1:0 
 `uc 1 OERR 1 0 :1:1 
 `uc 1 FERR 1 0 :1:2 
 `uc 1 ADDEN 1 0 :1:3 
@@ -756,11 +774,11 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 SPEN 1 0 :1:7 
 ]
 "29877
-[u S1041 . 1 `S1032 1 . 1 0 ]
-[v _RC1STAbits RC1STAbits `VES1041  1 e 1 @3996 ]
+[u S1132 . 1 `S1123 1 . 1 0 ]
+[v _RC1STAbits RC1STAbits `VES1132  1 e 1 @3996 ]
 "30031
 [v _TX1STA TX1STA `VEuc  1 e 1 @3997 ]
-[s S1457 . 1 `uc 1 TX9D 1 0 :1:0 
+[s S1548 . 1 `uc 1 TX9D 1 0 :1:0 
 `uc 1 TRMT 1 0 :1:1 
 `uc 1 BRGH 1 0 :1:2 
 `uc 1 SENDB 1 0 :1:3 
@@ -770,9 +788,9 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 CSRC 1 0 :1:7 
 ]
 "30057
-[u S1466 . 1 `S1457 1 . 1 0 ]
-[v _TX1STAbits TX1STAbits `VES1466  1 e 1 @3997 ]
-[s S1436 . 1 `uc 1 ABDEN 1 0 :1:0 
+[u S1557 . 1 `S1548 1 . 1 0 ]
+[v _TX1STAbits TX1STAbits `VES1557  1 e 1 @3997 ]
+[s S1527 . 1 `uc 1 ABDEN 1 0 :1:0 
 `uc 1 WUE 1 0 :1:1 
 `uc 1 . 1 0 :1:2 
 `uc 1 BRG16 1 0 :1:3 
@@ -782,35 +800,35 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 ABDOVF 1 0 :1:7 
 ]
 "30245
-[u S1445 . 1 `S1436 1 . 1 0 ]
-[v _BAUD1CONbits BAUD1CONbits `VES1445  1 e 1 @3998 ]
+[u S1536 . 1 `S1527 1 . 1 0 ]
+[v _BAUD1CONbits BAUD1CONbits `VES1536  1 e 1 @3998 ]
 "36886
 [v _TMR0L TMR0L `VEuc  1 e 1 @4050 ]
 "37024
 [v _TMR0H TMR0H `VEuc  1 e 1 @4051 ]
-[s S1279 . 1 `uc 1 T0OUTPS 1 0 :4:0 
+[s S1370 . 1 `uc 1 T0OUTPS 1 0 :4:0 
 `uc 1 T016BIT 1 0 :1:4 
 `uc 1 T0OUT 1 0 :1:5 
 `uc 1 . 1 0 :1:6 
 `uc 1 T0EN 1 0 :1:7 
 ]
 "37298
-[s S1285 . 1 `uc 1 T0OUTPS0 1 0 :1:0 
+[s S1376 . 1 `uc 1 T0OUTPS0 1 0 :1:0 
 `uc 1 T0OUTPS1 1 0 :1:1 
 `uc 1 T0OUTPS2 1 0 :1:2 
 `uc 1 T0OUTPS3 1 0 :1:3 
 ]
 "37298
-[u S1290 . 1 `S1279 1 . 1 0 `S1285 1 . 1 0 ]
+[u S1381 . 1 `S1370 1 . 1 0 `S1376 1 . 1 0 ]
 "37298
 "37298
-[v _T0CON0bits T0CON0bits `VES1290  1 e 1 @4052 ]
-[s S1305 . 1 `uc 1 T0CKPS 1 0 :4:0 
+[v _T0CON0bits T0CON0bits `VES1381  1 e 1 @4052 ]
+[s S1396 . 1 `uc 1 T0CKPS 1 0 :4:0 
 `uc 1 T0ASYNC 1 0 :1:4 
 `uc 1 T0CS 1 0 :3:5 
 ]
 "37374
-[s S1309 . 1 `uc 1 T0CKPS0 1 0 :1:0 
+[s S1400 . 1 `uc 1 T0CKPS0 1 0 :1:0 
 `uc 1 T0CKPS1 1 0 :1:1 
 `uc 1 T0CKPS2 1 0 :1:2 
 `uc 1 T0CKPS3 1 0 :1:3 
@@ -820,20 +838,20 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 T0CS2 1 0 :1:7 
 ]
 "37374
-[s S1318 . 1 `uc 1 T0PS0 1 0 :1:0 
+[s S1409 . 1 `uc 1 T0PS0 1 0 :1:0 
 `uc 1 T0PS1 1 0 :1:1 
 `uc 1 T0PS2 1 0 :1:2 
 `uc 1 T0PS3 1 0 :1:3 
 ]
 "37374
-[s S1323 . 1 `uc 1 T0PS 1 0 :4:0 
+[s S1414 . 1 `uc 1 T0PS 1 0 :4:0 
 ]
 "37374
-[u S1325 . 1 `S1305 1 . 1 0 `S1309 1 . 1 0 `S1318 1 . 1 0 `S1323 1 . 1 0 ]
+[u S1416 . 1 `S1396 1 . 1 0 `S1400 1 . 1 0 `S1409 1 . 1 0 `S1414 1 . 1 0 ]
 "37374
 "37374
-[v _T0CON1bits T0CON1bits `VES1325  1 e 1 @4053 ]
-[s S1353 . 1 `uc 1 INT0EDG 1 0 :1:0 
+[v _T0CON1bits T0CON1bits `VES1416  1 e 1 @4053 ]
+[s S1444 . 1 `uc 1 INT0EDG 1 0 :1:0 
 `uc 1 INT1EDG 1 0 :1:1 
 `uc 1 INT2EDG 1 0 :1:2 
 `uc 1 . 1 0 :2:3 
@@ -842,20 +860,20 @@ STATUS_ERR_INVALID_ARG 5
 `uc 1 GIE_GIEH 1 0 :1:7 
 ]
 "38228
-[s S1361 . 1 `uc 1 . 1 0 :6:0 
+[s S1452 . 1 `uc 1 . 1 0 :6:0 
 `uc 1 PEIE 1 0 :1:6 
 `uc 1 GIE 1 0 :1:7 
 ]
 "38228
-[s S1365 . 1 `uc 1 . 1 0 :6:0 
+[s S1456 . 1 `uc 1 . 1 0 :6:0 
 `uc 1 GIEL 1 0 :1:6 
 `uc 1 GIEH 1 0 :1:7 
 ]
 "38228
-[u S1369 . 1 `S1353 1 . 1 0 `S1361 1 . 1 0 `S1365 1 . 1 0 ]
+[u S1460 . 1 `S1444 1 . 1 0 `S1452 1 . 1 0 `S1456 1 . 1 0 ]
 "38228
 "38228
-[v _INTCONbits INTCONbits `VES1369  1 e 1 @4082 ]
+[v _INTCONbits INTCONbits `VES1460  1 e 1 @4082 ]
 "22 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\main.c
 [v _g_tick_10ms g_tick_10ms `VEa  1 s 1 g_tick_10ms ]
 "23
@@ -868,25 +886,25 @@ STATUS_ERR_INVALID_ARG 5
 [v _main main `(i  1 e 2 0 ]
 {
 "537
-[v main@mag mag `s  1 a 2 30 ]
+[v main@mag mag `s  1 a 2 57 ]
 "538
-[v main@signed_val signed_val `s  1 a 2 27 ]
+[v main@signed_val signed_val `s  1 a 2 55 ]
 "534
-[v main@st_now st_now `E528  1 a 1 38 ]
+[v main@st_now st_now `E534  1 a 1 66 ]
 "529
-[v main@evt2 evt2 `E266  1 a 1 36 ]
+[v main@evt2 evt2 `E266  1 a 1 64 ]
 "528
-[v main@evt1 evt1 `E266  1 a 1 35 ]
+[v main@evt1 evt1 `E266  1 a 1 63 ]
 "517
-[v main@line_ready line_ready `a  1 a 1 34 ]
+[v main@line_ready line_ready `a  1 a 1 62 ]
 "557
-[v main@export_now export_now `a  1 a 1 33 ]
+[v main@export_now export_now `a  1 a 1 61 ]
 "515
-[v main@rx_byte rx_byte `uc  1 a 1 32 ]
+[v main@rx_byte rx_byte `uc  1 a 1 60 ]
 "477
-[v main@init_ok init_ok `a  1 a 1 37 ]
+[v main@init_ok init_ok `a  1 a 1 65 ]
 "506
-[v main@prev_state prev_state `E528  1 a 1 29 ]
+[v main@prev_state prev_state `E534  1 a 1 59 ]
 [s S28 . 1541 `[256]s 1 input_data 512 0 `[256]s 1 noisy 512 512 `[256]s 1 filtered 512 1024 `us 1 count 2 1536 `a 1 imported_done 1 1538 `a 1 has_noisy 1 1539 `a 1 has_filtered 1 1540 ]
 "465
 [v main@sig_buf sig_buf `S28  1 s 1541 sig_buf ]
@@ -902,61 +920,128 @@ STATUS_ERR_INVALID_ARG 5
 "469
 [v main@btn2_ctx btn2_ctx `S414  1 s 9 btn2_ctx ]
 "470
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
-[s S711 . 13 `E528 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S699 1 noise 1 11 `*.30S707 1 filtered 1 12 ]
-[v main@fsm_ctx fsm_ctx `S711  1 s 13 fsm_ctx ]
-[s S478 . 26 `[24]uc 1 line_buf 24 0 `uc 1 len 1 24 `a 1 overflow_flag 1 25 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S802 . 13 `E534 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S532 1 noise 1 11 `*.30S541 1 filtered 1 12 ]
+[v main@fsm_ctx fsm_ctx `S802  1 s 13 fsm_ctx ]
+[s S479 . 26 `[24]uc 1 line_buf 24 0 `uc 1 len 1 24 `a 1 overflow_flag 1 25 ]
 "471
-[v main@rx_ctx rx_ctx `S478  1 s 26 rx_ctx ]
+[v main@rx_ctx rx_ctx `S479  1 s 26 rx_ctx ]
 "472
-[v main@noise_ctx noise_ctx `S699  1 s 3 noise_ctx ]
+[v main@noise_ctx noise_ctx `S532  1 s 3 noise_ctx ]
 "473
-[v main@filter_ctx filter_ctx `S707  1 s 4 filter_ctx ]
+[v main@filter_ctx filter_ctx `S541  1 s 4 filter_ctx ]
 "568
 } 0
-"101 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\uart.c
+"127 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\uart.c
 [v _uart_rx_init uart_rx_init `(E209  1 e 1 0 ]
 {
-"102
+"128
 [v uart_rx_init@ret ret `E209  1 a 1 13 ]
-[s S478 . 26 `[24]uc 1 line_buf 24 0 `uc 1 len 1 24 `a 1 overflow_flag 1 25 ]
-"101
-[v uart_rx_init@ctx ctx `C*.30S478  1 p 1 12 ]
-"111
+[s S479 . 26 `[24]uc 1 line_buf 24 0 `uc 1 len 1 24 `a 1 overflow_flag 1 25 ]
+"127
+[v uart_rx_init@ctx ctx `C*.30S479  1 p 1 12 ]
+"137
 } 0
-"113
+"139
 [v _uart_rx_feed_byte uart_rx_feed_byte `(E209  1 e 1 0 ]
 {
-"114
+"140
 [v uart_rx_feed_byte@ret ret `E209  1 a 1 8 ]
-[s S478 . 26 `[24]uc 1 line_buf 24 0 `uc 1 len 1 24 `a 1 overflow_flag 1 25 ]
-"113
-[v uart_rx_feed_byte@ctx ctx `C*.30S478  1 p 1 4 ]
+[s S479 . 26 `[24]uc 1 line_buf 24 0 `uc 1 len 1 24 `a 1 overflow_flag 1 25 ]
+"139
+[v uart_rx_feed_byte@ctx ctx `C*.30S479  1 p 1 4 ]
 [v uart_rx_feed_byte@byte_val byte_val `uc  1 p 1 5 ]
 [v uart_rx_feed_byte@out_line_ready out_line_ready `C*.30a  1 p 1 6 ]
-"141
+"167
 } 0
-"170
+"196
 [v _uart_export_csv uart_export_csv `(E209  1 e 1 0 ]
 {
-"181
-[v uart_export_csv@c_val c_val `s  1 a 2 55 ]
-"177
-[v uart_export_csv@num_buf num_buf `[8]uc  1 a 8 47 ]
-"178
-[v uart_export_csv@i i `us  1 a 2 58 ]
-"171
-[v uart_export_csv@ret ret `E209  1 a 1 57 ]
+"292
+[v uart_export_csv@mae_filt_dec mae_filt_dec `ul  1 a 4 30 ]
+"291
+[v uart_export_csv@mae_noisy_dec mae_noisy_dec `ul  1 a 4 26 ]
+"290
+[v uart_export_csv@mae_filtered mae_filtered `ul  1 a 4 4 ]
+"289
+[v uart_export_csv@mae_noisy mae_noisy `ul  1 a 4 0 ]
+"249
+[v uart_export_csv@clean_v clean_v `s  1 a 2 49 ]
+"251
+[v uart_export_csv@filt_v filt_v `s  1 a 2 46 ]
+"250
+[v uart_export_csv@noisy_v noisy_v `s  1 a 2 44 ]
+"252
+[v uart_export_csv@final_v final_v `s  1 a 2 24 ]
+"233
+[v uart_export_csv@ftype ftype `E358  1 a 1 43 ]
+"219
+[v uart_export_csv@lvl lvl `E318  1 a 1 42 ]
+"207
+[v uart_export_csv@num_buf num_buf `[12]uc  1 a 12 12 ]
+"209
+[v uart_export_csv@sum_err_filtered sum_err_filtered `ul  1 a 4 38 ]
+"208
+[v uart_export_csv@sum_err_noisy sum_err_noisy `ul  1 a 4 34 ]
+"247
+[v uart_export_csv@i i `us  1 a 2 51 ]
+"201
+[v uart_export_csv@ret ret `E209  1 a 1 48 ]
 [s S28 . 1541 `[256]s 1 input_data 512 0 `[256]s 1 noisy 512 512 `[256]s 1 filtered 512 1024 `us 1 count 2 1536 `a 1 imported_done 1 1538 `a 1 has_noisy 1 1539 `a 1 has_filtered 1 1540 ]
-"170
-[v uart_export_csv@buf buf `C*.39CS28  1 p 2 36 ]
+"196
+[v uart_export_csv@buf buf `C*.39CS28  1 p 2 58 ]
 [s S145 . 518 `a 1 threshold_applied 1 0 `s 1 prag_pos 2 1 `s 1 prag_neg 2 3 `uc 1 prag_step 1 5 `[256]s 1 exported_result 512 6 ]
-[v uart_export_csv@proc_ctx proc_ctx `C*.39CS145  1 p 2 38 ]
-[v uart_export_csv@write_fn write_fn `*.38(v  1 p 3 40 ]
-"205
+"197
+[v uart_export_csv@proc_ctx proc_ctx `C*.39CS145  1 p 2 60 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+"198
+[v uart_export_csv@noise_ctx noise_ctx `C*.30CS532  1 p 1 62 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+"199
+[v uart_export_csv@filter_ctx filter_ctx `C*.30CS541  1 p 1 63 ]
+"200
+[v uart_export_csv@write_fn write_fn `*.38(v  1 p 3 64 ]
+"312
 } 0
-"35
+"101
+[v _u32_to_dec u32_to_dec `(v  1 s 1 u32_to_dec ]
+{
+"102
+[v u32_to_dec@tmp tmp `[11]uc  1 a 11 45 ]
+"103
+[v u32_to_dec@idx idx `uc  1 a 1 57 ]
+"104
+[v u32_to_dec@out_idx out_idx `uc  1 a 1 56 ]
+"101
+[v u32_to_dec@val val `ul  1 p 4 38 ]
+[v u32_to_dec@out_buf out_buf `C*.30uc  1 p 1 42 ]
+[v u32_to_dec@buf_size buf_size `uc  1 p 1 43 ]
+"119
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\llmod.c
+[v ___llmod __llmod `(ul  1 e 4 0 ]
+{
+"10
+[v ___llmod@counter counter `uc  1 a 1 12 ]
+"7
+[v ___llmod@dividend dividend `ul  1 p 4 4 ]
+[v ___llmod@divisor divisor `ul  1 p 4 8 ]
+"25
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__lldiv.c
+[v ___lldiv __lldiv `(ul  1 e 4 0 ]
+{
+"10
+[v ___lldiv@quotient quotient `ul  1 a 4 33 ]
+"11
+[v ___lldiv@counter counter `uc  1 a 1 37 ]
+"7
+[v ___lldiv@dividend dividend `ul  1 p 4 25 ]
+[v ___lldiv@divisor divisor `ul  1 p 4 29 ]
+"30
+} 0
+"35 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\uart.c
 [v _i16_to_dec i16_to_dec `(v  1 s 1 i16_to_dec ]
 {
 "38
@@ -1005,48 +1090,58 @@ STATUS_ERR_INVALID_ARG 5
 [v emit_str@s s `C*.34Cuc  1 p 2 14 ]
 "8
 } 0
+"121
+[v _abs_diff_sample abs_diff_sample `(ul  1 s 4 abs_diff_sample ]
+{
+"122
+[v abs_diff_sample@d d `l  1 a 4 16 ]
+"121
+[v abs_diff_sample@a a `s  1 p 2 4 ]
+[v abs_diff_sample@b b `s  1 p 2 6 ]
+"124
+} 0
 "243 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\main.c
 [v _process_uart_line process_uart_line `(v  1 s 1 process_uart_line ]
 {
 "260
-[v process_uart_line@app_st app_st `E209  1 a 1 21 ]
+[v process_uart_line@app_st app_st `E209  1 a 1 31 ]
 "250
-[v process_uart_line@parsed_sample parsed_sample `s  1 a 2 22 ]
+[v process_uart_line@parsed_sample parsed_sample `s  1 a 2 32 ]
 "249
-[v process_uart_line@kind kind `E398  1 a 1 24 ]
+[v process_uart_line@kind kind `E475  1 a 1 34 ]
 "251
-[v process_uart_line@st st `E209  1 a 1 20 ]
+[v process_uart_line@st st `E209  1 a 1 30 ]
 [s S28 . 1541 `[256]s 1 input_data 512 0 `[256]s 1 noisy 512 512 `[256]s 1 filtered 512 1024 `us 1 count 2 1536 `a 1 imported_done 1 1538 `a 1 has_noisy 1 1539 `a 1 has_filtered 1 1540 ]
 "243
 [s S273 . 13 `*.38(v 1 step_led_write 3 0 `*.38(v 1 fault_led_write 3 3 `uc 1 target_blinks 1 6 `uc 1 blinks_done 1 7 `a 1 led_on 1 8 `a 1 in_pause 1 9 `a 1 fault_active 1 10 `us 1 timer_ms 2 11 ]
 [s S145 . 518 `a 1 threshold_applied 1 0 `s 1 prag_pos 2 1 `s 1 prag_neg 2 3 `uc 1 prag_step 1 5 `[256]s 1 exported_result 512 6 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
-[s S711 . 13 `E528 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S699 1 noise 1 11 `*.30S707 1 filtered 1 12 ]
-[v process_uart_line@fsm_ctx fsm_ctx `C*.30S711  1 p 1 83 ]
-[s S478 . 26 `[24]uc 1 line_buf 24 0 `uc 1 len 1 24 `a 1 overflow_flag 1 25 ]
-[v process_uart_line@rx_ctx rx_ctx `C*.30S478  1 p 1 84 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S802 . 13 `E534 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S532 1 noise 1 11 `*.30S541 1 filtered 1 12 ]
+[v process_uart_line@fsm_ctx fsm_ctx `C*.30S802  1 p 1 28 ]
+[s S479 . 26 `[24]uc 1 line_buf 24 0 `uc 1 len 1 24 `a 1 overflow_flag 1 25 ]
+[v process_uart_line@rx_ctx rx_ctx `C*.30S479  1 p 1 29 ]
 "288
 } 0
-"207 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\uart.c
+"314 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\uart.c
 [v _uart_rx_reset_line uart_rx_reset_line `(E209  1 e 1 0 ]
 {
-[s S478 . 26 `[24]uc 1 line_buf 24 0 `uc 1 len 1 24 `a 1 overflow_flag 1 25 ]
-[v uart_rx_reset_line@ctx ctx `C*.30S478  1 p 1 4 ]
-"217
+[s S479 . 26 `[24]uc 1 line_buf 24 0 `uc 1 len 1 24 `a 1 overflow_flag 1 25 ]
+[v uart_rx_reset_line@ctx ctx `C*.30S479  1 p 1 4 ]
+"324
 } 0
-"143
+"169
 [v _uart_parse_line uart_parse_line `(E209  1 e 1 0 ]
 {
-"158
-[v uart_parse_line@parsed parsed `s  1 a 2 39 ]
-"144
-[v uart_parse_line@ret ret `E209  1 a 1 38 ]
-"143
-[v uart_parse_line@line line `C*.30Cuc  1 p 1 35 ]
-[v uart_parse_line@out_kind out_kind `C*.30E321  1 p 1 36 ]
-[v uart_parse_line@out_sample out_sample `C*.30s  1 p 1 37 ]
-"168
+"184
+[v uart_parse_line@parsed parsed `s  1 a 2 48 ]
+"170
+[v uart_parse_line@ret ret `E209  1 a 1 47 ]
+"169
+[v uart_parse_line@line line `C*.30Cuc  1 p 1 44 ]
+[v uart_parse_line@out_kind out_kind `C*.30E398  1 p 1 45 ]
+[v uart_parse_line@out_sample out_sample `C*.30s  1 p 1 46 ]
+"194
 } 0
 "3 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\strcmp.c
 [v _strcmp strcmp `(i  1 e 2 0 ]
@@ -1059,22 +1154,22 @@ STATUS_ERR_INVALID_ARG 5
 [v _parse_int16_strict parse_int16_strict `(a  1 s 1 parse_int16_strict ]
 {
 "93
-[v parse_int16_strict@signed_val signed_val `l  1 a 4 22 ]
+[v parse_int16_strict@signed_val signed_val `l  1 a 4 31 ]
 "75
-[v parse_int16_strict@c c `uc  1 a 1 28 ]
+[v parse_int16_strict@c c `uc  1 a 1 37 ]
 "64
-[v parse_int16_strict@acc acc `l  1 a 4 30 ]
+[v parse_int16_strict@acc acc `l  1 a 4 39 ]
 "61
-[v parse_int16_strict@i i `uc  1 a 1 34 ]
+[v parse_int16_strict@i i `uc  1 a 1 43 ]
 "62
-[v parse_int16_strict@negative negative `a  1 a 1 29 ]
+[v parse_int16_strict@negative negative `a  1 a 1 38 ]
 "63
-[v parse_int16_strict@has_digits has_digits `a  1 a 1 27 ]
+[v parse_int16_strict@has_digits has_digits `a  1 a 1 36 ]
 "60
-[v parse_int16_strict@ok ok `a  1 a 1 26 ]
+[v parse_int16_strict@ok ok `a  1 a 1 35 ]
 "59
-[v parse_int16_strict@s s `C*.30Cuc  1 p 1 16 ]
-[v parse_int16_strict@out_val out_val `C*.30s  1 p 1 17 ]
+[v parse_int16_strict@s s `C*.30Cuc  1 p 1 25 ]
+[v parse_int16_strict@out_val out_val `C*.30s  1 p 1 26 ]
 "99
 } 0
 "156 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\signal_buffer.c
@@ -1092,42 +1187,42 @@ STATUS_ERR_INVALID_ARG 5
 [v _fsm_handle_event fsm_handle_event `(E209  1 e 1 0 ]
 {
 "203
-[v fsm_handle_event@st2 st2 `E209  1 a 1 16 ]
+[v fsm_handle_event@st2 st2 `E209  1 a 1 22 ]
 "153
-[v fsm_handle_event@st_925 st `E209  1 a 1 11 ]
+[v fsm_handle_event@st_1016 st `E209  1 a 1 17 ]
 "146
-[v fsm_handle_event@st_924 st `E209  1 a 1 10 ]
+[v fsm_handle_event@st_1015 st `E209  1 a 1 16 ]
 "198
-[v fsm_handle_event@st1 st1 `E209  1 a 1 15 ]
+[v fsm_handle_event@st1 st1 `E209  1 a 1 21 ]
 "185
-[v fsm_handle_event@st_929 st `E209  1 a 1 17 ]
+[v fsm_handle_event@st_1020 st `E209  1 a 1 27 ]
 "180
-[v fsm_handle_event@st_928 st `E209  1 a 1 14 ]
+[v fsm_handle_event@st_1019 st `E209  1 a 1 20 ]
 "170
-[v fsm_handle_event@st_927 st `E209  1 a 1 13 ]
+[v fsm_handle_event@st_1018 st `E209  1 a 1 19 ]
 "165
-[v fsm_handle_event@st_926 st `E209  1 a 1 12 ]
+[v fsm_handle_event@st_1017 st `E209  1 a 1 18 ]
 "144
-[v fsm_handle_event@chosen chosen `s  1 a 2 4 ]
+[v fsm_handle_event@chosen chosen `s  1 a 2 25 ]
 "136
-[v fsm_handle_event@val val `s  1 a 2 2 ]
+[v fsm_handle_event@val val `s  1 a 2 23 ]
 "137
-[v fsm_handle_event@st_914 st `E209  1 a 1 9 ]
+[v fsm_handle_event@st_1005 st `E209  1 a 1 15 ]
 "120
-[v fsm_handle_event@st_904 st `E209  1 a 1 8 ]
+[v fsm_handle_event@st_995 st `E209  1 a 1 14 ]
 "112
-[v fsm_handle_event@st_903 st `E209  1 a 1 7 ]
+[v fsm_handle_event@st_994 st `E209  1 a 1 13 ]
 "100
-[v fsm_handle_event@st st `E209  1 a 1 6 ]
+[v fsm_handle_event@st st `E209  1 a 1 12 ]
 [s S28 . 1541 `[256]s 1 input_data 512 0 `[256]s 1 noisy 512 512 `[256]s 1 filtered 512 1024 `us 1 count 2 1536 `a 1 imported_done 1 1538 `a 1 has_noisy 1 1539 `a 1 has_filtered 1 1540 ]
 "85
 [s S273 . 13 `*.38(v 1 step_led_write 3 0 `*.38(v 1 fault_led_write 3 3 `uc 1 target_blinks 1 6 `uc 1 blinks_done 1 7 `a 1 led_on 1 8 `a 1 in_pause 1 9 `a 1 fault_active 1 10 `us 1 timer_ms 2 11 ]
 [s S145 . 518 `a 1 threshold_applied 1 0 `s 1 prag_pos 2 1 `s 1 prag_neg 2 3 `uc 1 prag_step 1 5 `[256]s 1 exported_result 512 6 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
-[s S711 . 13 `E528 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S699 1 noise 1 11 `*.30S707 1 filtered 1 12 ]
-[v fsm_handle_event@ctx ctx `C*.30S711  1 p 1 78 ]
-[v fsm_handle_event@event event `E538  1 p 1 79 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S802 . 13 `E534 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S532 1 noise 1 11 `*.30S541 1 filtered 1 12 ]
+[v fsm_handle_event@ctx ctx `C*.30S802  1 p 1 77 ]
+[v fsm_handle_event@event event `E544  1 p 1 78 ]
 "229
 } 0
 "61
@@ -1136,10 +1231,10 @@ STATUS_ERR_INVALID_ARG 5
 [s S28 . 1541 `[256]s 1 input_data 512 0 `[256]s 1 noisy 512 512 `[256]s 1 filtered 512 1024 `us 1 count 2 1536 `a 1 imported_done 1 1538 `a 1 has_noisy 1 1539 `a 1 has_filtered 1 1540 ]
 [s S273 . 13 `*.38(v 1 step_led_write 3 0 `*.38(v 1 fault_led_write 3 3 `uc 1 target_blinks 1 6 `uc 1 blinks_done 1 7 `a 1 led_on 1 8 `a 1 in_pause 1 9 `a 1 fault_active 1 10 `us 1 timer_ms 2 11 ]
 [s S145 . 518 `a 1 threshold_applied 1 0 `s 1 prag_pos 2 1 `s 1 prag_neg 2 3 `uc 1 prag_step 1 5 `[256]s 1 exported_result 512 6 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
-[s S711 . 13 `E528 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S699 1 noise 1 11 `*.30S707 1 filtered 1 12 ]
-[v transition_to_fault@ctx ctx `C*.30S711  1 p 1 21 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S802 . 13 `E534 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S532 1 noise 1 11 `*.30S541 1 filtered 1 12 ]
+[v transition_to_fault@ctx ctx `C*.30S802  1 p 1 21 ]
 [v transition_to_fault@err_code err_code `E209  1 p 1 22 ]
 "65
 } 0
@@ -1244,9 +1339,9 @@ STATUS_ERR_INVALID_ARG 5
 [v noise_cycle_level@next_val next_val `uc  1 a 1 10 ]
 "103
 [v noise_cycle_level@ret ret `E209  1 a 1 11 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
 "102
-[v noise_cycle_level@ctx ctx `C*.30S699  1 p 1 8 ]
+[v noise_cycle_level@ctx ctx `C*.30S532  1 p 1 8 ]
 "113
 } 0
 "141
@@ -1264,9 +1359,9 @@ STATUS_ERR_INVALID_ARG 5
 [v noise_apply_to_buffer@amp amp `s  1 a 2 38 ]
 "142
 [v noise_apply_to_buffer@ret ret `E209  1 a 1 48 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
 "141
-[v noise_apply_to_buffer@ctx ctx `C*.30S699  1 p 1 33 ]
+[v noise_apply_to_buffer@ctx ctx `C*.30S532  1 p 1 33 ]
 [s S28 . 1541 `[256]s 1 input_data 512 0 `[256]s 1 noisy 512 512 `[256]s 1 filtered 512 1024 `us 1 count 2 1536 `a 1 imported_done 1 1538 `a 1 has_noisy 1 1539 `a 1 has_filtered 1 1540 ]
 [v noise_apply_to_buffer@buf buf `C*.39S28  1 p 2 34 ]
 "171
@@ -1305,9 +1400,9 @@ STATUS_ERR_INVALID_ARG 5
 [v compute_noise_delta@rnd rnd `us  1 a 2 27 ]
 "79
 [v compute_noise_delta@delta delta `s  1 a 2 31 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
 "78
-[v compute_noise_delta@ctx ctx `C*.30S699  1 p 1 12 ]
+[v compute_noise_delta@ctx ctx `C*.30S532  1 p 1 12 ]
 [v compute_noise_delta@amp amp `s  1 p 2 13 ]
 "87
 } 0
@@ -1316,9 +1411,9 @@ STATUS_ERR_INVALID_ARG 5
 {
 "51
 [v lfsr16_next@lsb lsb `us  1 a 2 10 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
 "50
-[v lfsr16_next@ctx ctx `C*.30S699  1 p 1 4 ]
+[v lfsr16_next@ctx ctx `C*.30S532  1 p 1 4 ]
 "63
 } 0
 "149 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\signal_filter.c
@@ -1328,9 +1423,9 @@ STATUS_ERR_INVALID_ARG 5
 [v filter_cycle_type@next_val next_val `uc  1 a 1 11 ]
 "150
 [v filter_cycle_type@ret ret `E209  1 a 1 12 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
 "149
-[v filter_cycle_type@ctx ctx `C*.30S707  1 p 1 9 ]
+[v filter_cycle_type@ctx ctx `C*.30S541  1 p 1 9 ]
 "160
 } 0
 "7 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\lwmod.c
@@ -1347,22 +1442,22 @@ STATUS_ERR_INVALID_ARG 5
 [v _filter_apply_to_buffer filter_apply_to_buffer `(E209  1 e 1 0 ]
 {
 "220
-[v filter_apply_to_buffer@raw_in raw_in `s  1 a 2 68 ]
+[v filter_apply_to_buffer@raw_in raw_in `s  1 a 2 0 ]
 "211
-[v filter_apply_to_buffer@filtered_val filtered_val `s  1 a 2 70 ]
+[v filter_apply_to_buffer@filtered_val filtered_val `s  1 a 2 2 ]
 "206
-[v filter_apply_to_buffer@i i `us  1 a 2 75 ]
+[v filter_apply_to_buffer@i i `us  1 a 2 7 ]
 "189
-[v filter_apply_to_buffer@total_count total_count `us  1 a 2 72 ]
+[v filter_apply_to_buffer@total_count total_count `us  1 a 2 4 ]
 "187
-[v filter_apply_to_buffer@ret ret `E209  1 a 1 77 ]
+[v filter_apply_to_buffer@ret ret `E209  1 a 1 9 ]
 "188
-[v filter_apply_to_buffer@src_stage src_stage `E217  1 a 1 74 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[v filter_apply_to_buffer@src_stage src_stage `E217  1 a 1 6 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
 "186
-[v filter_apply_to_buffer@ctx ctx `C*.30S707  1 p 1 63 ]
+[v filter_apply_to_buffer@ctx ctx `C*.30S541  1 p 1 72 ]
 [s S28 . 1541 `[256]s 1 input_data 512 0 `[256]s 1 noisy 512 512 `[256]s 1 filtered 512 1024 `us 1 count 2 1536 `a 1 imported_done 1 1538 `a 1 has_noisy 1 1539 `a 1 has_filtered 1 1540 ]
-[v filter_apply_to_buffer@buf buf `C*.39S28  1 p 2 64 ]
+[v filter_apply_to_buffer@buf buf `C*.39S28  1 p 2 73 ]
 "255
 } 0
 "83 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\signal_buffer.c
@@ -1415,27 +1510,27 @@ STATUS_ERR_INVALID_ARG 5
 [v _calc_moving_avg_sample calc_moving_avg_sample `(E209  1 s 1 calc_moving_avg_sample ]
 {
 "65
-[v calc_moving_avg_sample@half half `l  1 a 4 46 ]
+[v calc_moving_avg_sample@half half `l  1 a 4 55 ]
 "66
-[v calc_moving_avg_sample@avg avg `l  1 a 4 42 ]
+[v calc_moving_avg_sample@avg avg `l  1 a 4 51 ]
 "52
-[v calc_moving_avg_sample@s s `s  1 a 2 56 ]
+[v calc_moving_avg_sample@s s `s  1 a 2 65 ]
 "50
-[v calc_moving_avg_sample@k k `us  1 a 2 59 ]
+[v calc_moving_avg_sample@k k `us  1 a 2 68 ]
 "39
-[v calc_moving_avg_sample@sum sum `l  1 a 4 52 ]
+[v calc_moving_avg_sample@sum sum `l  1 a 4 61 ]
 "40
-[v calc_moving_avg_sample@window_count window_count `us  1 a 2 61 ]
+[v calc_moving_avg_sample@window_count window_count `us  1 a 2 70 ]
 "41
-[v calc_moving_avg_sample@start_idx start_idx `us  1 a 2 50 ]
+[v calc_moving_avg_sample@start_idx start_idx `us  1 a 2 59 ]
 "38
-[v calc_moving_avg_sample@ret ret `E209  1 a 1 58 ]
+[v calc_moving_avg_sample@ret ret `E209  1 a 1 67 ]
 [s S28 . 1541 `[256]s 1 input_data 512 0 `[256]s 1 noisy 512 512 `[256]s 1 filtered 512 1024 `us 1 count 2 1536 `a 1 imported_done 1 1538 `a 1 has_noisy 1 1539 `a 1 has_filtered 1 1540 ]
 "37
-[v calc_moving_avg_sample@buf buf `C*.39CS28  1 p 2 30 ]
-[v calc_moving_avg_sample@src_stage src_stage `E217  1 p 1 32 ]
-[v calc_moving_avg_sample@index index `us  1 p 2 33 ]
-[v calc_moving_avg_sample@out_val out_val `C*.30s  1 p 1 35 ]
+[v calc_moving_avg_sample@buf buf `C*.39CS28  1 p 2 39 ]
+[v calc_moving_avg_sample@src_stage src_stage `E217  1 p 1 41 ]
+[v calc_moving_avg_sample@index index `us  1 p 2 42 ]
+[v calc_moving_avg_sample@out_val out_val `C*.30s  1 p 1 44 ]
 "71
 } 0
 "111
@@ -1504,9 +1599,9 @@ STATUS_ERR_INVALID_ARG 5
 [v calc_ema_sample@diff diff `l  1 a 4 21 ]
 "79
 [v calc_ema_sample@step step `l  1 a 4 17 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
 "73
-[v calc_ema_sample@ctx ctx `C*.30S707  1 p 1 4 ]
+[v calc_ema_sample@ctx ctx `C*.30S541  1 p 1 4 ]
 [v calc_ema_sample@input input `s  1 p 2 5 ]
 "88
 } 0
@@ -1514,33 +1609,33 @@ STATUS_ERR_INVALID_ARG 5
 [v _pot_live_monitor_tick pot_live_monitor_tick `(v  1 s 1 pot_live_monitor_tick ]
 {
 "437
-[v pot_live_monitor_tick@buf buf `[12]uc  1 a 12 53 ]
+[v pot_live_monitor_tick@buf buf `[12]uc  1 a 12 10 ]
 "444
-[v pot_live_monitor_tick@rev rev `[10]uc  1 a 10 43 ]
+[v pot_live_monitor_tick@rev rev `[10]uc  1 a 10 0 ]
 "438
-[v pot_live_monitor_tick@v v `l  1 a 4 75 ]
+[v pot_live_monitor_tick@v v `l  1 a 4 32 ]
 "445
-[v pot_live_monitor_tick@r r `uc  1 a 1 74 ]
+[v pot_live_monitor_tick@r r `uc  1 a 1 31 ]
 "439
-[v pot_live_monitor_tick@pos pos `uc  1 a 1 72 ]
+[v pot_live_monitor_tick@pos pos `uc  1 a 1 29 ]
 "426
-[v pot_live_monitor_tick@cur cur `s  1 a 2 70 ]
+[v pot_live_monitor_tick@cur cur `s  1 a 2 27 ]
 "425
-[v pot_live_monitor_tick@mag mag `s  1 a 2 67 ]
+[v pot_live_monitor_tick@mag mag `s  1 a 2 24 ]
 "424
-[v pot_live_monitor_tick@step step `uc  1 a 1 73 ]
+[v pot_live_monitor_tick@step step `uc  1 a 1 30 ]
 "410
-[v pot_live_monitor_tick@st_now st_now `E528  1 a 1 69 ]
+[v pot_live_monitor_tick@st_now st_now `E534  1 a 1 26 ]
 [s S28 . 1541 `[256]s 1 input_data 512 0 `[256]s 1 noisy 512 512 `[256]s 1 filtered 512 1024 `us 1 count 2 1536 `a 1 imported_done 1 1538 `a 1 has_noisy 1 1539 `a 1 has_filtered 1 1540 ]
 "403
 [s S273 . 13 `*.38(v 1 step_led_write 3 0 `*.38(v 1 fault_led_write 3 3 `uc 1 target_blinks 1 6 `uc 1 blinks_done 1 7 `a 1 led_on 1 8 `a 1 in_pause 1 9 `a 1 fault_active 1 10 `us 1 timer_ms 2 11 ]
 [s S145 . 518 `a 1 threshold_applied 1 0 `s 1 prag_pos 2 1 `s 1 prag_neg 2 3 `uc 1 prag_step 1 5 `[256]s 1 exported_result 512 6 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
-[s S711 . 13 `E528 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S699 1 noise 1 11 `*.30S707 1 filtered 1 12 ]
-[v pot_live_monitor_tick@fsm_ctx fsm_ctx `C*.30CS711  1 p 1 38 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S802 . 13 `E534 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S532 1 noise 1 11 `*.30S541 1 filtered 1 12 ]
+[v pot_live_monitor_tick@fsm_ctx fsm_ctx `C*.30CS802  1 p 1 47 ]
 "404
-[v pot_live_monitor_tick@proc_ctx proc_ctx `C*.39CS145  1 p 2 39 ]
+[v pot_live_monitor_tick@proc_ctx proc_ctx `C*.39CS145  1 p 2 48 ]
 "405
 [v pot_live_monitor_tick@div_ticks div_ticks `uc  1 s 1 div_ticks ]
 "406
@@ -1555,9 +1650,9 @@ STATUS_ERR_INVALID_ARG 5
 [v _hal_read_pot_threshold hal_read_pot_threshold `(s  1 s 2 hal_read_pot_threshold ]
 {
 "229
-[v hal_read_pot_threshold@mapped mapped `l  1 a 4 32 ]
+[v hal_read_pot_threshold@mapped mapped `l  1 a 4 41 ]
 "227
-[v hal_read_pot_threshold@raw raw `us  1 a 2 36 ]
+[v hal_read_pot_threshold@raw raw `us  1 a 2 45 ]
 "231
 } 0
 "79
@@ -1569,10 +1664,10 @@ STATUS_ERR_INVALID_ARG 5
 [v ___lmul __lmul `(ul  1 e 4 0 ]
 {
 "17
-[v ___lmul@product product `ul  1 a 4 12 ]
+[v ___lmul@product product `ul  1 a 4 21 ]
 "15
-[v ___lmul@multiplier multiplier `ul  1 p 4 4 ]
-[v ___lmul@multiplicand multiplicand `ul  1 p 4 8 ]
+[v ___lmul@multiplier multiplier `ul  1 p 4 13 ]
+[v ___lmul@multiplicand multiplicand `ul  1 p 4 17 ]
 "129
 } 0
 "89 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\noise_gen.c
@@ -1580,9 +1675,9 @@ STATUS_ERR_INVALID_ARG 5
 {
 "90
 [v noise_init@ret ret `E209  1 a 1 14 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
 "89
-[v noise_init@ctx ctx `C*.30S699  1 p 1 8 ]
+[v noise_init@ctx ctx `C*.30S532  1 p 1 8 ]
 [v noise_init@seed seed `us  1 p 2 9 ]
 [v noise_init@initial_level initial_level `E272  1 p 1 11 ]
 "100
@@ -1591,17 +1686,17 @@ STATUS_ERR_INVALID_ARG 5
 [v _log_pot_threshold log_pot_threshold `(v  1 s 1 log_pot_threshold ]
 {
 "377
-[v log_pot_threshold@buf buf `[12]uc  1 a 12 42 ]
+[v log_pot_threshold@buf buf `[12]uc  1 a 12 51 ]
 "384
-[v log_pot_threshold@rev rev `[10]uc  1 a 10 32 ]
+[v log_pot_threshold@rev rev `[10]uc  1 a 10 41 ]
 "378
-[v log_pot_threshold@v v `l  1 a 4 56 ]
+[v log_pot_threshold@v v `l  1 a 4 65 ]
 "385
-[v log_pot_threshold@r r `uc  1 a 1 55 ]
+[v log_pot_threshold@r r `uc  1 a 1 64 ]
 "379
-[v log_pot_threshold@pos pos `uc  1 a 1 54 ]
+[v log_pot_threshold@pos pos `uc  1 a 1 63 ]
 "376
-[v log_pot_threshold@val val `s  1 p 2 30 ]
+[v log_pot_threshold@val val `s  1 p 2 39 ]
 "401
 } 0
 "7 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\almod.c
@@ -1619,44 +1714,44 @@ STATUS_ERR_INVALID_ARG 5
 [v ___aldiv __aldiv `(l  1 e 4 0 ]
 {
 "10
-[v ___aldiv@quotient quotient `l  1 a 4 26 ]
+[v ___aldiv@quotient quotient `l  1 a 4 35 ]
 "11
-[v ___aldiv@sign sign `uc  1 a 1 25 ]
-[v ___aldiv@counter counter `uc  1 a 1 24 ]
+[v ___aldiv@sign sign `uc  1 a 1 34 ]
+[v ___aldiv@counter counter `uc  1 a 1 33 ]
 "7
-[v ___aldiv@dividend dividend `l  1 p 4 16 ]
-[v ___aldiv@divisor divisor `l  1 p 4 20 ]
+[v ___aldiv@dividend dividend `l  1 p 4 25 ]
+[v ___aldiv@divisor divisor `l  1 p 4 29 ]
 "41
 } 0
 "335 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\main.c
 [v _log_fsm_state_change log_fsm_state_change `(v  1 s 1 log_fsm_state_change ]
 {
 "339
-[v log_fsm_state_change@current_state current_state `E528  1 a 1 21 ]
+[v log_fsm_state_change@current_state current_state `E534  1 a 1 21 ]
 [s S28 . 1541 `[256]s 1 input_data 512 0 `[256]s 1 noisy 512 512 `[256]s 1 filtered 512 1024 `us 1 count 2 1536 `a 1 imported_done 1 1538 `a 1 has_noisy 1 1539 `a 1 has_filtered 1 1540 ]
 "335
 [s S273 . 13 `*.38(v 1 step_led_write 3 0 `*.38(v 1 fault_led_write 3 3 `uc 1 target_blinks 1 6 `uc 1 blinks_done 1 7 `a 1 led_on 1 8 `a 1 in_pause 1 9 `a 1 fault_active 1 10 `us 1 timer_ms 2 11 ]
 [s S145 . 518 `a 1 threshold_applied 1 0 `s 1 prag_pos 2 1 `s 1 prag_neg 2 3 `uc 1 prag_step 1 5 `[256]s 1 exported_result 512 6 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
-[s S711 . 13 `E528 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S699 1 noise 1 11 `*.30S707 1 filtered 1 12 ]
-[v log_fsm_state_change@fsm_ctx fsm_ctx `C*.30CS711  1 p 1 15 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S802 . 13 `E534 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S532 1 noise 1 11 `*.30S541 1 filtered 1 12 ]
+[v log_fsm_state_change@fsm_ctx fsm_ctx `C*.30CS802  1 p 1 15 ]
 "336
-[v log_fsm_state_change@last_state last_state `C*.30E528  1 p 1 16 ]
+[v log_fsm_state_change@last_state last_state `C*.30E534  1 p 1 16 ]
 "337
-[v log_fsm_state_change@noise_ctx noise_ctx `C*.30CS699  1 p 1 17 ]
+[v log_fsm_state_change@noise_ctx noise_ctx `C*.30CS532  1 p 1 17 ]
 "338
-[v log_fsm_state_change@filter_ctx filter_ctx `C*.30CS707  1 p 1 18 ]
+[v log_fsm_state_change@filter_ctx filter_ctx `C*.30CS541  1 p 1 18 ]
 "374
 } 0
 "289
 [v _log_noise_level log_noise_level `(v  1 s 1 log_noise_level ]
 {
 "290
-[v log_noise_level@lvl lvl `E449  1 a 1 14 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
+[v log_noise_level@lvl lvl `E395  1 a 1 14 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
 "289
-[v log_noise_level@noise_ctx noise_ctx `C*.30CS699  1 p 1 11 ]
+[v log_noise_level@noise_ctx noise_ctx `C*.30CS532  1 p 1 11 ]
 "311
 } 0
 "127 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\noise_gen.c
@@ -1664,9 +1759,9 @@ STATUS_ERR_INVALID_ARG 5
 {
 "128
 [v noise_get_level@ret ret `E209  1 a 1 10 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
 "127
-[v noise_get_level@ctx ctx `C*.30CS699  1 p 1 8 ]
+[v noise_get_level@ctx ctx `C*.30CS532  1 p 1 8 ]
 [v noise_get_level@out_level out_level `C*.30E272  1 p 1 9 ]
 "139
 } 0
@@ -1685,10 +1780,10 @@ STATUS_ERR_INVALID_ARG 5
 [v _log_filter_type log_filter_type `(v  1 s 1 log_filter_type ]
 {
 "314
-[v log_filter_type@ftype ftype `E489  1 a 1 14 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[v log_filter_type@ftype ftype `E435  1 a 1 14 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
 "313
-[v log_filter_type@filter_ctx filter_ctx `C*.30CS707  1 p 1 11 ]
+[v log_filter_type@filter_ctx filter_ctx `C*.30CS541  1 p 1 11 ]
 "332
 } 0
 "233
@@ -1713,9 +1808,9 @@ STATUS_ERR_INVALID_ARG 5
 {
 "175
 [v filter_get_type@ret ret `E209  1 a 1 10 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
 "174
-[v filter_get_type@ctx ctx `C*.30CS707  1 p 1 8 ]
+[v filter_get_type@ctx ctx `C*.30CS541  1 p 1 8 ]
 [v filter_get_type@out_type out_type `*.30E272  1 p 1 9 ]
 "184
 } 0
@@ -1728,11 +1823,11 @@ STATUS_ERR_INVALID_ARG 5
 "231
 [s S273 . 13 `*.38(v 1 step_led_write 3 0 `*.38(v 1 fault_led_write 3 3 `uc 1 target_blinks 1 6 `uc 1 blinks_done 1 7 `a 1 led_on 1 8 `a 1 in_pause 1 9 `a 1 fault_active 1 10 `us 1 timer_ms 2 11 ]
 [s S145 . 518 `a 1 threshold_applied 1 0 `s 1 prag_pos 2 1 `s 1 prag_neg 2 3 `uc 1 prag_step 1 5 `[256]s 1 exported_result 512 6 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
-[s S711 . 13 `E528 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S699 1 noise 1 11 `*.30S707 1 filtered 1 12 ]
-[v fsm_get_state@ctx ctx `C*.30CS711  1 p 1 4 ]
-[v fsm_get_state@out_state out_state `C*.30E528  1 p 1 5 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S802 . 13 `E534 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S532 1 noise 1 11 `*.30S541 1 filtered 1 12 ]
+[v fsm_get_state@ctx ctx `C*.30CS802  1 p 1 4 ]
+[v fsm_get_state@out_state out_state `C*.30E534  1 p 1 5 ]
 "239
 } 0
 "74 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\led.c
@@ -1806,16 +1901,16 @@ STATUS_ERR_INVALID_ARG 5
 "67
 [s S273 . 13 `*.38(v 1 step_led_write 3 0 `*.38(v 1 fault_led_write 3 3 `uc 1 target_blinks 1 6 `uc 1 blinks_done 1 7 `a 1 led_on 1 8 `a 1 in_pause 1 9 `a 1 fault_active 1 10 `us 1 timer_ms 2 11 ]
 [s S145 . 518 `a 1 threshold_applied 1 0 `s 1 prag_pos 2 1 `s 1 prag_neg 2 3 `uc 1 prag_step 1 5 `[256]s 1 exported_result 512 6 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
-[s S711 . 13 `E528 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S699 1 noise 1 11 `*.30S707 1 filtered 1 12 ]
-[v fsm_init@ctx ctx `C*.30S711  1 p 1 21 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S802 . 13 `E534 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S532 1 noise 1 11 `*.30S541 1 filtered 1 12 ]
+[v fsm_init@ctx ctx `C*.30S802  1 p 1 21 ]
 [v fsm_init@buf buf `C*.39S28  1 p 2 22 ]
 [v fsm_init@led led `C*.30S273  1 p 1 24 ]
 [v fsm_init@proc_ctx proc_ctx `C*.39S145  1 p 2 25 ]
 [v fsm_init@pot_fn pot_fn `*.38(s  1 p 3 27 ]
-[v fsm_init@noise noise `C*.30S699  1 p 1 30 ]
-[v fsm_init@filter filter `C*.30S707  1 p 1 31 ]
+[v fsm_init@noise noise `C*.30S532  1 p 1 30 ]
+[v fsm_init@filter filter `C*.30S541  1 p 1 31 ]
 "83
 } 0
 "45
@@ -1829,11 +1924,11 @@ STATUS_ERR_INVALID_ARG 5
 "45
 [s S273 . 13 `*.38(v 1 step_led_write 3 0 `*.38(v 1 fault_led_write 3 3 `uc 1 target_blinks 1 6 `uc 1 blinks_done 1 7 `a 1 led_on 1 8 `a 1 in_pause 1 9 `a 1 fault_active 1 10 `us 1 timer_ms 2 11 ]
 [s S145 . 518 `a 1 threshold_applied 1 0 `s 1 prag_pos 2 1 `s 1 prag_neg 2 3 `uc 1 prag_step 1 5 `[256]s 1 exported_result 512 6 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
-[s S711 . 13 `E528 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S699 1 noise 1 11 `*.30S707 1 filtered 1 12 ]
-[v enter_state@ctx ctx `C*.30S711  1 p 1 15 ]
-[v enter_state@next_state next_state `E528  1 p 1 16 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S802 . 13 `E534 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S532 1 noise 1 11 `*.30S541 1 filtered 1 12 ]
+[v enter_state@ctx ctx `C*.30S802  1 p 1 15 ]
+[v enter_state@next_state next_state `E534  1 p 1 16 ]
 "59
 } 0
 "45 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\led.c
@@ -1896,12 +1991,12 @@ STATUS_ERR_INVALID_ARG 5
 "10 C:\Users\Laptop\MPLABXProjects\PIC18SignalThresholdMonitorWaveformLogger.X\app_sm.c
 [v _blinks_for_state blinks_for_state `(uc  1 s 1 blinks_for_state ]
 {
-[v blinks_for_state@state state `E528  1 p 1 wreg ]
+[v blinks_for_state@state state `E534  1 p 1 wreg ]
 "11
 [v blinks_for_state@blinks blinks `uc  1 a 1 7 ]
 "10
-[v blinks_for_state@state state `E528  1 p 1 wreg ]
-[v blinks_for_state@state state `E528  1 p 1 6 ]
+[v blinks_for_state@state state `E534  1 p 1 wreg ]
+[v blinks_for_state@state state `E534  1 p 1 6 ]
 "43
 } 1
 "241
@@ -1913,10 +2008,10 @@ STATUS_ERR_INVALID_ARG 5
 "241
 [s S273 . 13 `*.38(v 1 step_led_write 3 0 `*.38(v 1 fault_led_write 3 3 `uc 1 target_blinks 1 6 `uc 1 blinks_done 1 7 `a 1 led_on 1 8 `a 1 in_pause 1 9 `a 1 fault_active 1 10 `us 1 timer_ms 2 11 ]
 [s S145 . 518 `a 1 threshold_applied 1 0 `s 1 prag_pos 2 1 `s 1 prag_neg 2 3 `uc 1 prag_step 1 5 `[256]s 1 exported_result 512 6 ]
-[s S699 . 3 `us 1 lfsr_state 2 0 `E449 1 level 1 2 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
-[s S711 . 13 `E528 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S699 1 noise 1 11 `*.30S707 1 filtered 1 12 ]
-[v fsm_consume_export_request@ctx ctx `C*.30S711  1 p 1 4 ]
+[s S532 . 3 `us 1 lfsr_state 2 0 `E318 1 level 1 2 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S802 . 13 `E534 1 state 1 0 `*.39S28 1 buf 2 1 `*.30S273 1 led 1 3 `E209 1 last_error 1 4 `a 1 export_requested 1 5 `*.39S145 1 exported_data 2 6 `*.38(s 1 read_threshold 3 8 `*.30S532 1 noise 1 11 `*.30S541 1 filtered 1 12 ]
+[v fsm_consume_export_request@ctx ctx `C*.30S802  1 p 1 4 ]
 [v fsm_consume_export_request@out_requested out_requested `C*.30a  1 p 1 5 ]
 "250
 } 0
@@ -1925,9 +2020,9 @@ STATUS_ERR_INVALID_ARG 5
 {
 "136
 [v filter_init@ret ret `E209  1 a 1 10 ]
-[s S707 . 4 `E489 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
+[s S541 . 4 `E358 1 type 1 0 `s 1 ema_state 2 1 `a 1 ema_initialized 1 3 ]
 "135
-[v filter_init@ctx ctx `C*.30S707  1 p 1 8 ]
+[v filter_init@ctx ctx `C*.30S541  1 p 1 8 ]
 [v filter_init@initial_type initial_type `E272  1 p 1 9 ]
 "147
 } 0

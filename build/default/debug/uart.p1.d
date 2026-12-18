@@ -3,4 +3,6 @@ uart.c  \
 uart.h  \
 signal_buffer.h  \
 type.h  \
-signal_process.h 
+signal_process.h  \
+noise_gen.h  \
+signal_filter.h 

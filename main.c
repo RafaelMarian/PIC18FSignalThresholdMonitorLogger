@@ -556,7 +556,7 @@ int main(void) {
 
         bool export_now = false;
         if ((fsm_consume_export_request(&fsm_ctx, &export_now) == STATUS_OK) && export_now) {
-            if (uart_export_csv(&sig_buf, &proc_ctx, hal_uart_write_str) == STATUS_OK) {
+            if (uart_export_csv(&sig_buf, &proc_ctx, &noise_ctx, &filter_ctx, hal_uart_write_str) == STATUS_OK) {
                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_EXPORT_DONE);
             } else {
                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_UART_ERROR);

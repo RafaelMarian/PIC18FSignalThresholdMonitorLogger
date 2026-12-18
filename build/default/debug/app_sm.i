@@ -329,31 +329,6 @@ status_t threshold_read_current_neg(const data_ctx_t * const ctx, threshold_t * 
 
 
 
-
-
-typedef void(*uart_write_str_fn_t)(const char *str);
-
-typedef enum {
-    UART_LINE_EMPTY = 0U,
-    UART_LINE_SAMPLE,
-    UART_LINE_END_STREAM,
-    UART_LINE_SIM_ERROR,
-    UART_LINE_CLEAR_FAULT,
-    UART_LINE_INVALID
-} uart_line_kind_t;
-
-typedef struct{
-    char line_buf[(24U)];
-    uint8_t len;
-    _Bool overflow_flag;
-}uart_line_rx_ctx_t;
-
-status_t uart_rx_init(uart_line_rx_ctx_t*const ctx);
-status_t uart_rx_feed_byte(uart_line_rx_ctx_t*const ctx, uint8_t byte_val, _Bool * const out_line_ready);
-status_t uart_parse_line(const char * const line, uart_line_kind_t*const out_kind, sample_t *const out_sample);
-status_t uart_export_csv(const signal_buffer_t*const buf, const data_ctx_t*const proc_ctx, uart_write_str_fn_t write_fn);
-status_t uart_rx_reset_line(uart_line_rx_ctx_t*const ctx);
-# 10 "./app_sm.h" 2
 # 1 "./noise_gen.h" 1
 
 
@@ -379,7 +354,7 @@ status_t noise_cycle_level(noise_ctx_t*const ctx);
 status_t noise_set_level(noise_ctx_t*const ctx, noise_level_t level);
 status_t noise_get_level(const noise_ctx_t*const ctx,noise_level_t*const out_level);
 status_t noise_apply_to_buffer(noise_ctx_t*const ctx, signal_buffer_t*const buf);
-# 11 "./app_sm.h" 2
+# 8 "./uart.h" 2
 # 1 "./signal_filter.h" 1
 
 
@@ -405,7 +380,35 @@ status_t filter_cycle_type(filter_ctx_t*const ctx);
 status_t filter_set_type(filter_ctx_t*const ctx, filter_type_t type);
 status_t filter_get_type(const filter_ctx_t*const ctx, filter_type_t*out_type);
 status_t filter_apply_to_buffer(filter_ctx_t*const ctx, signal_buffer_t*const buf);
-# 12 "./app_sm.h" 2
+# 9 "./uart.h" 2
+
+
+
+typedef void(*uart_write_str_fn_t)(const char *str);
+
+typedef enum {
+    UART_LINE_EMPTY = 0U,
+    UART_LINE_SAMPLE,
+    UART_LINE_END_STREAM,
+    UART_LINE_SIM_ERROR,
+    UART_LINE_CLEAR_FAULT,
+    UART_LINE_INVALID
+} uart_line_kind_t;
+
+typedef struct{
+    char line_buf[(24U)];
+    uint8_t len;
+    _Bool overflow_flag;
+}uart_line_rx_ctx_t;
+
+status_t uart_rx_init(uart_line_rx_ctx_t*const ctx);
+status_t uart_rx_feed_byte(uart_line_rx_ctx_t*const ctx, uint8_t byte_val, _Bool * const out_line_ready);
+status_t uart_parse_line(const char * const line, uart_line_kind_t*const out_kind, sample_t *const out_sample);
+status_t uart_export_csv(const signal_buffer_t*const buf, const data_ctx_t*const proc_ctx,const noise_ctx_t*const noise_ctx, const filter_ctx_t*const filter_ctx, uart_write_str_fn_t write_fn);
+status_t uart_rx_reset_line(uart_line_rx_ctx_t*const ctx);
+# 10 "./app_sm.h" 2
+
+
 
 typedef threshold_t (*pot_read_fn_t)(void);
 

@@ -1,8 +1,8 @@
 Version 4.0 HI-TECH Software Intermediate Code
 "10 app_sm.c
 [; ;app_sm.c: 10: static uint8_t blinks_for_state(fsm_state_t state) {
-[c E528 0 1 2 3 4 5 6 7 .. ]
-[n E528 . FSM_STATE_IDLE FSM_STATE_LOAD_SIGNAL FSM_STATE_SET_PRAG FSM_STATE_ADD_NOISE FSM_STATE_FILTER_SIGNAL FSM_STATE_RETRY_CHOICE FSM_STATE_EXPORT_CSV FSM_STATE_FAULT  ]
+[c E534 0 1 2 3 4 5 6 7 .. ]
+[n E534 . FSM_STATE_IDLE FSM_STATE_LOAD_SIGNAL FSM_STATE_SET_PRAG FSM_STATE_ADD_NOISE FSM_STATE_FILTER_SIGNAL FSM_STATE_RETRY_CHOICE FSM_STATE_EXPORT_CSV FSM_STATE_FAULT  ]
 "12 ./signal_buffer.h
 [; ;./signal_buffer.h: 12: typedef struct {
 [s S4 `s -> 256 `i `s -> 256 `i `s -> 256 `i `us 1 `a 1 `a 1 `a 1 ]
@@ -21,28 +21,28 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;./signal_process.h: 8: typedef struct {
 [s S5 `a 1 `s 1 `s 1 `uc 1 `s -> 256 `i ]
 [n S5 . threshold_applied prag_pos prag_neg prag_step exported_result ]
-[v F556 `(s ~T0 @X0 0 tf ]
+[v F562 `(s ~T0 @X0 0 tf ]
 "45 app_sm.c
 [; ;app_sm.c: 45: static status_t enter_state(signal_fsm_ctx_t * const ctx, fsm_state_t next_state) {
-[c E449 0 1 2 3 4 .. ]
-[n E449 . NOISE_LEVEL_OFF NOISE_LEVEL_LOW NOISE_LEVEL_MED NOISE_LEVEL_HIGH NOISE_LEVEL_COUNT  ]
+[c E395 0 1 2 3 4 .. ]
+[n E395 . NOISE_LEVEL_OFF NOISE_LEVEL_LOW NOISE_LEVEL_MED NOISE_LEVEL_HIGH NOISE_LEVEL_COUNT  ]
 "15 ./noise_gen.h
 [; ;./noise_gen.h: 15: typedef struct{
-[s S7 `us 1 `E449 1 ]
-[n S7 . lfsr_state level ]
+[s S6 `us 1 `E395 1 ]
+[n S6 . lfsr_state level ]
 "45 app_sm.c
 [; ;app_sm.c: 45: static status_t enter_state(signal_fsm_ctx_t * const ctx, fsm_state_t next_state) {
-[c E489 0 1 2 3 .. ]
-[n E489 . FILTER_TYPE_MOVING_AVG FILTER_TYPE_EMA FILTER_TYPE_MEDIAN_3 FILTER_TYPE_COUNT  ]
+[c E435 0 1 2 3 .. ]
+[n E435 . FILTER_TYPE_MOVING_AVG FILTER_TYPE_EMA FILTER_TYPE_MEDIAN_3 FILTER_TYPE_COUNT  ]
 "14 ./signal_filter.h
 [; ;./signal_filter.h: 14: typedef struct{
-[s S8 `E489 1 `s 1 `a 1 ]
-[n S8 . type ema_state ema_initialized ]
+[s S7 `E435 1 `s 1 `a 1 ]
+[n S7 . type ema_state ema_initialized ]
 "37 ./app_sm.h
 [; ;./app_sm.h: 37: typedef struct {
-[s S9 `E528 1 `*S4 1 `*S2 1 `E209 1 `a 1 `*S5 1 `*F556 1 `*S7 1 `*S8 1 ]
+[s S9 `E534 1 `*S4 1 `*S2 1 `E209 1 `a 1 `*S5 1 `*F562 1 `*S6 1 `*S7 1 ]
 [n S9 . state buf led last_error export_requested exported_data read_threshold noise filtered ]
-[v F605 `*S9 ~T0 @X0 1 t ]
+[v F611 `*S9 ~T0 @X0 1 t ]
 [v F255 `*S2 ~T0 @X0 1 t ]
 "20 ./led.h
 [; ;./led.h: 20: status_t led_set_fault(led_ctx_t * const ctx, _Bool active);
@@ -51,20 +51,20 @@ Version 4.0 HI-TECH Software Intermediate Code
 "19
 [; ;./led.h: 19: status_t led_set_step_blinks(led_ctx_t * const ctx, uint8_t blinks);
 [v _led_set_step_blinks `(E209 ~T0 @X0 0 ef2`C*S2`uc ]
-[v F612 `*S9 ~T0 @X0 1 t ]
-[v F617 `*S9 ~T0 @X0 1 t ]
-[v F618 `*S4 ~T0 @X0 1 t ]
-[v F619 `*S2 ~T0 @X0 1 t ]
-[v F620 `*S5 ~T0 @X0 1 t ]
-[v F621 `(s ~T0 @X0 0 tf ]
-[v F622 `*S7 ~T0 @X0 1 t ]
-[v F623 `*S8 ~T0 @X0 1 t ]
-[v F633 `(s ~T0 @X0 0 tf ]
-[v F642 `*S9 ~T0 @X0 1 t ]
+[v F618 `*S9 ~T0 @X0 1 t ]
+[v F623 `*S9 ~T0 @X0 1 t ]
+[v F624 `*S4 ~T0 @X0 1 t ]
+[v F625 `*S2 ~T0 @X0 1 t ]
+[v F626 `*S5 ~T0 @X0 1 t ]
+[v F627 `(s ~T0 @X0 0 tf ]
+[v F628 `*S6 ~T0 @X0 1 t ]
+[v F629 `*S7 ~T0 @X0 1 t ]
+[v F639 `(s ~T0 @X0 0 tf ]
+[v F648 `*S9 ~T0 @X0 1 t ]
 "85 app_sm.c
 [; ;app_sm.c: 85: status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event) {
-[c E538 0 1 2 3 4 5 6 7 .. ]
-[n E538 . FSM_EVT_NONE FSM_EVT_BTN1_CYCLE FSM_EVT_BTN2_CONFIRM FSM_EVT_UART_SAMPLE_OK FSM_EVT_UART_END_STREAM FSM_EVT_UART_ERROR FSM_EVT_EXPORT_DONE FSM_EVT_CLEAR_FAULT  ]
+[c E544 0 1 2 3 4 5 6 7 .. ]
+[n E544 . FSM_EVT_NONE FSM_EVT_BTN1_CYCLE FSM_EVT_BTN2_CONFIRM FSM_EVT_UART_SAMPLE_OK FSM_EVT_UART_END_STREAM FSM_EVT_UART_ERROR FSM_EVT_EXPORT_DONE FSM_EVT_CLEAR_FAULT  ]
 [v F313 `*S4 ~T0 @X0 1 t ]
 "23 ./signal_buffer.h
 [; ;./signal_buffer.h: 23: status_t sigbuf_reset(signal_buffer_t * const buf);
@@ -77,7 +77,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 "27 ./signal_buffer.h
 [; ;./signal_buffer.h: 27: status_t sigbuf_finalize_stage(signal_buffer_t * const buf,signal_stage_t stage);
 [v _sigbuf_finalize_stage `(E209 ~T0 @X0 0 ef2`C*S4`E294 ]
-[v F652 `(s ~T0 @X0 0 tf ]
+[v F658 `(s ~T0 @X0 0 tf ]
 [v F372 `*S5 ~T0 @X0 1 t ]
 "19 ./signal_process.h
 [; ;./signal_process.h: 19: status_t threshold_set_pos(data_ctx_t * const ctx, threshold_t new_pos);
@@ -86,25 +86,25 @@ Version 4.0 HI-TECH Software Intermediate Code
 "20
 [; ;./signal_process.h: 20: status_t threshold_set_neg(data_ctx_t * const ctx, threshold_t new_neg);
 [v _threshold_set_neg `(E209 ~T0 @X0 0 ef2`C*S5`s ]
-[v F657 `(s ~T0 @X0 0 tf ]
-[v F467 `*S7 ~T0 @X0 1 t ]
+[v F663 `(s ~T0 @X0 0 tf ]
+[v F413 `*S6 ~T0 @X0 1 t ]
 "21 ./noise_gen.h
 [; ;./noise_gen.h: 21: status_t noise_cycle_level(noise_ctx_t*const ctx);
-[v _noise_cycle_level `(E209 ~T0 @X0 0 ef1`C*S7 ]
-[v F483 `*S7 ~T0 @X0 1 t ]
-[v F484 `*S4 ~T0 @X0 1 t ]
+[v _noise_cycle_level `(E209 ~T0 @X0 0 ef1`C*S6 ]
+[v F429 `*S6 ~T0 @X0 1 t ]
+[v F430 `*S4 ~T0 @X0 1 t ]
 "24
 [; ;./noise_gen.h: 24: status_t noise_apply_to_buffer(noise_ctx_t*const ctx, signal_buffer_t*const buf);
-[v _noise_apply_to_buffer `(E209 ~T0 @X0 0 ef2`C*S7`C*S4 ]
-[v F506 `*S8 ~T0 @X0 1 t ]
+[v _noise_apply_to_buffer `(E209 ~T0 @X0 0 ef2`C*S6`C*S4 ]
+[v F452 `*S7 ~T0 @X0 1 t ]
 "21 ./signal_filter.h
 [; ;./signal_filter.h: 21: status_t filter_cycle_type(filter_ctx_t*const ctx);
-[v _filter_cycle_type `(E209 ~T0 @X0 0 ef1`C*S8 ]
-[v F520 `*S8 ~T0 @X0 1 t ]
-[v F521 `*S4 ~T0 @X0 1 t ]
+[v _filter_cycle_type `(E209 ~T0 @X0 0 ef1`C*S7 ]
+[v F466 `*S7 ~T0 @X0 1 t ]
+[v F467 `*S4 ~T0 @X0 1 t ]
 "24
 [; ;./signal_filter.h: 24: status_t filter_apply_to_buffer(filter_ctx_t*const ctx, signal_buffer_t*const buf);
-[v _filter_apply_to_buffer `(E209 ~T0 @X0 0 ef2`C*S8`C*S4 ]
+[v _filter_apply_to_buffer `(E209 ~T0 @X0 0 ef2`C*S7`C*S4 ]
 [v F361 `*S5 ~T0 @X0 1 t ]
 [v F362 `*S4 ~T0 @X0 1 t ]
 "17 ./signal_process.h
@@ -114,16 +114,16 @@ Version 4.0 HI-TECH Software Intermediate Code
 "18
 [; ;./signal_process.h: 18: status_t threshold_reset(data_ctx_t * const ctx);
 [v _threshold_reset `(E209 ~T0 @X0 0 ef1`C*S5 ]
-[v F668 `*CS9 ~T0 @X0 1 t ]
-[v F669 `*E528 ~T0 @X0 1 t ]
-[v F676 `*S9 ~T0 @X0 1 t ]
-[v F677 `*a ~T0 @X0 1 t ]
+[v F674 `*CS9 ~T0 @X0 1 t ]
+[v F675 `*E534 ~T0 @X0 1 t ]
+[v F682 `*S9 ~T0 @X0 1 t ]
+[v F683 `*a ~T0 @X0 1 t ]
 "10 app_sm.c
 [; ;app_sm.c: 10: static uint8_t blinks_for_state(fsm_state_t state) {
-[v _blinks_for_state `(uc ~T0 @X0 1 sf1`E528 ]
+[v _blinks_for_state `(uc ~T0 @X0 1 sf1`E534 ]
 {
 [e :U _blinks_for_state ]
-[v _state `E528 ~T0 @X0 1 r1 ]
+[v _state `E534 ~T0 @X0 1 r1 ]
 [f ]
 "11
 [; ;app_sm.c: 11:     uint8_t blinks = (1U);
@@ -204,13 +204,13 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 11  ]
 [e :U 12 ]
-[e [\ -> _state `ui , $ -> . `E528 0 `ui 13
- , $ -> . `E528 1 `ui 14
- , $ -> . `E528 2 `ui 15
- , $ -> . `E528 3 `ui 16
- , $ -> . `E528 4 `ui 17
- , $ -> . `E528 6 `ui 18
- , $ -> . `E528 7 `ui 19
+[e [\ -> _state `ui , $ -> . `E534 0 `ui 13
+ , $ -> . `E534 1 `ui 14
+ , $ -> . `E534 2 `ui 15
+ , $ -> . `E534 3 `ui 16
+ , $ -> . `E534 4 `ui 17
+ , $ -> . `E534 6 `ui 18
+ , $ -> . `E534 7 `ui 19
  20 ]
 [e :U 11 ]
 "42
@@ -223,12 +223,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "45
 [; ;app_sm.c: 45: static status_t enter_state(signal_fsm_ctx_t * const ctx, fsm_state_t next_state) {
-[v _enter_state `(E209 ~T0 @X0 1 sf2`C*S9`E528 ]
+[v _enter_state `(E209 ~T0 @X0 1 sf2`C*S9`E534 ]
 {
 [e :U _enter_state ]
-[v F607 `*S9 ~T0 @X0 1 t ]
+[v F613 `*S9 ~T0 @X0 1 t ]
 [v _ctx `C*S9 ~T0 @X0 1 r1 ]
-[v _next_state `E528 ~T0 @X0 1 r2 ]
+[v _next_state `E534 ~T0 @X0 1 r2 ]
 [f ]
 "46
 [; ;app_sm.c: 46:     status_t ret = STATUS_OK;
@@ -239,7 +239,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = . *U _ctx 0 _next_state ]
 "48
 [; ;app_sm.c: 48:     if ((next_state == FSM_STATE_SET_PRAG) && (ctx->exported_data != ((void*)0))) {
-[e $ ! && == -> _next_state `ui -> . `E528 2 `ui != . *U _ctx 5 -> -> -> 0 `i `*v `*S5 22  ]
+[e $ ! && == -> _next_state `ui -> . `E534 2 `ui != . *U _ctx 5 -> -> -> 0 `i `*v `*S5 22  ]
 {
 "49
 [; ;app_sm.c: 49:         ctx->exported_data->prag_step = 0U;
@@ -255,7 +255,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 "52
 [; ;app_sm.c: 52:         _Bool is_fault = (next_state == FSM_STATE_FAULT);
 [v _is_fault `a ~T0 @X0 1 a ]
-[e = _is_fault -> -> == -> _next_state `ui -> . `E528 7 `ui `i `a ]
+[e = _is_fault -> -> == -> _next_state `ui -> . `E534 7 `ui `i `a ]
 "53
 [; ;app_sm.c: 53:         ret = led_set_fault(ctx->led, is_fault);
 [e = _ret ( _led_set_fault (2 , . *U _ctx 2 _is_fault ]
@@ -287,7 +287,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _transition_to_fault `(E209 ~T0 @X0 1 sf2`C*S9`E209 ]
 {
 [e :U _transition_to_fault ]
-[v F614 `*S9 ~T0 @X0 1 t ]
+[v F620 `*S9 ~T0 @X0 1 t ]
 [v _ctx `C*S9 ~T0 @X0 1 r1 ]
 [v _err_code `E209 ~T0 @X0 1 r2 ]
 [f ]
@@ -299,7 +299,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = . *U _ctx 4 -> -> 0 `i `a ]
 "64
 [; ;app_sm.c: 64:     return enter_state(ctx, FSM_STATE_FAULT);
-[e ) ( _enter_state (2 , _ctx . `E528 7 ]
+[e ) ( _enter_state (2 , _ctx . `E534 7 ]
 [e $UE 25  ]
 "65
 [; ;app_sm.c: 65: }
@@ -307,22 +307,22 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "67
 [; ;app_sm.c: 67: status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t * const proc_ctx, pot_read_fn_t pot_fn, noise_ctx_t * const noise, filter_ctx_t * const filter) {
-[v _fsm_init `(E209 ~T0 @X0 1 ef7`C*S9`C*S4`C*S2`C*S5`*F621`C*S7`C*S8 ]
+[v _fsm_init `(E209 ~T0 @X0 1 ef7`C*S9`C*S4`C*S2`C*S5`*F627`C*S6`C*S7 ]
 {
 [e :U _fsm_init ]
-[v F625 `*S9 ~T0 @X0 1 t ]
+[v F631 `*S9 ~T0 @X0 1 t ]
 [v _ctx `C*S9 ~T0 @X0 1 r1 ]
-[v F627 `*S4 ~T0 @X0 1 t ]
+[v F633 `*S4 ~T0 @X0 1 t ]
 [v _buf `C*S4 ~T0 @X0 1 r2 ]
-[v F629 `*S2 ~T0 @X0 1 t ]
+[v F635 `*S2 ~T0 @X0 1 t ]
 [v _led `C*S2 ~T0 @X0 1 r3 ]
-[v F631 `*S5 ~T0 @X0 1 t ]
+[v F637 `*S5 ~T0 @X0 1 t ]
 [v _proc_ctx `C*S5 ~T0 @X0 1 r4 ]
-[v _pot_fn `*F633 ~T0 @X0 1 r5 ]
-[v F635 `*S7 ~T0 @X0 1 t ]
-[v _noise `C*S7 ~T0 @X0 1 r6 ]
-[v F637 `*S8 ~T0 @X0 1 t ]
-[v _filter `C*S8 ~T0 @X0 1 r7 ]
+[v _pot_fn `*F639 ~T0 @X0 1 r5 ]
+[v F641 `*S6 ~T0 @X0 1 t ]
+[v _noise `C*S6 ~T0 @X0 1 r6 ]
+[v F643 `*S7 ~T0 @X0 1 t ]
+[v _filter `C*S7 ~T0 @X0 1 r7 ]
 [f ]
 "68
 [; ;app_sm.c: 68:     status_t ret = STATUS_OK;
@@ -330,7 +330,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _ret . `E209 0 ]
 "69
 [; ;app_sm.c: 69:     if ((ctx == ((void*)0)) || (buf == ((void*)0)) || (proc_ctx == ((void*)0)) || (led == ((void*)0)) || (noise == ((void*)0)) || (filter == ((void*)0))) {
-[e $ ! || || || || || == _ctx -> -> -> 0 `i `*v `*S9 == _buf -> -> -> 0 `i `*v `*S4 == _proc_ctx -> -> -> 0 `i `*v `*S5 == _led -> -> -> 0 `i `*v `*S2 == _noise -> -> -> 0 `i `*v `*S7 == _filter -> -> -> 0 `i `*v `*S8 27  ]
+[e $ ! || || || || || == _ctx -> -> -> 0 `i `*v `*S9 == _buf -> -> -> 0 `i `*v `*S4 == _proc_ctx -> -> -> 0 `i `*v `*S5 == _led -> -> -> 0 `i `*v `*S2 == _noise -> -> -> 0 `i `*v `*S6 == _filter -> -> -> 0 `i `*v `*S7 27  ]
 {
 "70
 [; ;app_sm.c: 70:         ret = STATUS_ERR_NULL_PTR;
@@ -367,7 +367,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = . *U _ctx 8 _filter ]
 "80
 [; ;app_sm.c: 80:         ret = enter_state(ctx, FSM_STATE_IDLE);
-[e = _ret ( _enter_state (2 , _ctx . `E528 0 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 0 ]
 "81
 [; ;app_sm.c: 81:     }
 }
@@ -382,12 +382,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "85
 [; ;app_sm.c: 85: status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event) {
-[v _fsm_handle_event `(E209 ~T0 @X0 1 ef2`C*S9`E538 ]
+[v _fsm_handle_event `(E209 ~T0 @X0 1 ef2`C*S9`E544 ]
 {
 [e :U _fsm_handle_event ]
-[v F644 `*S9 ~T0 @X0 1 t ]
+[v F650 `*S9 ~T0 @X0 1 t ]
 [v _ctx `C*S9 ~T0 @X0 1 r1 ]
-[v _event `E538 ~T0 @X0 1 r2 ]
+[v _event `E544 ~T0 @X0 1 r2 ]
 [f ]
 "86
 [; ;app_sm.c: 86:     status_t ret = STATUS_OK;
@@ -405,7 +405,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 31  ]
 [e :U 30 ]
-[e $ ! == -> _event `ui -> . `E538 0 `ui 32  ]
+[e $ ! == -> _event `ui -> . `E544 0 `ui 32  ]
 {
 "90
 [; ;app_sm.c: 90:         ret = STATUS_OK;
@@ -415,18 +415,18 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 33  ]
 [e :U 32 ]
-[e $ ! == -> . *U _ctx 0 `ui -> . `E528 7 `ui 34  ]
+[e $ ! == -> . *U _ctx 0 `ui -> . `E534 7 `ui 34  ]
 {
 "92
 [; ;app_sm.c: 92:         if (event == FSM_EVT_CLEAR_FAULT) {
-[e $ ! == -> _event `ui -> . `E538 7 `ui 35  ]
+[e $ ! == -> _event `ui -> . `E544 7 `ui 35  ]
 {
 "93
 [; ;app_sm.c: 93:             ctx->last_error = STATUS_OK;
 [e = . *U _ctx 3 . `E209 0 ]
 "94
 [; ;app_sm.c: 94:             ret = enter_state(ctx, FSM_STATE_IDLE);
-[e = _ret ( _enter_state (2 , _ctx . `E528 0 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 0 ]
 "95
 [; ;app_sm.c: 95:         }
 }
@@ -446,7 +446,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 39 ]
 "99
 [; ;app_sm.c: 99:                 if ((event == FSM_EVT_BTN1_CYCLE) || (event == FSM_EVT_BTN2_CONFIRM)) {
-[e $ ! || == -> _event `ui -> . `E538 1 `ui == -> _event `ui -> . `E538 2 `ui 40  ]
+[e $ ! || == -> _event `ui -> . `E544 1 `ui == -> _event `ui -> . `E544 2 `ui 40  ]
 {
 "100
 [; ;app_sm.c: 100:                     status_t st = sigbuf_reset(ctx->buf);
@@ -467,7 +467,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "104
 [; ;app_sm.c: 104:                         ret = enter_state(ctx, FSM_STATE_LOAD_SIGNAL);
-[e = _ret ( _enter_state (2 , _ctx . `E528 1 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 1 ]
 "105
 [; ;app_sm.c: 105:                     }
 }
@@ -484,7 +484,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 43 ]
 "109
 [; ;app_sm.c: 109:                 if (event == FSM_EVT_UART_ERROR) {
-[e $ ! == -> _event `ui -> . `E538 5 `ui 44  ]
+[e $ ! == -> _event `ui -> . `E544 5 `ui 44  ]
 {
 "110
 [; ;app_sm.c: 110:                     ret = transition_to_fault(ctx, STATUS_ERR_INVALID_ARG);
@@ -494,7 +494,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 45  ]
 [e :U 44 ]
-[e $ ! == -> _event `ui -> . `E538 4 `ui 46  ]
+[e $ ! == -> _event `ui -> . `E544 4 `ui 46  ]
 {
 "112
 [; ;app_sm.c: 112:                     status_t st = sigbuf_finalize_stage(ctx->buf, SIGNAL_STAGE_CLEAN);
@@ -515,7 +515,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "116
 [; ;app_sm.c: 116:                         ret = enter_state(ctx, FSM_STATE_SET_PRAG);
-[e = _ret ( _enter_state (2 , _ctx . `E528 2 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 2 ]
 "118
 [; ;app_sm.c: 118:                     }
 }
@@ -525,7 +525,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 49  ]
 [e :U 46 ]
-[e $ ! == -> _event `ui -> . `E538 2 `ui 50  ]
+[e $ ! == -> _event `ui -> . `E544 2 `ui 50  ]
 {
 "120
 [; ;app_sm.c: 120:                     status_t st = sigbuf_finalize_stage(ctx->buf, SIGNAL_STAGE_CLEAN);
@@ -537,7 +537,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "122
 [; ;app_sm.c: 122:                         ret = enter_state(ctx, FSM_STATE_SET_PRAG);
-[e = _ret ( _enter_state (2 , _ctx . `E528 2 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 2 ]
 "123
 [; ;app_sm.c: 123:                     } else {
 }
@@ -556,7 +556,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 53  ]
 [e :U 50 ]
-[e $ ! == -> _event `ui -> . `E538 1 `ui 54  ]
+[e $ ! == -> _event `ui -> . `E544 1 `ui 54  ]
 {
 "127
 [; ;app_sm.c: 127:                     if (ctx->buf->imported_done) {
@@ -564,7 +564,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "128
 [; ;app_sm.c: 128:                         ret = enter_state(ctx, FSM_STATE_SET_PRAG);
-[e = _ret ( _enter_state (2 , _ctx . `E528 2 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 2 ]
 "129
 [; ;app_sm.c: 129:                     }
 }
@@ -590,12 +590,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 57 ]
 "135
 [; ;app_sm.c: 135:                 if (event == FSM_EVT_BTN1_CYCLE) {
-[e $ ! == -> _event `ui -> . `E538 1 `ui 58  ]
+[e $ ! == -> _event `ui -> . `E544 1 `ui 58  ]
 {
 "136
 [; ;app_sm.c: 136:                     threshold_t val = (ctx->read_threshold != ((void*)0)) ? ctx->read_threshold() : (threshold_t) 10;
 [v _val `s ~T0 @X0 1 a ]
-[e = _val -> ? != . *U _ctx 6 -> -> -> 0 `i `*v `*F652 : -> ( *U . *U _ctx 6 ..  `i -> -> -> 10 `i `s `i `s ]
+[e = _val -> ? != . *U _ctx 6 -> -> -> 0 `i `*v `*F658 : -> ( *U . *U _ctx 6 ..  `i -> -> -> 10 `i `s `i `s ]
 "137
 [; ;app_sm.c: 137:                     status_t st = (ctx->exported_data->prag_step == 0U)
 [v _st `E209 ~T0 @X0 1 a ]
@@ -616,12 +616,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 60  ]
 [e :U 58 ]
-[e $ ! == -> _event `ui -> . `E538 2 `ui 61  ]
+[e $ ! == -> _event `ui -> . `E544 2 `ui 61  ]
 {
 "144
 [; ;app_sm.c: 144:                     threshold_t chosen = (ctx->read_threshold != ((void*)0)) ? ctx->read_threshold() : (threshold_t) 10;
 [v _chosen `s ~T0 @X0 1 a ]
-[e = _chosen -> ? != . *U _ctx 6 -> -> -> 0 `i `*v `*F657 : -> ( *U . *U _ctx 6 ..  `i -> -> -> 10 `i `s `i `s ]
+[e = _chosen -> ? != . *U _ctx 6 -> -> -> 0 `i `*v `*F663 : -> ( *U . *U _ctx 6 ..  `i -> -> -> 10 `i `s `i `s ]
 "145
 [; ;app_sm.c: 145:                     if (ctx->exported_data->prag_step == 0U) {
 [e $ ! == -> . *U . *U _ctx 5 3 `ui -> 0 `ui 62  ]
@@ -678,7 +678,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = . *U . *U _ctx 5 0 -> -> 0 `i `a ]
 "158
 [; ;app_sm.c: 158:                             ret = enter_state(ctx, FSM_STATE_ADD_NOISE);
-[e = _ret ( _enter_state (2 , _ctx . `E528 3 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 3 ]
 "159
 [; ;app_sm.c: 159:                         }
 }
@@ -700,7 +700,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 68 ]
 "164
 [; ;app_sm.c: 164:                 if (event == FSM_EVT_BTN1_CYCLE) {
-[e $ ! == -> _event `ui -> . `E538 1 `ui 69  ]
+[e $ ! == -> _event `ui -> . `E544 1 `ui 69  ]
 {
 "165
 [; ;app_sm.c: 165:                     status_t st = noise_cycle_level(ctx->noise);
@@ -722,7 +722,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 71  ]
 [e :U 69 ]
-[e $ ! == -> _event `ui -> . `E538 2 `ui 72  ]
+[e $ ! == -> _event `ui -> . `E544 2 `ui 72  ]
 {
 "170
 [; ;app_sm.c: 170:                     status_t st = noise_apply_to_buffer(ctx->noise, ctx->buf);
@@ -743,7 +743,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "174
 [; ;app_sm.c: 174:                         ret = enter_state(ctx, FSM_STATE_FILTER_SIGNAL);
-[e = _ret ( _enter_state (2 , _ctx . `E528 4 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 4 ]
 "175
 [; ;app_sm.c: 175:                     }
 }
@@ -761,7 +761,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 75 ]
 "179
 [; ;app_sm.c: 179:                 if (event == FSM_EVT_BTN1_CYCLE) {
-[e $ ! == -> _event `ui -> . `E538 1 `ui 76  ]
+[e $ ! == -> _event `ui -> . `E544 1 `ui 76  ]
 {
 "180
 [; ;app_sm.c: 180:                     status_t st = filter_cycle_type(ctx->filtered);
@@ -783,7 +783,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 78  ]
 [e :U 76 ]
-[e $ ! == -> _event `ui -> . `E538 2 `ui 79  ]
+[e $ ! == -> _event `ui -> . `E544 2 `ui 79  ]
 {
 "185
 [; ;app_sm.c: 185:                     status_t st = filter_apply_to_buffer(ctx->filtered, ctx->buf);
@@ -815,7 +815,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "192
 [; ;app_sm.c: 192:                         ret = enter_state(ctx, FSM_STATE_RETRY_CHOICE);
-[e = _ret ( _enter_state (2 , _ctx . `E528 5 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 5 ]
 "193
 [; ;app_sm.c: 193:                     }
 }
@@ -833,7 +833,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 83 ]
 "197
 [; ;app_sm.c: 197:                 if (event == FSM_EVT_BTN1_CYCLE) {
-[e $ ! == -> _event `ui -> . `E538 1 `ui 84  ]
+[e $ ! == -> _event `ui -> . `E544 1 `ui 84  ]
 {
 "198
 [; ;app_sm.c: 198:                     status_t st1;
@@ -875,7 +875,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "208
 [; ;app_sm.c: 208:                             ret = enter_state(ctx, FSM_STATE_LOAD_SIGNAL);
-[e = _ret ( _enter_state (2 , _ctx . `E528 1 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 1 ]
 "209
 [; ;app_sm.c: 209:                         }
 }
@@ -889,14 +889,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 89  ]
 [e :U 84 ]
-[e $ ! == -> _event `ui -> . `E538 2 `ui 90  ]
+[e $ ! == -> _event `ui -> . `E544 2 `ui 90  ]
 {
 "212
 [; ;app_sm.c: 212:                     ctx->export_requested = 1;
 [e = . *U _ctx 4 -> -> 1 `i `a ]
 "213
 [; ;app_sm.c: 213:                     ret = enter_state(ctx, FSM_STATE_EXPORT_CSV);
-[e = _ret ( _enter_state (2 , _ctx . `E528 6 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 6 ]
 "214
 [; ;app_sm.c: 214:                 }
 }
@@ -910,14 +910,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 91 ]
 "217
 [; ;app_sm.c: 217:                 if (event == FSM_EVT_EXPORT_DONE) {
-[e $ ! == -> _event `ui -> . `E538 6 `ui 92  ]
+[e $ ! == -> _event `ui -> . `E544 6 `ui 92  ]
 {
 "218
 [; ;app_sm.c: 218:                     ctx->export_requested = 0;
 [e = . *U _ctx 4 -> -> 0 `i `a ]
 "219
 [; ;app_sm.c: 219:                     ret = enter_state(ctx, FSM_STATE_IDLE);
-[e = _ret ( _enter_state (2 , _ctx . `E528 0 ]
+[e = _ret ( _enter_state (2 , _ctx . `E534 0 ]
 "220
 [; ;app_sm.c: 220:                 }
 }
@@ -942,14 +942,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 37  ]
 [e :U 38 ]
-[e [\ -> . *U _ctx 0 `ui , $ -> . `E528 0 `ui 39
- , $ -> . `E528 1 `ui 43
- , $ -> . `E528 2 `ui 57
- , $ -> . `E528 3 `ui 68
- , $ -> . `E528 4 `ui 75
- , $ -> . `E528 5 `ui 83
- , $ -> . `E528 6 `ui 91
- , $ -> . `E528 7 `ui 93
+[e [\ -> . *U _ctx 0 `ui , $ -> . `E534 0 `ui 39
+ , $ -> . `E534 1 `ui 43
+ , $ -> . `E534 2 `ui 57
+ , $ -> . `E534 3 `ui 68
+ , $ -> . `E534 4 `ui 75
+ , $ -> . `E534 5 `ui 83
+ , $ -> . `E534 6 `ui 91
+ , $ -> . `E534 7 `ui 93
  94 ]
 [e :U 37 ]
 "227
@@ -968,13 +968,13 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "231
 [; ;app_sm.c: 231: status_t fsm_get_state(const signal_fsm_ctx_t * const ctx, fsm_state_t * const out_state) {
-[v _fsm_get_state `(E209 ~T0 @X0 1 ef2`C*CS9`C*E528 ]
+[v _fsm_get_state `(E209 ~T0 @X0 1 ef2`C*CS9`C*E534 ]
 {
 [e :U _fsm_get_state ]
-[v F671 `*CS9 ~T0 @X0 1 t ]
+[v F677 `*CS9 ~T0 @X0 1 t ]
 [v _ctx `C*CS9 ~T0 @X0 1 r1 ]
-[v F673 `*E528 ~T0 @X0 1 t ]
-[v _out_state `C*E528 ~T0 @X0 1 r2 ]
+[v F679 `*E534 ~T0 @X0 1 t ]
+[v _out_state `C*E534 ~T0 @X0 1 r2 ]
 [f ]
 "232
 [; ;app_sm.c: 232:     status_t ret = STATUS_OK;
@@ -982,7 +982,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _ret . `E209 0 ]
 "233
 [; ;app_sm.c: 233:     if ((ctx == ((void*)0)) || (out_state == ((void*)0))) {
-[e $ ! || == _ctx -> -> -> 0 `i `*v `*CS9 == _out_state -> -> -> 0 `i `*v `*E528 96  ]
+[e $ ! || == _ctx -> -> -> 0 `i `*v `*CS9 == _out_state -> -> -> 0 `i `*v `*E534 96  ]
 {
 "234
 [; ;app_sm.c: 234:         ret = STATUS_ERR_NULL_PTR;
@@ -1013,9 +1013,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _fsm_consume_export_request `(E209 ~T0 @X0 1 ef2`C*S9`C*a ]
 {
 [e :U _fsm_consume_export_request ]
-[v F679 `*S9 ~T0 @X0 1 t ]
+[v F685 `*S9 ~T0 @X0 1 t ]
 [v _ctx `C*S9 ~T0 @X0 1 r1 ]
-[v F681 `*a ~T0 @X0 1 t ]
+[v F687 `*a ~T0 @X0 1 t ]
 [v _out_requested `C*a ~T0 @X0 1 r2 ]
 [f ]
 "242

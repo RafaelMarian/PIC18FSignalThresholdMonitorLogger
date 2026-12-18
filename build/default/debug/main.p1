@@ -396,14 +396,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 "28445
 [; ;C:/Users/Laptop/.mchp_packs/Microchip/PIC18F-Q_DFP/1.31.492/xc8\pic\include\proc/pic18f47q10.h: 28445: extern volatile PORTCbits_t PORTCbits __attribute__((address(0xF8E)));
 [v _PORTCbits `VS1241 ~T0 @X0 0 e@3982 ]
-[v F13739 `*uc ~T0 @X0 1 t ]
+[v F13745 `*uc ~T0 @X0 1 t ]
 "29677
 [; ;C:/Users/Laptop/.mchp_packs/Microchip/PIC18F-Q_DFP/1.31.492/xc8\pic\include\proc/pic18f47q10.h: 29677: extern volatile unsigned char TX1REG __attribute__((address(0xF99)));
 [v _TX1REG `Vuc ~T0 @X0 0 e@3993 ]
 "243 main.c
 [; ;main.c: 243: static void process_uart_line(signal_fsm_ctx_t * const fsm_ctx, uart_line_rx_ctx_t * const rx_ctx) {
-[c E528 0 1 2 3 4 5 6 7 .. ]
-[n E528 . FSM_STATE_IDLE FSM_STATE_LOAD_SIGNAL FSM_STATE_SET_PRAG FSM_STATE_ADD_NOISE FSM_STATE_FILTER_SIGNAL FSM_STATE_RETRY_CHOICE FSM_STATE_EXPORT_CSV FSM_STATE_FAULT  ]
+[c E534 0 1 2 3 4 5 6 7 .. ]
+[n E534 . FSM_STATE_IDLE FSM_STATE_LOAD_SIGNAL FSM_STATE_SET_PRAG FSM_STATE_ADD_NOISE FSM_STATE_FILTER_SIGNAL FSM_STATE_RETRY_CHOICE FSM_STATE_EXPORT_CSV FSM_STATE_FAULT  ]
 "12 ./signal_buffer.h
 [; ;./signal_buffer.h: 12: typedef struct {
 [s S4 `s -> 256 `i `s -> 256 `i `s -> 256 `i `us 1 `a 1 `a 1 `a 1 ]
@@ -422,81 +422,81 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;./signal_process.h: 8: typedef struct {
 [s S5 `a 1 `s 1 `s 1 `uc 1 `s -> 256 `i ]
 [n S5 . threshold_applied prag_pos prag_neg prag_step exported_result ]
-[v F556 `(s ~T0 @X0 0 tf ]
+[v F562 `(s ~T0 @X0 0 tf ]
 "243 main.c
 [; ;main.c: 243: static void process_uart_line(signal_fsm_ctx_t * const fsm_ctx, uart_line_rx_ctx_t * const rx_ctx) {
-[c E449 0 1 2 3 4 .. ]
-[n E449 . NOISE_LEVEL_OFF NOISE_LEVEL_LOW NOISE_LEVEL_MED NOISE_LEVEL_HIGH NOISE_LEVEL_COUNT  ]
+[c E395 0 1 2 3 4 .. ]
+[n E395 . NOISE_LEVEL_OFF NOISE_LEVEL_LOW NOISE_LEVEL_MED NOISE_LEVEL_HIGH NOISE_LEVEL_COUNT  ]
 "15 ./noise_gen.h
 [; ;./noise_gen.h: 15: typedef struct{
-[s S7 `us 1 `E449 1 ]
-[n S7 . lfsr_state level ]
+[s S6 `us 1 `E395 1 ]
+[n S6 . lfsr_state level ]
 "243 main.c
 [; ;main.c: 243: static void process_uart_line(signal_fsm_ctx_t * const fsm_ctx, uart_line_rx_ctx_t * const rx_ctx) {
-[c E489 0 1 2 3 .. ]
-[n E489 . FILTER_TYPE_MOVING_AVG FILTER_TYPE_EMA FILTER_TYPE_MEDIAN_3 FILTER_TYPE_COUNT  ]
+[c E435 0 1 2 3 .. ]
+[n E435 . FILTER_TYPE_MOVING_AVG FILTER_TYPE_EMA FILTER_TYPE_MEDIAN_3 FILTER_TYPE_COUNT  ]
 "14 ./signal_filter.h
 [; ;./signal_filter.h: 14: typedef struct{
-[s S8 `E489 1 `s 1 `a 1 ]
-[n S8 . type ema_state ema_initialized ]
+[s S7 `E435 1 `s 1 `a 1 ]
+[n S7 . type ema_state ema_initialized ]
 "37 ./app_sm.h
 [; ;./app_sm.h: 37: typedef struct {
-[s S9 `E528 1 `*S4 1 `*S2 1 `E209 1 `a 1 `*S5 1 `*F556 1 `*S7 1 `*S8 1 ]
+[s S9 `E534 1 `*S4 1 `*S2 1 `E209 1 `a 1 `*S5 1 `*F562 1 `*S6 1 `*S7 1 ]
 [n S9 . state buf led last_error export_requested exported_data read_threshold noise filtered ]
-[v F13752 `*S9 ~T0 @X0 1 t ]
-"20 ./uart.h
-[; ;./uart.h: 20: typedef struct{
-[s S6 `uc -> 24 `i `uc 1 `a 1 ]
-[n S6 . line_buf len overflow_flag ]
-[v F13753 `*S6 ~T0 @X0 1 t ]
-[v F583 `*S9 ~T0 @X0 1 t ]
+[v F13758 `*S9 ~T0 @X0 1 t ]
+"23 ./uart.h
+[; ;./uart.h: 23: typedef struct{
+[s S8 `uc -> 24 `i `uc 1 `a 1 ]
+[n S8 . line_buf len overflow_flag ]
+[v F13759 `*S8 ~T0 @X0 1 t ]
+[v F589 `*S9 ~T0 @X0 1 t ]
 "246 main.c
 [; ;main.c: 246:             (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
-[c E538 0 1 2 3 4 5 6 7 .. ]
-[n E538 . FSM_EVT_NONE FSM_EVT_BTN1_CYCLE FSM_EVT_BTN2_CONFIRM FSM_EVT_UART_SAMPLE_OK FSM_EVT_UART_END_STREAM FSM_EVT_UART_ERROR FSM_EVT_EXPORT_DONE FSM_EVT_CLEAR_FAULT  ]
+[c E544 0 1 2 3 4 5 6 7 .. ]
+[n E544 . FSM_EVT_NONE FSM_EVT_BTN1_CYCLE FSM_EVT_BTN2_CONFIRM FSM_EVT_UART_SAMPLE_OK FSM_EVT_UART_END_STREAM FSM_EVT_UART_ERROR FSM_EVT_EXPORT_DONE FSM_EVT_CLEAR_FAULT  ]
 "50 ./app_sm.h
 [; ;./app_sm.h: 50: status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event);
-[v _fsm_handle_event `(E209 ~T0 @X0 0 ef2`C*S9`E538 ]
-[v F446 `*S6 ~T0 @X0 1 t ]
-"30 ./uart.h
-[; ;./uart.h: 30: status_t uart_rx_reset_line(uart_line_rx_ctx_t*const ctx);
-[v _uart_rx_reset_line `(E209 ~T0 @X0 0 ef1`C*S6 ]
+[v _fsm_handle_event `(E209 ~T0 @X0 0 ef2`C*S9`E544 ]
+[v F529 `*S8 ~T0 @X0 1 t ]
+"33 ./uart.h
+[; ;./uart.h: 33: status_t uart_rx_reset_line(uart_line_rx_ctx_t*const ctx);
+[v _uart_rx_reset_line `(E209 ~T0 @X0 0 ef1`C*S8 ]
 "249 main.c
 [; ;main.c: 249:             uart_line_kind_t kind = UART_LINE_EMPTY;
-[c E398 0 1 2 3 4 5 .. ]
-[n E398 . UART_LINE_EMPTY UART_LINE_SAMPLE UART_LINE_END_STREAM UART_LINE_SIM_ERROR UART_LINE_CLEAR_FAULT UART_LINE_INVALID  ]
-[v F424 `*Cuc ~T0 @X0 1 t ]
-[v F425 `*E398 ~T0 @X0 1 t ]
-[v F426 `*s ~T0 @X0 1 t ]
-"28 ./uart.h
-[; ;./uart.h: 28: status_t uart_parse_line(const char * const line, uart_line_kind_t*const out_kind, sample_t *const out_sample);
-[v _uart_parse_line `(E209 ~T0 @X0 0 ef3`C*Cuc`C*E398`C*s ]
+[c E475 0 1 2 3 4 5 .. ]
+[n E475 . UART_LINE_EMPTY UART_LINE_SAMPLE UART_LINE_END_STREAM UART_LINE_SIM_ERROR UART_LINE_CLEAR_FAULT UART_LINE_INVALID  ]
+[v F501 `*Cuc ~T0 @X0 1 t ]
+[v F502 `*E475 ~T0 @X0 1 t ]
+[v F503 `*s ~T0 @X0 1 t ]
+"31 ./uart.h
+[; ;./uart.h: 31: status_t uart_parse_line(const char * const line, uart_line_kind_t*const out_kind, sample_t *const out_sample);
+[v _uart_parse_line `(E209 ~T0 @X0 0 ef3`C*Cuc`C*E475`C*s ]
 [v F345 `*S4 ~T0 @X0 1 t ]
 "28 ./signal_buffer.h
 [; ;./signal_buffer.h: 28: status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample);
 [v _sigbuf_append_data `(E209 ~T0 @X0 0 ef2`C*S4`s ]
-[v F13763 `*CS7 ~T0 @X0 1 t ]
-[v F476 `*CS7 ~T0 @X0 1 t ]
-[v F477 `*E449 ~T0 @X0 1 t ]
+[v F13769 `*CS6 ~T0 @X0 1 t ]
+[v F422 `*CS6 ~T0 @X0 1 t ]
+[v F423 `*E395 ~T0 @X0 1 t ]
 "23 ./noise_gen.h
 [; ;./noise_gen.h: 23: status_t noise_get_level(const noise_ctx_t*const ctx,noise_level_t*const out_level);
-[v _noise_get_level `(E209 ~T0 @X0 0 ef2`C*CS7`C*E449 ]
-[v F13768 `*CS8 ~T0 @X0 1 t ]
-[v F515 `*CS8 ~T0 @X0 1 t ]
+[v _noise_get_level `(E209 ~T0 @X0 0 ef2`C*CS6`C*E395 ]
+[v F13774 `*CS7 ~T0 @X0 1 t ]
+[v F461 `*CS7 ~T0 @X0 1 t ]
 "23 ./signal_filter.h
 [; ;./signal_filter.h: 23: status_t filter_get_type(const filter_ctx_t*const ctx, filter_type_t*out_type);
-[v _filter_get_type `(E209 ~T0 @X0 0 ef2`C*CS8`*E489 ]
-[v F13773 `*CS9 ~T0 @X0 1 t ]
-[v F13774 `*E528 ~T0 @X0 1 t ]
-[v F13775 `*CS7 ~T0 @X0 1 t ]
-[v F13776 `*CS8 ~T0 @X0 1 t ]
-[v F588 `*CS9 ~T0 @X0 1 t ]
-[v F589 `*E528 ~T0 @X0 1 t ]
+[v _filter_get_type `(E209 ~T0 @X0 0 ef2`C*CS7`*E435 ]
+[v F13779 `*CS9 ~T0 @X0 1 t ]
+[v F13780 `*E534 ~T0 @X0 1 t ]
+[v F13781 `*CS6 ~T0 @X0 1 t ]
+[v F13782 `*CS7 ~T0 @X0 1 t ]
+[v F594 `*CS9 ~T0 @X0 1 t ]
+[v F595 `*E534 ~T0 @X0 1 t ]
 "51 ./app_sm.h
 [; ;./app_sm.h: 51: status_t fsm_get_state(const signal_fsm_ctx_t * const ctx, fsm_state_t * const out_state);
-[v _fsm_get_state `(E209 ~T0 @X0 0 ef2`C*CS9`C*E528 ]
-[v F13794 `*CS9 ~T0 @X0 1 t ]
-[v F13795 `*CS5 ~T0 @X0 1 t ]
+[v _fsm_get_state `(E209 ~T0 @X0 0 ef2`C*CS9`C*E534 ]
+[v F13800 `*CS9 ~T0 @X0 1 t ]
+[v F13801 `*CS5 ~T0 @X0 1 t ]
 [p mainexit ]
 [v F272 `(a ~T0 @X0 0 tf ]
 "13 ./button.h
@@ -522,37 +522,37 @@ Version 4.0 HI-TECH Software Intermediate Code
 "18 ./led.h
 [; ;./led.h: 18: status_t led_init(led_ctx_t * const ctx, led_write_fn_t step_led_fn, led_write_fn_t fault_led_fn, uint8_t initial_blink);
 [v _led_init `(E209 ~T0 @X0 0 ef4`C*S2`*F236`*F238`uc ]
-[v F412 `*S6 ~T0 @X0 1 t ]
-"26 ./uart.h
-[; ;./uart.h: 26: status_t uart_rx_init(uart_line_rx_ctx_t*const ctx);
-[v _uart_rx_init `(E209 ~T0 @X0 0 ef1`C*S6 ]
-[v F461 `*S7 ~T0 @X0 1 t ]
+[v F489 `*S8 ~T0 @X0 1 t ]
+"29 ./uart.h
+[; ;./uart.h: 29: status_t uart_rx_init(uart_line_rx_ctx_t*const ctx);
+[v _uart_rx_init `(E209 ~T0 @X0 0 ef1`C*S8 ]
+[v F407 `*S6 ~T0 @X0 1 t ]
 "20 ./noise_gen.h
 [; ;./noise_gen.h: 20: status_t noise_init(noise_ctx_t*const ctx, uint16_t seed,noise_level_t initial_level);
-[v _noise_init `(E209 ~T0 @X0 0 ef3`C*S7`us`E449 ]
-[v F501 `*S8 ~T0 @X0 1 t ]
+[v _noise_init `(E209 ~T0 @X0 0 ef3`C*S6`us`E395 ]
+[v F447 `*S7 ~T0 @X0 1 t ]
 "20 ./signal_filter.h
 [; ;./signal_filter.h: 20: status_t filter_init(filter_ctx_t *const ctx, filter_type_t initial_type);
-[v _filter_init `(E209 ~T0 @X0 0 ef2`C*S8`E489 ]
-[v F561 `*S9 ~T0 @X0 1 t ]
-[v F562 `*S4 ~T0 @X0 1 t ]
-[v F563 `*S2 ~T0 @X0 1 t ]
-[v F564 `*S5 ~T0 @X0 1 t ]
-[v F565 `(s ~T0 @X0 0 tf ]
-[v F566 `*S7 ~T0 @X0 1 t ]
-[v F567 `*S8 ~T0 @X0 1 t ]
+[v _filter_init `(E209 ~T0 @X0 0 ef2`C*S7`E435 ]
+[v F567 `*S9 ~T0 @X0 1 t ]
+[v F568 `*S4 ~T0 @X0 1 t ]
+[v F569 `*S2 ~T0 @X0 1 t ]
+[v F570 `*S5 ~T0 @X0 1 t ]
+[v F571 `(s ~T0 @X0 0 tf ]
+[v F572 `*S6 ~T0 @X0 1 t ]
+[v F573 `*S7 ~T0 @X0 1 t ]
 "49 ./app_sm.h
 [; ;./app_sm.h: 49: status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t*const proc_ctx,pot_read_fn_t pot_fn, noise_ctx_t*const noise, filter_ctx_t *const filter );
-[v _fsm_init `(E209 ~T0 @X0 0 ef7`C*S9`C*S4`C*S2`C*S5`*F565`C*S7`C*S8 ]
+[v _fsm_init `(E209 ~T0 @X0 0 ef7`C*S9`C*S4`C*S2`C*S5`*F571`C*S6`C*S7 ]
 [v F255 `*S2 ~T0 @X0 1 t ]
 "20 ./led.h
 [; ;./led.h: 20: status_t led_set_fault(led_ctx_t * const ctx, _Bool active);
 [v _led_set_fault `(E209 ~T0 @X0 0 ef2`C*S2`a ]
-[v F416 `*S6 ~T0 @X0 1 t ]
-[v F417 `*a ~T0 @X0 1 t ]
-"27 ./uart.h
-[; ;./uart.h: 27: status_t uart_rx_feed_byte(uart_line_rx_ctx_t*const ctx, uint8_t byte_val, _Bool * const out_line_ready);
-[v _uart_rx_feed_byte `(E209 ~T0 @X0 0 ef3`C*S6`uc`C*a ]
+[v F493 `*S8 ~T0 @X0 1 t ]
+[v F494 `*a ~T0 @X0 1 t ]
+"30 ./uart.h
+[; ;./uart.h: 30: status_t uart_rx_feed_byte(uart_line_rx_ctx_t*const ctx, uint8_t byte_val, _Bool * const out_line_ready);
+[v _uart_rx_feed_byte `(E209 ~T0 @X0 0 ef3`C*S8`uc`C*a ]
 "528 main.c
 [; ;main.c: 528:             btn_event_t evt1 = BTN_EVT_NONE;
 [c E266 0 1 .. ]
@@ -566,17 +566,19 @@ Version 4.0 HI-TECH Software Intermediate Code
 "21 ./led.h
 [; ;./led.h: 21: status_t led_tick(led_ctx_t * const ctx, uint16_t elapsed_ms);
 [v _led_tick `(E209 ~T0 @X0 0 ef2`C*S2`us ]
-[v F595 `*S9 ~T0 @X0 1 t ]
-[v F596 `*a ~T0 @X0 1 t ]
+[v F601 `*S9 ~T0 @X0 1 t ]
+[v F602 `*a ~T0 @X0 1 t ]
 "52 ./app_sm.h
 [; ;./app_sm.h: 52: status_t fsm_consume_export_request(signal_fsm_ctx_t * const ctx, _Bool*const out_requested);
 [v _fsm_consume_export_request `(E209 ~T0 @X0 0 ef2`C*S9`C*a ]
-[v F434 `*CS4 ~T0 @X0 1 t ]
-[v F435 `*CS5 ~T0 @X0 1 t ]
-[v F436 `(v ~T0 @X0 0 tf1`*Cuc ]
-"29 ./uart.h
-[; ;./uart.h: 29: status_t uart_export_csv(const signal_buffer_t*const buf, const data_ctx_t*const proc_ctx, uart_write_str_fn_t write_fn);
-[v _uart_export_csv `(E209 ~T0 @X0 0 ef3`C*CS4`C*CS5`*F436 ]
+[v F511 `*CS4 ~T0 @X0 1 t ]
+[v F512 `*CS5 ~T0 @X0 1 t ]
+[v F513 `*CS6 ~T0 @X0 1 t ]
+[v F514 `*CS7 ~T0 @X0 1 t ]
+[v F515 `(v ~T0 @X0 0 tf1`*Cuc ]
+"32 ./uart.h
+[; ;./uart.h: 32: status_t uart_export_csv(const signal_buffer_t*const buf, const data_ctx_t*const proc_ctx,const noise_ctx_t*const noise_ctx, const filter_ctx_t*const filter_ctx, uart_write_str_fn_t write_fn);
+[v _uart_export_csv `(E209 ~T0 @X0 0 ef5`C*CS4`C*CS5`C*CS6`C*CS7`*F515 ]
 "38 C:/Users/Laptop/.mchp_packs/Microchip/PIC18F-Q_DFP/1.31.492/xc8\pic\include\proc/pic18f47q10.h
 [; ;C:/Users/Laptop/.mchp_packs/Microchip/PIC18F-Q_DFP/1.31.492/xc8\pic\include\proc/pic18f47q10.h: 38: __asm("CLCIN0PPS equ 0E1Fh");
 [; <" CLCIN0PPS equ 0E1Fh ;# ">
@@ -2766,7 +2768,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _hal_uart_try_read_byte `(a ~T0 @X0 1 sf1`C*uc ]
 {
 [e :U _hal_uart_try_read_byte ]
-[v F13741 `*uc ~T0 @X0 1 t ]
+[v F13747 `*uc ~T0 @X0 1 t ]
 [v _out_byte `C*uc ~T0 @X0 1 r1 ]
 [f ]
 "208
@@ -2892,17 +2894,17 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "243
 [; ;main.c: 243: static void process_uart_line(signal_fsm_ctx_t * const fsm_ctx, uart_line_rx_ctx_t * const rx_ctx) {
-[v _process_uart_line `(v ~T0 @X0 1 sf2`C*S9`C*S6 ]
+[v _process_uart_line `(v ~T0 @X0 1 sf2`C*S9`C*S8 ]
 {
 [e :U _process_uart_line ]
-[v F13755 `*S9 ~T0 @X0 1 t ]
+[v F13761 `*S9 ~T0 @X0 1 t ]
 [v _fsm_ctx `C*S9 ~T0 @X0 1 r1 ]
-[v F13757 `*S6 ~T0 @X0 1 t ]
-[v _rx_ctx `C*S6 ~T0 @X0 1 r2 ]
+[v F13763 `*S8 ~T0 @X0 1 t ]
+[v _rx_ctx `C*S8 ~T0 @X0 1 r2 ]
 [f ]
 "244
 [; ;main.c: 244:     if ((fsm_ctx != ((void*)0))&&(rx_ctx != ((void*)0))) {
-[e $ ! && != _fsm_ctx -> -> -> 0 `i `*v `*S9 != _rx_ctx -> -> -> 0 `i `*v `*S6 1847  ]
+[e $ ! && != _fsm_ctx -> -> -> 0 `i `*v `*S9 != _rx_ctx -> -> -> 0 `i `*v `*S8 1847  ]
 {
 "245
 [; ;main.c: 245:         if (rx_ctx->overflow_flag) {
@@ -2910,7 +2912,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "246
 [; ;main.c: 246:             (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
-[e ( _fsm_handle_event (2 , _fsm_ctx . `E538 5 ]
+[e ( _fsm_handle_event (2 , _fsm_ctx . `E544 5 ]
 "247
 [; ;main.c: 247:             (void) uart_rx_reset_line(rx_ctx);
 [e ( _uart_rx_reset_line (1 _rx_ctx ]
@@ -2922,8 +2924,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "249
 [; ;main.c: 249:             uart_line_kind_t kind = UART_LINE_EMPTY;
-[v _kind `E398 ~T0 @X0 1 a ]
-[e = _kind . `E398 0 ]
+[v _kind `E475 ~T0 @X0 1 a ]
+[e = _kind . `E475 0 ]
 "250
 [; ;main.c: 250:             sample_t parsed_sample = 0;
 [v _parsed_sample `s ~T0 @X0 1 a ]
@@ -2938,7 +2940,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "253
 [; ;main.c: 253:                 (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
-[e ( _fsm_handle_event (2 , _fsm_ctx . `E538 5 ]
+[e ( _fsm_handle_event (2 , _fsm_ctx . `E544 5 ]
 "254
 [; ;main.c: 254:             } else {
 }
@@ -2960,7 +2962,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1855 ]
 "259
 [; ;main.c: 259:                         if (fsm_ctx->state == FSM_STATE_LOAD_SIGNAL) {
-[e $ ! == -> . *U _fsm_ctx 0 `ui -> . `E528 1 `ui 1856  ]
+[e $ ! == -> . *U _fsm_ctx 0 `ui -> . `E534 1 `ui 1856  ]
 {
 "260
 [; ;main.c: 260:                             status_t app_st = sigbuf_append_data(fsm_ctx->buf, parsed_sample);
@@ -2972,7 +2974,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "262
 [; ;main.c: 262:                                 (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
-[e ( _fsm_handle_event (2 , _fsm_ctx . `E538 5 ]
+[e ( _fsm_handle_event (2 , _fsm_ctx . `E544 5 ]
 "263
 [; ;main.c: 263:                             } else {
 }
@@ -2998,7 +3000,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1859 ]
 "269
 [; ;main.c: 269:                         (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_END_STREAM);
-[e ( _fsm_handle_event (2 , _fsm_ctx . `E538 4 ]
+[e ( _fsm_handle_event (2 , _fsm_ctx . `E544 4 ]
 "270
 [; ;main.c: 270:                         hal_uart_write_str("STREAM_END\r\n");
 [e ( _hal_uart_write_str (1 :s 2C ]
@@ -3010,7 +3012,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1860 ]
 "273
 [; ;main.c: 273:                         (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
-[e ( _fsm_handle_event (2 , _fsm_ctx . `E538 5 ]
+[e ( _fsm_handle_event (2 , _fsm_ctx . `E544 5 ]
 "274
 [; ;main.c: 274:                         hal_uart_write_str("FAULT_INJECTED\r\n");
 [e ( _hal_uart_write_str (1 :s 3C ]
@@ -3022,7 +3024,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1861 ]
 "277
 [; ;main.c: 277:                         (void) fsm_handle_event(fsm_ctx, FSM_EVT_CLEAR_FAULT);
-[e ( _fsm_handle_event (2 , _fsm_ctx . `E538 7 ]
+[e ( _fsm_handle_event (2 , _fsm_ctx . `E544 7 ]
 "278
 [; ;main.c: 278:                         break;
 [e $U 1852  ]
@@ -3034,7 +3036,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1863 ]
 "281
 [; ;main.c: 281:                         (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
-[e ( _fsm_handle_event (2 , _fsm_ctx . `E538 5 ]
+[e ( _fsm_handle_event (2 , _fsm_ctx . `E544 5 ]
 "282
 [; ;main.c: 282:                         break;
 [e $U 1852  ]
@@ -3043,12 +3045,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 1852  ]
 [e :U 1853 ]
-[e [\ -> _kind `ui , $ -> . `E398 0 `ui 1854
- , $ -> . `E398 1 `ui 1855
- , $ -> . `E398 2 `ui 1859
- , $ -> . `E398 3 `ui 1860
- , $ -> . `E398 4 `ui 1861
- , $ -> . `E398 5 `ui 1862
+[e [\ -> _kind `ui , $ -> . `E475 0 `ui 1854
+ , $ -> . `E475 1 `ui 1855
+ , $ -> . `E475 2 `ui 1859
+ , $ -> . `E475 3 `ui 1860
+ , $ -> . `E475 4 `ui 1861
+ , $ -> . `E475 5 `ui 1862
  1863 ]
 [e :U 1852 ]
 "284
@@ -3072,16 +3074,16 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "289
 [; ;main.c: 289: static void log_noise_level(const noise_ctx_t * const noise_ctx) {
-[v _log_noise_level `(v ~T0 @X0 1 sf1`C*CS7 ]
+[v _log_noise_level `(v ~T0 @X0 1 sf1`C*CS6 ]
 {
 [e :U _log_noise_level ]
-[v F13765 `*CS7 ~T0 @X0 1 t ]
-[v _noise_ctx `C*CS7 ~T0 @X0 1 r1 ]
+[v F13771 `*CS6 ~T0 @X0 1 t ]
+[v _noise_ctx `C*CS6 ~T0 @X0 1 r1 ]
 [f ]
 "290
 [; ;main.c: 290:     noise_level_t lvl = NOISE_LEVEL_OFF;
-[v _lvl `E449 ~T0 @X0 1 a ]
-[e = _lvl . `E449 0 ]
+[v _lvl `E395 ~T0 @X0 1 a ]
+[e = _lvl . `E395 0 ]
 "291
 [; ;main.c: 291:     if (noise_get_level(noise_ctx, &lvl) == STATUS_OK) {
 [e $ ! == -> ( _noise_get_level (2 , _noise_ctx &U _lvl `ui -> . `E209 0 `ui 1865  ]
@@ -3143,10 +3145,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 1866  ]
 [e :U 1867 ]
-[e [\ -> _lvl `ui , $ -> . `E449 0 `ui 1868
- , $ -> . `E449 1 `ui 1869
- , $ -> . `E449 2 `ui 1870
- , $ -> . `E449 3 `ui 1871
+[e [\ -> _lvl `ui , $ -> . `E395 0 `ui 1868
+ , $ -> . `E395 1 `ui 1869
+ , $ -> . `E395 2 `ui 1870
+ , $ -> . `E395 3 `ui 1871
  1872 ]
 [e :U 1866 ]
 "310
@@ -3159,16 +3161,16 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "313
 [; ;main.c: 313: static void log_filter_type(const filter_ctx_t * const filter_ctx) {
-[v _log_filter_type `(v ~T0 @X0 1 sf1`C*CS8 ]
+[v _log_filter_type `(v ~T0 @X0 1 sf1`C*CS7 ]
 {
 [e :U _log_filter_type ]
-[v F13770 `*CS8 ~T0 @X0 1 t ]
-[v _filter_ctx `C*CS8 ~T0 @X0 1 r1 ]
+[v F13776 `*CS7 ~T0 @X0 1 t ]
+[v _filter_ctx `C*CS7 ~T0 @X0 1 r1 ]
 [f ]
 "314
 [; ;main.c: 314:     filter_type_t ftype = FILTER_TYPE_MOVING_AVG;
-[v _ftype `E489 ~T0 @X0 1 a ]
-[e = _ftype . `E489 0 ]
+[v _ftype `E435 ~T0 @X0 1 a ]
+[e = _ftype . `E435 0 ]
 "315
 [; ;main.c: 315:     if (filter_get_type(filter_ctx, &ftype) == STATUS_OK) {
 [e $ ! == -> ( _filter_get_type (2 , _filter_ctx &U _ftype `ui -> . `E209 0 `ui 1874  ]
@@ -3221,9 +3223,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 1875  ]
 [e :U 1876 ]
-[e [\ -> _ftype `ui , $ -> . `E489 0 `ui 1877
- , $ -> . `E489 1 `ui 1878
- , $ -> . `E489 2 `ui 1879
+[e [\ -> _ftype `ui , $ -> . `E435 0 `ui 1877
+ , $ -> . `E435 1 `ui 1878
+ , $ -> . `E435 2 `ui 1879
  1880 ]
 [e :U 1875 ]
 "331
@@ -3236,31 +3238,31 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "335
 [; ;main.c: 335: static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx,
-[v _log_fsm_state_change `(v ~T0 @X0 1 sf4`C*CS9`C*E528`C*CS7`C*CS8 ]
+[v _log_fsm_state_change `(v ~T0 @X0 1 sf4`C*CS9`C*E534`C*CS6`C*CS7 ]
 "338
 [; ;main.c: 338:         const filter_ctx_t * const filter_ctx) {
 {
 [e :U _log_fsm_state_change ]
-[v F13778 `*CS9 ~T0 @X0 1 t ]
+[v F13784 `*CS9 ~T0 @X0 1 t ]
 "335
 [; ;main.c: 335: static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx,
 [v _fsm_ctx `C*CS9 ~T0 @X0 1 r1 ]
-[v F13780 `*E528 ~T0 @X0 1 t ]
+[v F13786 `*E534 ~T0 @X0 1 t ]
 "336
 [; ;main.c: 336:         fsm_state_t * const last_state,
-[v _last_state `C*E528 ~T0 @X0 1 r2 ]
-[v F13782 `*CS7 ~T0 @X0 1 t ]
+[v _last_state `C*E534 ~T0 @X0 1 r2 ]
+[v F13788 `*CS6 ~T0 @X0 1 t ]
 "337
 [; ;main.c: 337:         const noise_ctx_t * const noise_ctx,
-[v _noise_ctx `C*CS7 ~T0 @X0 1 r3 ]
-[v F13784 `*CS8 ~T0 @X0 1 t ]
+[v _noise_ctx `C*CS6 ~T0 @X0 1 r3 ]
+[v F13790 `*CS7 ~T0 @X0 1 t ]
 "338
 [; ;main.c: 338:         const filter_ctx_t * const filter_ctx) {
-[v _filter_ctx `C*CS8 ~T0 @X0 1 r4 ]
+[v _filter_ctx `C*CS7 ~T0 @X0 1 r4 ]
 [f ]
 "339
 [; ;main.c: 339:     fsm_state_t current_state;
-[v _current_state `E528 ~T0 @X0 1 a ]
+[v _current_state `E534 ~T0 @X0 1 a ]
 "340
 [; ;main.c: 340:     if (fsm_get_state(fsm_ctx, &current_state) == STATUS_OK) {
 [e $ ! == -> ( _fsm_get_state (2 , _fsm_ctx &U _current_state `ui -> . `E209 0 `ui 1882  ]
@@ -3362,14 +3364,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 1884  ]
 [e :U 1885 ]
-[e [\ -> _current_state `ui , $ -> . `E528 0 `ui 1886
- , $ -> . `E528 1 `ui 1887
- , $ -> . `E528 2 `ui 1888
- , $ -> . `E528 3 `ui 1889
- , $ -> . `E528 4 `ui 1890
- , $ -> . `E528 5 `ui 1891
- , $ -> . `E528 6 `ui 1892
- , $ -> . `E528 7 `ui 1893
+[e [\ -> _current_state `ui , $ -> . `E534 0 `ui 1886
+ , $ -> . `E534 1 `ui 1887
+ , $ -> . `E534 2 `ui 1888
+ , $ -> . `E534 3 `ui 1889
+ , $ -> . `E534 4 `ui 1890
+ , $ -> . `E534 5 `ui 1891
+ , $ -> . `E534 6 `ui 1892
+ , $ -> . `E534 7 `ui 1893
  1894 ]
 [e :U 1884 ]
 "372
@@ -3498,55 +3500,55 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;main.c: 404:                                   const data_ctx_t * const proc_ctx) {
 {
 [e :U _pot_live_monitor_tick ]
-[v F13797 `*CS9 ~T0 @X0 1 t ]
+[v F13803 `*CS9 ~T0 @X0 1 t ]
 "403
 [; ;main.c: 403: static void pot_live_monitor_tick(const signal_fsm_ctx_t * const fsm_ctx,
 [v _fsm_ctx `C*CS9 ~T0 @X0 1 r1 ]
-[v F13799 `*CS5 ~T0 @X0 1 t ]
+[v F13805 `*CS5 ~T0 @X0 1 t ]
 "404
 [; ;main.c: 404:                                   const data_ctx_t * const proc_ctx) {
 [v _proc_ctx `C*CS5 ~T0 @X0 1 r2 ]
 [f ]
 "405
 [; ;main.c: 405:     static uint8_t div_ticks = 0U;
-[v F13800 `uc ~T0 @X0 1 s div_ticks ]
-[i F13800
+[v F13806 `uc ~T0 @X0 1 s div_ticks ]
+[i F13806
 -> -> 0 `ui `uc
 ]
 "406
 [; ;main.c: 406:     static threshold_t last_printed = (threshold_t) 0;
-[v F13801 `s ~T0 @X0 1 s last_printed ]
-[i F13801
+[v F13807 `s ~T0 @X0 1 s last_printed ]
+[i F13807
 -> -> 0 `i `s
 ]
 "407
 [; ;main.c: 407:     static uint8_t last_step = 255U;
-[v F13802 `uc ~T0 @X0 1 s last_step ]
-[i F13802
+[v F13808 `uc ~T0 @X0 1 s last_step ]
+[i F13808
 -> -> 255 `ui `uc
 ]
 "408
 [; ;main.c: 408:     static _Bool has_printed = 0;
-[v F13803 `a ~T0 @X0 1 s has_printed ]
-[i F13803
+[v F13809 `a ~T0 @X0 1 s has_printed ]
+[i F13809
 -> -> 0 `i `a
 ]
 "410
 [; ;main.c: 410:     fsm_state_t st_now;
-[v _st_now `E528 ~T0 @X0 1 a ]
+[v _st_now `E534 ~T0 @X0 1 a ]
 "411
 [; ;main.c: 411:     if ((fsm_get_state(fsm_ctx, &st_now) != STATUS_OK) || (st_now != FSM_STATE_SET_PRAG)) {
-[e $ ! || != -> ( _fsm_get_state (2 , _fsm_ctx &U _st_now `ui -> . `E209 0 `ui != -> _st_now `ui -> . `E528 2 `ui 1906  ]
+[e $ ! || != -> ( _fsm_get_state (2 , _fsm_ctx &U _st_now `ui -> . `E209 0 `ui != -> _st_now `ui -> . `E534 2 `ui 1906  ]
 {
 "412
 [; ;main.c: 412:         div_ticks = 0U;
-[e = F13800 -> -> 0 `ui `uc ]
+[e = F13806 -> -> 0 `ui `uc ]
 "413
 [; ;main.c: 413:         has_printed = 0;
-[e = F13803 -> -> 0 `i `a ]
+[e = F13809 -> -> 0 `i `a ]
 "414
 [; ;main.c: 414:         last_step = 255U;
-[e = F13802 -> -> 255 `ui `uc ]
+[e = F13808 -> -> 255 `ui `uc ]
 "415
 [; ;main.c: 415:         return;
 [e $UE 1905  ]
@@ -3556,10 +3558,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1906 ]
 "418
 [; ;main.c: 418:     div_ticks++;
-[e ++ F13800 -> -> 1 `i `uc ]
+[e ++ F13806 -> -> 1 `i `uc ]
 "419
 [; ;main.c: 419:     if (div_ticks < 10U) {
-[e $ ! < -> F13800 `ui -> 10 `ui 1907  ]
+[e $ ! < -> F13806 `ui -> 10 `ui 1907  ]
 {
 "420
 [; ;main.c: 420:         return;
@@ -3570,7 +3572,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1907 ]
 "422
 [; ;main.c: 422:     div_ticks = 0U;
-[e = F13800 -> -> 0 `ui `uc ]
+[e = F13806 -> -> 0 `ui `uc ]
 "424
 [; ;main.c: 424:     uint8_t step = proc_ctx->prag_step;
 [v _step `uc ~T0 @X0 1 a ]
@@ -3585,11 +3587,11 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _cur -> ? == -> _step `ui -> 0 `ui : -> _mag `i -> -> -U -> _mag `l `s `i `s ]
 "428
 [; ;main.c: 428:     if ((!has_printed) || (cur != last_printed) || (step != last_step)) {
-[e $ ! || || ! != -> F13803 `i -> 0 `i != -> _cur `i -> F13801 `i != -> _step `i -> F13802 `i 1908  ]
+[e $ ! || || ! != -> F13809 `i -> 0 `i != -> _cur `i -> F13807 `i != -> _step `i -> F13808 `i 1908  ]
 {
 "429
 [; ;main.c: 429:         if (has_printed && (step != last_step)) {
-[e $ ! && != -> F13803 `i -> 0 `i != -> _step `i -> F13802 `i 1909  ]
+[e $ ! && != -> F13809 `i -> 0 `i != -> _step `i -> F13808 `i 1909  ]
 {
 "430
 [; ;main.c: 430:             hal_uart_write_str("\r\n");
@@ -3600,13 +3602,13 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1909 ]
 "432
 [; ;main.c: 432:         last_printed = cur;
-[e = F13801 _cur ]
+[e = F13807 _cur ]
 "433
 [; ;main.c: 433:         last_step = step;
-[e = F13802 _step ]
+[e = F13808 _step ]
 "434
 [; ;main.c: 434:         has_printed = 1;
-[e = F13803 -> -> 1 `i `a ]
+[e = F13809 -> -> 1 `i `a ]
 "436
 [; ;main.c: 436:         hal_uart_write_str((step == 0U) ? "\rPRAG_POS = " : "\rPRAG_NEG = ");
 [e ( _hal_uart_write_str (1 -> ? == -> _step `ui -> 0 `ui : :s 26C :s 27C `*Cuc ]
@@ -3720,31 +3722,31 @@ Version 4.0 HI-TECH Software Intermediate Code
 [f ]
 "465
 [; ;main.c: 465:     static signal_buffer_t sig_buf;
-[v F13814 `S4 ~T0 @X0 1 s sig_buf ]
+[v F13820 `S4 ~T0 @X0 1 s sig_buf ]
 "466
 [; ;main.c: 466:     static data_ctx_t proc_ctx;
-[v F13815 `S5 ~T0 @X0 1 s proc_ctx ]
+[v F13821 `S5 ~T0 @X0 1 s proc_ctx ]
 "467
 [; ;main.c: 467:     static led_ctx_t led_ctx;
-[v F13816 `S2 ~T0 @X0 1 s led_ctx ]
+[v F13822 `S2 ~T0 @X0 1 s led_ctx ]
 "468
 [; ;main.c: 468:     static btn_debounce_ctx_t btn1_ctx;
-[v F13817 `S3 ~T0 @X0 1 s btn1_ctx ]
+[v F13823 `S3 ~T0 @X0 1 s btn1_ctx ]
 "469
 [; ;main.c: 469:     static btn_debounce_ctx_t btn2_ctx;
-[v F13818 `S3 ~T0 @X0 1 s btn2_ctx ]
+[v F13824 `S3 ~T0 @X0 1 s btn2_ctx ]
 "470
 [; ;main.c: 470:     static signal_fsm_ctx_t fsm_ctx;
-[v F13819 `S9 ~T0 @X0 1 s fsm_ctx ]
+[v F13825 `S9 ~T0 @X0 1 s fsm_ctx ]
 "471
 [; ;main.c: 471:     static uart_line_rx_ctx_t rx_ctx;
-[v F13820 `S6 ~T0 @X0 1 s rx_ctx ]
+[v F13826 `S8 ~T0 @X0 1 s rx_ctx ]
 "472
 [; ;main.c: 472:     static noise_ctx_t noise_ctx;
-[v F13821 `S7 ~T0 @X0 1 s noise_ctx ]
+[v F13827 `S6 ~T0 @X0 1 s noise_ctx ]
 "473
 [; ;main.c: 473:     static filter_ctx_t filter_ctx;
-[v F13822 `S8 ~T0 @X0 1 s filter_ctx ]
+[v F13828 `S7 ~T0 @X0 1 s filter_ctx ]
 "475
 [; ;main.c: 475:     hal_init_peripherials();
 [e ( _hal_init_peripherials ..  ]
@@ -3754,7 +3756,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _init_ok -> -> 1 `i `a ]
 "478
 [; ;main.c: 478:     if (sigbuf_init(&sig_buf) != STATUS_OK) {
-[e $ ! != -> ( _sigbuf_init (1 &U F13814 `ui -> . `E209 0 `ui 1920  ]
+[e $ ! != -> ( _sigbuf_init (1 &U F13820 `ui -> . `E209 0 `ui 1920  ]
 {
 "479
 [; ;main.c: 479:         init_ok = 0;
@@ -3765,7 +3767,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1920 ]
 "481
 [; ;main.c: 481:     if (threshold_init(&proc_ctx) != STATUS_OK) {
-[e $ ! != -> ( _threshold_init (1 &U F13815 `ui -> . `E209 0 `ui 1921  ]
+[e $ ! != -> ( _threshold_init (1 &U F13821 `ui -> . `E209 0 `ui 1921  ]
 {
 "482
 [; ;main.c: 482:         init_ok = 0;
@@ -3776,7 +3778,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1921 ]
 "484
 [; ;main.c: 484:     if (btn_init(&btn1_ctx, hal_read_btn1_pressed, 30U) != STATUS_OK) {
-[e $ ! != -> ( _btn_init (3 , , &U F13817 &U _hal_read_btn1_pressed -> -> 30 `ui `us `ui -> . `E209 0 `ui 1922  ]
+[e $ ! != -> ( _btn_init (3 , , &U F13823 &U _hal_read_btn1_pressed -> -> 30 `ui `us `ui -> . `E209 0 `ui 1922  ]
 {
 "485
 [; ;main.c: 485:         init_ok = 0;
@@ -3787,7 +3789,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1922 ]
 "487
 [; ;main.c: 487:     if (btn_init(&btn2_ctx, hal_read_btn2_pressed, 30U) != STATUS_OK) {
-[e $ ! != -> ( _btn_init (3 , , &U F13818 &U _hal_read_btn2_pressed -> -> 30 `ui `us `ui -> . `E209 0 `ui 1923  ]
+[e $ ! != -> ( _btn_init (3 , , &U F13824 &U _hal_read_btn2_pressed -> -> 30 `ui `us `ui -> . `E209 0 `ui 1923  ]
 {
 "488
 [; ;main.c: 488:         init_ok = 0;
@@ -3798,7 +3800,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1923 ]
 "490
 [; ;main.c: 490:     if (led_init(&led_ctx, hal_write_step_led, hal_write_fault_led, 1U) != STATUS_OK) {
-[e $ ! != -> ( _led_init (4 , , , &U F13816 &U _hal_write_step_led &U _hal_write_fault_led -> -> 1 `ui `uc `ui -> . `E209 0 `ui 1924  ]
+[e $ ! != -> ( _led_init (4 , , , &U F13822 &U _hal_write_step_led &U _hal_write_fault_led -> -> 1 `ui `uc `ui -> . `E209 0 `ui 1924  ]
 {
 "491
 [; ;main.c: 491:         init_ok = 0;
@@ -3809,7 +3811,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1924 ]
 "493
 [; ;main.c: 493:     if (uart_rx_init(&rx_ctx) != STATUS_OK) {
-[e $ ! != -> ( _uart_rx_init (1 &U F13820 `ui -> . `E209 0 `ui 1925  ]
+[e $ ! != -> ( _uart_rx_init (1 &U F13826 `ui -> . `E209 0 `ui 1925  ]
 {
 "494
 [; ;main.c: 494:         init_ok = 0;
@@ -3820,7 +3822,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1925 ]
 "496
 [; ;main.c: 496:     if (noise_init(&noise_ctx, (0xACE1U), NOISE_LEVEL_OFF) != STATUS_OK) {
-[e $ ! != -> ( _noise_init (3 , , &U F13821 -> -> 44257 `ui `us . `E449 0 `ui -> . `E209 0 `ui 1926  ]
+[e $ ! != -> ( _noise_init (3 , , &U F13827 -> -> 44257 `ui `us . `E395 0 `ui -> . `E209 0 `ui 1926  ]
 {
 "497
 [; ;main.c: 497:         init_ok = 0;
@@ -3831,7 +3833,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1926 ]
 "499
 [; ;main.c: 499:     if (filter_init(&filter_ctx, FILTER_TYPE_MOVING_AVG) != STATUS_OK) {
-[e $ ! != -> ( _filter_init (2 , &U F13822 . `E489 0 `ui -> . `E209 0 `ui 1927  ]
+[e $ ! != -> ( _filter_init (2 , &U F13828 . `E435 0 `ui -> . `E209 0 `ui 1927  ]
 {
 "500
 [; ;main.c: 500:         init_ok = 0;
@@ -3842,7 +3844,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1927 ]
 "502
 [; ;main.c: 502:     if (fsm_init(&fsm_ctx, &sig_buf, &led_ctx, &proc_ctx, hal_read_pot_threshold, &noise_ctx, &filter_ctx) != STATUS_OK) {
-[e $ ! != -> ( _fsm_init (4 , , , , , , &U F13819 &U F13814 &U F13816 &U F13815 &U _hal_read_pot_threshold &U F13821 &U F13822 `ui -> . `E209 0 `ui 1928  ]
+[e $ ! != -> ( _fsm_init (4 , , , , , , &U F13825 &U F13820 &U F13822 &U F13821 &U _hal_read_pot_threshold &U F13827 &U F13828 `ui -> . `E209 0 `ui 1928  ]
 {
 "503
 [; ;main.c: 503:         init_ok = 0;
@@ -3853,15 +3855,15 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1928 ]
 "506
 [; ;main.c: 506:     fsm_state_t prev_state = (fsm_state_t) 255;
-[v _prev_state `E528 ~T0 @X0 1 a ]
-[e = _prev_state -> -> 255 `i `E528 ]
+[v _prev_state `E534 ~T0 @X0 1 a ]
+[e = _prev_state -> -> 255 `i `E534 ]
 "508
 [; ;main.c: 508:     if (!init_ok) {
 [e $ ! ! != -> _init_ok `i -> 0 `i 1929  ]
 {
 "509
 [; ;main.c: 509:         led_set_fault(&led_ctx, 1);
-[e ( _led_set_fault (2 , &U F13816 -> -> 1 `i `a ]
+[e ( _led_set_fault (2 , &U F13822 -> -> 1 `i `a ]
 "510
 [; ;main.c: 510:     }
 }
@@ -3888,7 +3890,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _line_ready -> -> 0 `i `a ]
 "518
 [; ;main.c: 518:             if (uart_rx_feed_byte(&rx_ctx, rx_byte, &line_ready) == STATUS_OK) {
-[e $ ! == -> ( _uart_rx_feed_byte (3 , , &U F13820 _rx_byte &U _line_ready `ui -> . `E209 0 `ui 1936  ]
+[e $ ! == -> ( _uart_rx_feed_byte (3 , , &U F13826 _rx_byte &U _line_ready `ui -> . `E209 0 `ui 1936  ]
 {
 "519
 [; ;main.c: 519:                 if (line_ready) {
@@ -3896,7 +3898,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "520
 [; ;main.c: 520:                     process_uart_line(&fsm_ctx, &rx_ctx);
-[e ( _process_uart_line (2 , &U F13819 &U F13820 ]
+[e ( _process_uart_line (2 , &U F13825 &U F13826 ]
 "521
 [; ;main.c: 521:                 }
 }
@@ -3909,7 +3911,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "523
 [; ;main.c: 523:                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_UART_ERROR);
-[e ( _fsm_handle_event (2 , &U F13819 . `E538 5 ]
+[e ( _fsm_handle_event (2 , &U F13825 . `E544 5 ]
 "524
 [; ;main.c: 524:             }
 }
@@ -3936,7 +3938,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _evt2 . `E266 0 ]
 "531
 [; ;main.c: 531:             if (btn_update(&btn1_ctx, (10U), &evt1) == STATUS_OK) {
-[e $ ! == -> ( _btn_update (3 , , &U F13817 -> -> 10 `ui `us &U _evt1 `ui -> . `E209 0 `ui 1940  ]
+[e $ ! == -> ( _btn_update (3 , , &U F13823 -> -> 10 `ui `us &U _evt1 `ui -> . `E209 0 `ui 1940  ]
 {
 "532
 [; ;main.c: 532:                 if (evt1 == BTN_EVT_PRESSED) {
@@ -3944,17 +3946,17 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "533
 [; ;main.c: 533:                     (void) fsm_handle_event(&fsm_ctx, FSM_EVT_BTN1_CYCLE);
-[e ( _fsm_handle_event (2 , &U F13819 . `E538 1 ]
+[e ( _fsm_handle_event (2 , &U F13825 . `E544 1 ]
 "534
 [; ;main.c: 534:                     fsm_state_t st_now;
-[v _st_now `E528 ~T0 @X0 1 a ]
+[v _st_now `E534 ~T0 @X0 1 a ]
 "535
 [; ;main.c: 535:                     if (fsm_get_state(&fsm_ctx, &st_now) == STATUS_OK) {
-[e $ ! == -> ( _fsm_get_state (2 , -> &U F13819 `*CS9 &U _st_now `ui -> . `E209 0 `ui 1942  ]
+[e $ ! == -> ( _fsm_get_state (2 , -> &U F13825 `*CS9 &U _st_now `ui -> . `E209 0 `ui 1942  ]
 {
 "536
 [; ;main.c: 536:                         if (st_now == FSM_STATE_SET_PRAG) {
-[e $ ! == -> _st_now `ui -> . `E528 2 `ui 1943  ]
+[e $ ! == -> _st_now `ui -> . `E534 2 `ui 1943  ]
 {
 "537
 [; ;main.c: 537:                             threshold_t mag = hal_read_pot_threshold();
@@ -3963,7 +3965,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 "538
 [; ;main.c: 538:                             threshold_t signed_val = (proc_ctx.prag_step == 0U) ? mag : (threshold_t) (-(int32_t) mag);
 [v _signed_val `s ~T0 @X0 1 a ]
-[e = _signed_val -> ? == -> . F13815 3 `ui -> 0 `ui : -> _mag `i -> -> -U -> _mag `l `s `i `s ]
+[e = _signed_val -> ? == -> . F13821 3 `ui -> 0 `ui : -> _mag `i -> -> -U -> _mag `l `s `i `s ]
 "539
 [; ;main.c: 539:                             log_pot_threshold(signed_val);
 [e ( _log_pot_threshold (1 _signed_val ]
@@ -3972,21 +3974,21 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 1944  ]
 [e :U 1943 ]
-[e $ ! == -> _st_now `ui -> . `E528 3 `ui 1945  ]
+[e $ ! == -> _st_now `ui -> . `E534 3 `ui 1945  ]
 {
 "541
 [; ;main.c: 541:                             log_noise_level(&noise_ctx);
-[e ( _log_noise_level (1 -> &U F13821 `*CS7 ]
+[e ( _log_noise_level (1 -> &U F13827 `*CS6 ]
 "542
 [; ;main.c: 542:                         } else if (st_now == FSM_STATE_FILTER_SIGNAL) {
 }
 [e $U 1946  ]
 [e :U 1945 ]
-[e $ ! == -> _st_now `ui -> . `E528 4 `ui 1947  ]
+[e $ ! == -> _st_now `ui -> . `E534 4 `ui 1947  ]
 {
 "543
 [; ;main.c: 543:                             log_filter_type(&filter_ctx);
-[e ( _log_filter_type (1 -> &U F13822 `*CS8 ]
+[e ( _log_filter_type (1 -> &U F13828 `*CS7 ]
 "544
 [; ;main.c: 544:                         }
 }
@@ -4007,7 +4009,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1940 ]
 "548
 [; ;main.c: 548:             if (btn_update(&btn2_ctx, (10U), &evt2) == STATUS_OK) {
-[e $ ! == -> ( _btn_update (3 , , &U F13818 -> -> 10 `ui `us &U _evt2 `ui -> . `E209 0 `ui 1948  ]
+[e $ ! == -> ( _btn_update (3 , , &U F13824 -> -> 10 `ui `us &U _evt2 `ui -> . `E209 0 `ui 1948  ]
 {
 "549
 [; ;main.c: 549:                 if (evt2 == BTN_EVT_PRESSED) {
@@ -4015,7 +4017,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "550
 [; ;main.c: 550:                     (void) fsm_handle_event(&fsm_ctx, FSM_EVT_BTN2_CONFIRM);
-[e ( _fsm_handle_event (2 , &U F13819 . `E538 2 ]
+[e ( _fsm_handle_event (2 , &U F13825 . `E544 2 ]
 "551
 [; ;main.c: 551:                 }
 }
@@ -4026,10 +4028,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1948 ]
 "553
 [; ;main.c: 553:             (void) led_tick(&led_ctx, (10U));
-[e ( _led_tick (2 , &U F13816 -> -> 10 `ui `us ]
+[e ( _led_tick (2 , &U F13822 -> -> 10 `ui `us ]
 "554
 [; ;main.c: 554:             pot_live_monitor_tick(&fsm_ctx, &proc_ctx);
-[e ( _pot_live_monitor_tick (2 , -> &U F13819 `*CS9 -> &U F13815 `*CS5 ]
+[e ( _pot_live_monitor_tick (2 , -> &U F13825 `*CS9 -> &U F13821 `*CS5 ]
 "555
 [; ;main.c: 555:         }
 }
@@ -4040,15 +4042,15 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _export_now -> -> 0 `i `a ]
 "558
 [; ;main.c: 558:         if ((fsm_consume_export_request(&fsm_ctx, &export_now) == STATUS_OK) && export_now) {
-[e $ ! && == -> ( _fsm_consume_export_request (2 , &U F13819 &U _export_now `ui -> . `E209 0 `ui != -> _export_now `i -> 0 `i 1950  ]
+[e $ ! && == -> ( _fsm_consume_export_request (2 , &U F13825 &U _export_now `ui -> . `E209 0 `ui != -> _export_now `i -> 0 `i 1950  ]
 {
 "559
-[; ;main.c: 559:             if (uart_export_csv(&sig_buf, &proc_ctx, hal_uart_write_str) == STATUS_OK) {
-[e $ ! == -> ( _uart_export_csv (3 , , -> &U F13814 `*CS4 -> &U F13815 `*CS5 &U _hal_uart_write_str `ui -> . `E209 0 `ui 1951  ]
+[; ;main.c: 559:             if (uart_export_csv(&sig_buf, &proc_ctx, &noise_ctx, &filter_ctx, hal_uart_write_str) == STATUS_OK) {
+[e $ ! == -> ( _uart_export_csv (4 , , , , -> &U F13820 `*CS4 -> &U F13821 `*CS5 -> &U F13827 `*CS6 -> &U F13828 `*CS7 &U _hal_uart_write_str `ui -> . `E209 0 `ui 1951  ]
 {
 "560
 [; ;main.c: 560:                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_EXPORT_DONE);
-[e ( _fsm_handle_event (2 , &U F13819 . `E538 6 ]
+[e ( _fsm_handle_event (2 , &U F13825 . `E544 6 ]
 "561
 [; ;main.c: 561:             } else {
 }
@@ -4057,7 +4059,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "562
 [; ;main.c: 562:                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_UART_ERROR);
-[e ( _fsm_handle_event (2 , &U F13819 . `E538 5 ]
+[e ( _fsm_handle_event (2 , &U F13825 . `E544 5 ]
 "563
 [; ;main.c: 563:             }
 }
@@ -4068,7 +4070,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 1950 ]
 "565
 [; ;main.c: 565:         log_fsm_state_change(&fsm_ctx, &prev_state, &noise_ctx, &filter_ctx);
-[e ( _log_fsm_state_change (4 , , , -> &U F13819 `*CS9 &U _prev_state -> &U F13821 `*CS7 -> &U F13822 `*CS8 ]
+[e ( _log_fsm_state_change (4 , , , -> &U F13825 `*CS9 &U _prev_state -> &U F13827 `*CS6 -> &U F13828 `*CS7 ]
 "566
 [; ;main.c: 566:     }
 }
