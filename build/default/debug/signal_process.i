@@ -228,28 +228,35 @@ typedef enum {
 
 
 
+typedef enum {
+    SIGNAL_STAGE_CLEAN = 0U,
+    SIGNAL_STAGE_NOISY,
+    SIGNAL_STAGE_FILTERED
+} signal_stage_t;
 
 typedef struct {
-    sample_t input_data[(128U)];
+    sample_t input_data[(256U)];
+    sample_t noisy[(256U)];
+    sample_t filtered[(256U)];
     sample_idx_t count;
     _Bool imported_done;
+    _Bool has_noisy;
+    _Bool has_filtered;
 } signal_buffer_t;
 
 status_t sigbuf_init(signal_buffer_t * const buf);
 status_t sigbuf_reset(signal_buffer_t * const buf);
-
-
 status_t sigbuf_count(const signal_buffer_t * const buf, sample_idx_t * const out_count);
-status_t sigbuf_get_sample(const signal_buffer_t * const buf, sample_idx_t index, sample_t * const out_sample);
-status_t sigbuf_set_sample(signal_buffer_t * const buf, sample_idx_t index, sample_t value);
-status_t sigbuf_finalize_stage(signal_buffer_t * const buf);
+status_t sigbuf_get_sample(const signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t * const out_sample);
+status_t sigbuf_set_sample(signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t value);
+status_t sigbuf_finalize_stage(signal_buffer_t * const buf,signal_stage_t stage);
 status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample);
 # 7 "./signal_process.h" 2
 
 typedef struct {
     _Bool threshold_applied;
     threshold_t prag;
-    sample_t exported_result[(128U)];
+    sample_t exported_result[(256U)];
 } data_ctx_t;
 
 status_t threshold_init(data_ctx_t * const ctx);
@@ -265,7 +272,7 @@ status_t threshold_init(data_ctx_t * const ctx) {
     if (ctx == ((void*)0)) {
         ret = STATUS_ERR_NULL_PTR;
     } else {
-        ctx->prag = (0U);
+        ctx->prag = ((threshold_t)0);
         ctx->threshold_applied = 0;
     }
     return ret;
@@ -286,7 +293,7 @@ status_t threshold_apply_to_buffer(data_ctx_t * const ctx, signal_buffer_t * con
         ctx->threshold_applied = 0;
         while (i < total_count) {
             sample_t out_value = 0;
-            ret = sigbuf_get_sample(buf, i, &out_value);
+            ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &out_value);
             if (ret == STATUS_OK) {
                 if (out_value < ctx->prag) {
                     ctx->exported_result[i] = out_value;
@@ -297,7 +304,7 @@ status_t threshold_apply_to_buffer(data_ctx_t * const ctx, signal_buffer_t * con
             i = (sample_idx_t) (i + 1U);
         }
         if (ret == STATUS_OK) {
-            ret = sigbuf_finalize_stage(buf);
+            ret = sigbuf_finalize_stage(buf,SIGNAL_STAGE_FILTERED);
             ctx->threshold_applied = 1;
         }
     }

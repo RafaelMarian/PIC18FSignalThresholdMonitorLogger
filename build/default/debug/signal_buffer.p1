@@ -1,375 +1,699 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"7 ./signal_buffer.h
-[; ;./signal_buffer.h: 7: typedef struct {
-[s S2 `s -> 128 `i `us 1 `a 1 ]
-[n S2 . input_data count imported_done ]
-[v F261 `*S2 ~T0 @X0 1 t ]
 "5 signal_buffer.c
-[; ;signal_buffer.c: 5: status_t sigbuf_init(signal_buffer_t * const buf) {
+[; ;signal_buffer.c: 5: static _Bool is_valid_stage(signal_stage_t stage) {
+[c E217 0 1 2 .. ]
+[n E217 . SIGNAL_STAGE_CLEAN SIGNAL_STAGE_NOISY SIGNAL_STAGE_FILTERED  ]
+"12 ./signal_buffer.h
+[; ;./signal_buffer.h: 12: typedef struct {
+[s S2 `s -> 256 `i `s -> 256 `i `s -> 256 `i `us 1 `a 1 `a 1 `a 1 ]
+[n S2 . input_data noisy filtered count imported_done has_noisy has_filtered ]
+[v F276 `*S2 ~T0 @X0 1 t ]
+"20 signal_buffer.c
+[; ;signal_buffer.c: 20: status_t sigbuf_init(signal_buffer_t * const buf) {
 [c E209 0 1 2 3 4 5 .. ]
 [n E209 . STATUS_OK STATUS_ERR_NULL_PTR STATUS_ERR_OUT_OF_BOUNDS STATUS_ERR_OVERFLOW STATUS_ERR_INVALID_STATE STATUS_ERR_INVALID_ARG  ]
 "29 C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h
 [; ;C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h: 29: void *memset (void *, int, size_t);
 [v _memset `(*v ~T0 @X0 0 ef3`*v`i`ui ]
-[v F266 `*S2 ~T0 @X0 1 t ]
-[v F270 `*CS2 ~T0 @X0 1 t ]
-[v F271 `*us ~T0 @X0 1 t ]
-[v F278 `*S2 ~T0 @X0 1 t ]
-[v F283 `*S2 ~T0 @X0 1 t ]
-[v F290 `*CS2 ~T0 @X0 1 t ]
-[v F291 `*s ~T0 @X0 1 t ]
+[v F281 `*S2 ~T0 @X0 1 t ]
+[v F285 `*CS2 ~T0 @X0 1 t ]
+[v F286 `*us ~T0 @X0 1 t ]
+[v F293 `*S2 ~T0 @X0 1 t ]
 [v F299 `*S2 ~T0 @X0 1 t ]
+[v F307 `*CS2 ~T0 @X0 1 t ]
+[v F308 `*s ~T0 @X0 1 t ]
+[v F317 `*S2 ~T0 @X0 1 t ]
 "5 signal_buffer.c
-[; ;signal_buffer.c: 5: status_t sigbuf_init(signal_buffer_t * const buf) {
+[; ;signal_buffer.c: 5: static _Bool is_valid_stage(signal_stage_t stage) {
+[v _is_valid_stage `(a ~T0 @X0 1 sf1`E217 ]
+{
+[e :U _is_valid_stage ]
+[v _stage `E217 ~T0 @X0 1 r1 ]
+[f ]
+"6
+[; ;signal_buffer.c: 6:     _Bool valid = 0;
+[v _valid `a ~T0 @X0 1 a ]
+[e = _valid -> -> 0 `i `a ]
+"7
+[; ;signal_buffer.c: 7:     switch (stage) {
+[e $U 5  ]
+{
+"8
+[; ;signal_buffer.c: 8:         case SIGNAL_STAGE_CLEAN:
+[e :U 6 ]
+"9
+[; ;signal_buffer.c: 9:         case SIGNAL_STAGE_NOISY:
+[e :U 7 ]
+"10
+[; ;signal_buffer.c: 10:         case SIGNAL_STAGE_FILTERED:
+[e :U 8 ]
+"11
+[; ;signal_buffer.c: 11:             valid = 1;
+[e = _valid -> -> 1 `i `a ]
+"12
+[; ;signal_buffer.c: 12:             break;
+[e $U 4  ]
+"13
+[; ;signal_buffer.c: 13:         default:
+[e :U 9 ]
+"14
+[; ;signal_buffer.c: 14:             valid = 0;
+[e = _valid -> -> 0 `i `a ]
+"15
+[; ;signal_buffer.c: 15:             break;
+[e $U 4  ]
+"16
+[; ;signal_buffer.c: 16:     }
+}
+[e $U 4  ]
+[e :U 5 ]
+[e [\ -> _stage `ui , $ -> . `E217 0 `ui 6
+ , $ -> . `E217 1 `ui 7
+ , $ -> . `E217 2 `ui 8
+ 9 ]
+[e :U 4 ]
+"17
+[; ;signal_buffer.c: 17:     return valid;
+[e ) _valid ]
+[e $UE 3  ]
+"18
+[; ;signal_buffer.c: 18: }
+[e :UE 3 ]
+}
+"20
+[; ;signal_buffer.c: 20: status_t sigbuf_init(signal_buffer_t * const buf) {
 [v _sigbuf_init `(E209 ~T0 @X0 1 ef1`C*S2 ]
 {
 [e :U _sigbuf_init ]
-[v F263 `*S2 ~T0 @X0 1 t ]
+[v F278 `*S2 ~T0 @X0 1 t ]
 [v _buf `C*S2 ~T0 @X0 1 r1 ]
 [f ]
-"6
-[; ;signal_buffer.c: 6:     status_t ret = STATUS_OK;
-[v _ret `E209 ~T0 @X0 1 a ]
-[e = _ret . `E209 0 ]
-"7
-[; ;signal_buffer.c: 7:     if (buf == ((void*)0)) {
-[e $ ! == _buf -> -> -> 0 `i `*v `*S2 4  ]
-{
-"8
-[; ;signal_buffer.c: 8:         ret = STATUS_ERR_NULL_PTR;
-[e = _ret . `E209 1 ]
-"9
-[; ;signal_buffer.c: 9:     } else {
-}
-[e $U 5  ]
-[e :U 4 ]
-{
-"10
-[; ;signal_buffer.c: 10:         (void) memset(buf, 0, sizeof (*buf));
-[e ( _memset (3 , , -> _buf `*v -> 0 `i -> # *U _buf `ui ]
-"11
-[; ;signal_buffer.c: 11:         buf->count = 0U;
-[e = . *U _buf 1 -> -> 0 `ui `us ]
-"12
-[; ;signal_buffer.c: 12:         buf->imported_done = 0;
-[e = . *U _buf 2 -> -> 0 `i `a ]
-"13
-[; ;signal_buffer.c: 13:     }
-}
-[e :U 5 ]
-"14
-[; ;signal_buffer.c: 14:     return ret;
-[e ) _ret ]
-[e $UE 3  ]
-"15
-[; ;signal_buffer.c: 15: }
-[e :UE 3 ]
-}
-"17
-[; ;signal_buffer.c: 17: status_t sigbuf_reset(signal_buffer_t * const buf) {
-[v _sigbuf_reset `(E209 ~T0 @X0 1 ef1`C*S2 ]
-{
-[e :U _sigbuf_reset ]
-[v F268 `*S2 ~T0 @X0 1 t ]
-[v _buf `C*S2 ~T0 @X0 1 r1 ]
-[f ]
-"18
-[; ;signal_buffer.c: 18:     return sigbuf_init(buf);
-[e ) ( _sigbuf_init (1 _buf ]
-[e $UE 6  ]
-"19
-[; ;signal_buffer.c: 19: }
-[e :UE 6 ]
-}
 "21
-[; ;signal_buffer.c: 21: status_t sigbuf_count(const signal_buffer_t * const buf, sample_idx_t * const out_count) {
-[v _sigbuf_count `(E209 ~T0 @X0 1 ef2`C*CS2`C*us ]
-{
-[e :U _sigbuf_count ]
-[v F273 `*CS2 ~T0 @X0 1 t ]
-[v _buf `C*CS2 ~T0 @X0 1 r1 ]
-[v F275 `*us ~T0 @X0 1 t ]
-[v _out_count `C*us ~T0 @X0 1 r2 ]
-[f ]
+[; ;signal_buffer.c: 21:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
 "22
-[; ;signal_buffer.c: 22:     status_t ret = STATUS_OK;
-[v _ret `E209 ~T0 @X0 1 a ]
-[e = _ret . `E209 0 ]
-"23
-[; ;signal_buffer.c: 23:     if ((buf == ((void*)0)) || (out_count == ((void*)0))) {
-[e $ ! || == _buf -> -> -> 0 `i `*v `*CS2 == _out_count -> -> -> 0 `i `*v `*us 8  ]
-{
-"24
-[; ;signal_buffer.c: 24:         ret = STATUS_ERR_NULL_PTR;
-[e = _ret . `E209 1 ]
-"25
-[; ;signal_buffer.c: 25:     } else {
-}
-[e $U 9  ]
-[e :U 8 ]
-{
-"26
-[; ;signal_buffer.c: 26:         *out_count = buf->count;
-[e = *U _out_count . *U _buf 1 ]
-"27
-[; ;signal_buffer.c: 27:     }
-}
-[e :U 9 ]
-"28
-[; ;signal_buffer.c: 28:     return ret;
-[e ) _ret ]
-[e $UE 7  ]
-"29
-[; ;signal_buffer.c: 29: }
-[e :UE 7 ]
-}
-"31
-[; ;signal_buffer.c: 31: status_t sigbuf_finalize_stage(signal_buffer_t * const buf) {
-[v _sigbuf_finalize_stage `(E209 ~T0 @X0 1 ef1`C*S2 ]
-{
-[e :U _sigbuf_finalize_stage ]
-[v F280 `*S2 ~T0 @X0 1 t ]
-[v _buf `C*S2 ~T0 @X0 1 r1 ]
-[f ]
-"32
-[; ;signal_buffer.c: 32:     status_t ret = STATUS_OK;
-[v _ret `E209 ~T0 @X0 1 a ]
-[e = _ret . `E209 0 ]
-"33
-[; ;signal_buffer.c: 33:     if (buf == ((void*)0)) {
+[; ;signal_buffer.c: 22:     if (buf == ((void*)0)) {
 [e $ ! == _buf -> -> -> 0 `i `*v `*S2 11  ]
 {
-"34
-[; ;signal_buffer.c: 34:         ret = STATUS_ERR_NULL_PTR;
+"23
+[; ;signal_buffer.c: 23:         ret = STATUS_ERR_NULL_PTR;
 [e = _ret . `E209 1 ]
-"35
-[; ;signal_buffer.c: 35:     } else if (buf->count == 0U) {
+"24
+[; ;signal_buffer.c: 24:     } else {
 }
 [e $U 12  ]
 [e :U 11 ]
-[e $ ! == -> . *U _buf 1 `ui -> 0 `ui 13  ]
 {
-"36
-[; ;signal_buffer.c: 36:         ret = STATUS_ERR_INVALID_STATE;
-[e = _ret . `E209 4 ]
-"37
-[; ;signal_buffer.c: 37:     } else {
+"25
+[; ;signal_buffer.c: 25:         (void) memset(buf, 0, sizeof (*buf));
+[e ( _memset (3 , , -> _buf `*v -> 0 `i -> # *U _buf `ui ]
+"26
+[; ;signal_buffer.c: 26:         buf->count = 0U;
+[e = . *U _buf 3 -> -> 0 `ui `us ]
+"27
+[; ;signal_buffer.c: 27:         buf->imported_done = 0;
+[e = . *U _buf 4 -> -> 0 `i `a ]
+"28
+[; ;signal_buffer.c: 28:         buf->has_noisy = 0;
+[e = . *U _buf 5 -> -> 0 `i `a ]
+"29
+[; ;signal_buffer.c: 29:         buf->has_filtered = 0;
+[e = . *U _buf 6 -> -> 0 `i `a ]
+"30
+[; ;signal_buffer.c: 30:     }
 }
-[e $U 14  ]
-[e :U 13 ]
-{
-"38
-[; ;signal_buffer.c: 38:         buf->imported_done = 1;
-[e = . *U _buf 2 -> -> 1 `i `a ]
-"39
-[; ;signal_buffer.c: 39:     }
-}
-[e :U 14 ]
 [e :U 12 ]
-"40
-[; ;signal_buffer.c: 40:     return ret;
+"31
+[; ;signal_buffer.c: 31:     return ret;
 [e ) _ret ]
 [e $UE 10  ]
-"41
-[; ;signal_buffer.c: 41: }
+"32
+[; ;signal_buffer.c: 32: }
 [e :UE 10 ]
 }
-"43
-[; ;signal_buffer.c: 43: status_t sigbuf_set_sample(signal_buffer_t * const buf, sample_idx_t index, sample_t value) {
-[v _sigbuf_set_sample `(E209 ~T0 @X0 1 ef3`C*S2`us`s ]
+"34
+[; ;signal_buffer.c: 34: status_t sigbuf_reset(signal_buffer_t * const buf) {
+[v _sigbuf_reset `(E209 ~T0 @X0 1 ef1`C*S2 ]
 {
-[e :U _sigbuf_set_sample ]
-[v F285 `*S2 ~T0 @X0 1 t ]
+[e :U _sigbuf_reset ]
+[v F283 `*S2 ~T0 @X0 1 t ]
 [v _buf `C*S2 ~T0 @X0 1 r1 ]
-[v _index `us ~T0 @X0 1 r2 ]
-[v _value `s ~T0 @X0 1 r3 ]
 [f ]
-"44
-[; ;signal_buffer.c: 44:     status_t ret = STATUS_OK;
+"35
+[; ;signal_buffer.c: 35:     return sigbuf_init(buf);
+[e ) ( _sigbuf_init (1 _buf ]
+[e $UE 13  ]
+"36
+[; ;signal_buffer.c: 36: }
+[e :UE 13 ]
+}
+"38
+[; ;signal_buffer.c: 38: status_t sigbuf_count(const signal_buffer_t * const buf, sample_idx_t * const out_count) {
+[v _sigbuf_count `(E209 ~T0 @X0 1 ef2`C*CS2`C*us ]
+{
+[e :U _sigbuf_count ]
+[v F288 `*CS2 ~T0 @X0 1 t ]
+[v _buf `C*CS2 ~T0 @X0 1 r1 ]
+[v F290 `*us ~T0 @X0 1 t ]
+[v _out_count `C*us ~T0 @X0 1 r2 ]
+[f ]
+"39
+[; ;signal_buffer.c: 39:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"45
-[; ;signal_buffer.c: 45:     if (buf == ((void*)0)) {
-[e $ ! == _buf -> -> -> 0 `i `*v `*S2 16  ]
+"40
+[; ;signal_buffer.c: 40:     if ((buf == ((void*)0)) || (out_count == ((void*)0))) {
+[e $ ! || == _buf -> -> -> 0 `i `*v `*CS2 == _out_count -> -> -> 0 `i `*v `*us 15  ]
 {
-"46
-[; ;signal_buffer.c: 46:         ret = STATUS_ERR_NULL_PTR;
+"41
+[; ;signal_buffer.c: 41:         ret = STATUS_ERR_NULL_PTR;
 [e = _ret . `E209 1 ]
-"47
-[; ;signal_buffer.c: 47:     } else if ((buf->count == 0U) || (index >= buf->count)) {
+"42
+[; ;signal_buffer.c: 42:     } else {
 }
-[e $U 17  ]
-[e :U 16 ]
-[e $ ! || == -> . *U _buf 1 `ui -> 0 `ui >= -> _index `ui -> . *U _buf 1 `ui 18  ]
+[e $U 16  ]
+[e :U 15 ]
 {
+"43
+[; ;signal_buffer.c: 43:         *out_count = buf->count;
+[e = *U _out_count . *U _buf 3 ]
+"44
+[; ;signal_buffer.c: 44:     }
+}
+[e :U 16 ]
+"45
+[; ;signal_buffer.c: 45:     return ret;
+[e ) _ret ]
+[e $UE 14  ]
+"46
+[; ;signal_buffer.c: 46: }
+[e :UE 14 ]
+}
 "48
-[; ;signal_buffer.c: 48:         ret = STATUS_ERR_OUT_OF_BOUNDS;
-[e = _ret . `E209 2 ]
+[; ;signal_buffer.c: 48: status_t sigbuf_finalize_stage(signal_buffer_t * const buf, signal_stage_t stage) {
+[v _sigbuf_finalize_stage `(E209 ~T0 @X0 1 ef2`C*S2`E217 ]
+{
+[e :U _sigbuf_finalize_stage ]
+[v F295 `*S2 ~T0 @X0 1 t ]
+[v _buf `C*S2 ~T0 @X0 1 r1 ]
+[v _stage `E217 ~T0 @X0 1 r2 ]
+[f ]
 "49
-[; ;signal_buffer.c: 49:     } else {
+[; ;signal_buffer.c: 49:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"50
+[; ;signal_buffer.c: 50:     if (buf == ((void*)0)) {
+[e $ ! == _buf -> -> -> 0 `i `*v `*S2 18  ]
+{
+"51
+[; ;signal_buffer.c: 51:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"52
+[; ;signal_buffer.c: 52:     } else if (buf->count == 0U) {
 }
 [e $U 19  ]
 [e :U 18 ]
+[e $ ! == -> . *U _buf 3 `ui -> 0 `ui 20  ]
 {
-"50
-[; ;signal_buffer.c: 50:         if (!buf->imported_done) {
-[e $ ! ! != -> . *U _buf 2 `i -> 0 `i 20  ]
-{
-"51
-[; ;signal_buffer.c: 51:             ret = STATUS_ERR_INVALID_STATE;
+"53
+[; ;signal_buffer.c: 53:         ret = STATUS_ERR_INVALID_STATE;
 [e = _ret . `E209 4 ]
-"52
-[; ;signal_buffer.c: 52:         } else {
+"54
+[; ;signal_buffer.c: 54:     } else {
 }
 [e $U 21  ]
 [e :U 20 ]
 {
-"53
-[; ;signal_buffer.c: 53:             buf->input_data[index] = value;
-[e = *U + &U . *U _buf 0 * -> _index `ux -> -> # *U &U . *U _buf 0 `ui `ux _value ]
-"54
-[; ;signal_buffer.c: 54:         }
+"55
+[; ;signal_buffer.c: 55:         switch (stage) {
+[e $U 23  ]
+{
+"56
+[; ;signal_buffer.c: 56:              case SIGNAL_STAGE_CLEAN:
+[e :U 24 ]
+"57
+[; ;signal_buffer.c: 57:                 buf->imported_done = 1;
+[e = . *U _buf 4 -> -> 1 `i `a ]
+"58
+[; ;signal_buffer.c: 58:                 buf->has_noisy = 0;
+[e = . *U _buf 5 -> -> 0 `i `a ]
+"59
+[; ;signal_buffer.c: 59:                 buf->has_filtered = 0;
+[e = . *U _buf 6 -> -> 0 `i `a ]
+"60
+[; ;signal_buffer.c: 60:                 break;
+[e $U 22  ]
+"61
+[; ;signal_buffer.c: 61:             case SIGNAL_STAGE_NOISY:
+[e :U 25 ]
+"62
+[; ;signal_buffer.c: 62:                 if (!buf->imported_done) {
+[e $ ! ! != -> . *U _buf 4 `i -> 0 `i 26  ]
+{
+"63
+[; ;signal_buffer.c: 63:                     ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"64
+[; ;signal_buffer.c: 64:                 } else {
+}
+[e $U 27  ]
+[e :U 26 ]
+{
+"65
+[; ;signal_buffer.c: 65:                     buf->has_noisy = 1;
+[e = . *U _buf 5 -> -> 1 `i `a ]
+"66
+[; ;signal_buffer.c: 66:                 }
+}
+[e :U 27 ]
+"67
+[; ;signal_buffer.c: 67:                 break;
+[e $U 22  ]
+"68
+[; ;signal_buffer.c: 68:             case SIGNAL_STAGE_FILTERED:
+[e :U 28 ]
+"69
+[; ;signal_buffer.c: 69:                 if ((!buf->has_noisy) && (!buf->imported_done)) {
+[e $ ! && ! != -> . *U _buf 5 `i -> 0 `i ! != -> . *U _buf 4 `i -> 0 `i 29  ]
+{
+"70
+[; ;signal_buffer.c: 70:                     ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"71
+[; ;signal_buffer.c: 71:                 } else {
+}
+[e $U 30  ]
+[e :U 29 ]
+{
+"72
+[; ;signal_buffer.c: 72:                     buf->has_filtered = 1;
+[e = . *U _buf 6 -> -> 1 `i `a ]
+"73
+[; ;signal_buffer.c: 73:                 }
+}
+[e :U 30 ]
+"74
+[; ;signal_buffer.c: 74:                 break;
+[e $U 22  ]
+"75
+[; ;signal_buffer.c: 75:             default:
+[e :U 31 ]
+"76
+[; ;signal_buffer.c: 76:                 ret = STATUS_ERR_INVALID_ARG;
+[e = _ret . `E209 5 ]
+"77
+[; ;signal_buffer.c: 77:                 break;
+[e $U 22  ]
+"78
+[; ;signal_buffer.c: 78:         }
+}
+[e $U 22  ]
+[e :U 23 ]
+[e [\ -> _stage `ui , $ -> . `E217 0 `ui 24
+ , $ -> . `E217 1 `ui 25
+ , $ -> . `E217 2 `ui 28
+ 31 ]
+[e :U 22 ]
+"79
+[; ;signal_buffer.c: 79:     }
 }
 [e :U 21 ]
-"55
-[; ;signal_buffer.c: 55:     }
-}
 [e :U 19 ]
-[e :U 17 ]
-"56
-[; ;signal_buffer.c: 56:     return ret;
+"80
+[; ;signal_buffer.c: 80:     return ret;
 [e ) _ret ]
-[e $UE 15  ]
-"57
-[; ;signal_buffer.c: 57: }
-[e :UE 15 ]
+[e $UE 17  ]
+"81
+[; ;signal_buffer.c: 81: }
+[e :UE 17 ]
 }
-"59
-[; ;signal_buffer.c: 59: status_t sigbuf_get_sample(const signal_buffer_t * const buf, sample_idx_t index, sample_t * const out_sample) {
-[v _sigbuf_get_sample `(E209 ~T0 @X0 1 ef3`C*CS2`us`C*s ]
+"83
+[; ;signal_buffer.c: 83: status_t sigbuf_set_sample(signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t value) {
+[v _sigbuf_set_sample `(E209 ~T0 @X0 1 ef4`C*S2`E217`us`s ]
 {
-[e :U _sigbuf_get_sample ]
-[v F293 `*CS2 ~T0 @X0 1 t ]
-[v _buf `C*CS2 ~T0 @X0 1 r1 ]
-[v _index `us ~T0 @X0 1 r2 ]
-[v F296 `*s ~T0 @X0 1 t ]
-[v _out_sample `C*s ~T0 @X0 1 r3 ]
+[e :U _sigbuf_set_sample ]
+[v F301 `*S2 ~T0 @X0 1 t ]
+[v _buf `C*S2 ~T0 @X0 1 r1 ]
+[v _stage `E217 ~T0 @X0 1 r2 ]
+[v _index `us ~T0 @X0 1 r3 ]
+[v _value `s ~T0 @X0 1 r4 ]
 [f ]
-"60
-[; ;signal_buffer.c: 60:     status_t ret = STATUS_OK;
+"84
+[; ;signal_buffer.c: 84:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"61
-[; ;signal_buffer.c: 61:     if ((buf == ((void*)0))||(out_sample == ((void*)0))) {
-[e $ ! || == _buf -> -> -> 0 `i `*v `*CS2 == _out_sample -> -> -> 0 `i `*v `*s 23  ]
+"85
+[; ;signal_buffer.c: 85:     if (buf == ((void*)0)) {
+[e $ ! == _buf -> -> -> 0 `i `*v `*S2 33  ]
 {
-"62
-[; ;signal_buffer.c: 62:         ret = STATUS_ERR_NULL_PTR;
+"86
+[; ;signal_buffer.c: 86:         ret = STATUS_ERR_NULL_PTR;
 [e = _ret . `E209 1 ]
-"63
-[; ;signal_buffer.c: 63:     } else if ((buf->count == 0U) || (index >= buf->count)) {
+"87
+[; ;signal_buffer.c: 87:     }else if(!is_valid_stage(stage)){
 }
-[e $U 24  ]
-[e :U 23 ]
-[e $ ! || == -> . *U _buf 1 `ui -> 0 `ui >= -> _index `ui -> . *U _buf 1 `ui 25  ]
+[e $U 34  ]
+[e :U 33 ]
+[e $ ! ! != -> ( _is_valid_stage (1 _stage `i -> 0 `i 35  ]
 {
-"64
-[; ;signal_buffer.c: 64:         ret = STATUS_ERR_OUT_OF_BOUNDS;
+"88
+[; ;signal_buffer.c: 88:         ret = STATUS_ERR_INVALID_ARG;
+[e = _ret . `E209 5 ]
+"89
+[; ;signal_buffer.c: 89:     } else if ((buf->count == 0U) || (index >= buf->count)) {
+}
+[e $U 36  ]
+[e :U 35 ]
+[e $ ! || == -> . *U _buf 3 `ui -> 0 `ui >= -> _index `ui -> . *U _buf 3 `ui 37  ]
+{
+"90
+[; ;signal_buffer.c: 90:         ret = STATUS_ERR_OUT_OF_BOUNDS;
 [e = _ret . `E209 2 ]
-"65
-[; ;signal_buffer.c: 65:     } else {
+"91
+[; ;signal_buffer.c: 91:     } else {
 }
-[e $U 26  ]
-[e :U 25 ]
+[e $U 38  ]
+[e :U 37 ]
 {
-"66
-[; ;signal_buffer.c: 66:         if (!buf->imported_done) {
-[e $ ! ! != -> . *U _buf 2 `i -> 0 `i 27  ]
+"93
+[; ;signal_buffer.c: 93:         switch (stage) {
+[e $U 40  ]
 {
-"67
-[; ;signal_buffer.c: 67:             ret = STATUS_ERR_INVALID_STATE;
+"94
+[; ;signal_buffer.c: 94:             case SIGNAL_STAGE_NOISY:
+[e :U 41 ]
+"95
+[; ;signal_buffer.c: 95:                 if (!buf->imported_done) {
+[e $ ! ! != -> . *U _buf 4 `i -> 0 `i 42  ]
+{
+"96
+[; ;signal_buffer.c: 96:                     ret = STATUS_ERR_INVALID_STATE;
 [e = _ret . `E209 4 ]
-"68
-[; ;signal_buffer.c: 68:         } else {
+"97
+[; ;signal_buffer.c: 97:                 } else {
 }
-[e $U 28  ]
-[e :U 27 ]
+[e $U 43  ]
+[e :U 42 ]
 {
-"69
-[; ;signal_buffer.c: 69:             *out_sample = buf->input_data[index];
-[e = *U _out_sample *U + &U . *U _buf 0 * -> _index `ux -> -> # *U &U . *U _buf 0 `ui `ux ]
-"70
-[; ;signal_buffer.c: 70:         }
+"98
+[; ;signal_buffer.c: 98:                     buf->noisy[index] = value;
+[e = *U + &U . *U _buf 1 * -> _index `ux -> -> # *U &U . *U _buf 1 `ui `ux _value ]
+"99
+[; ;signal_buffer.c: 99:                 }
 }
-[e :U 28 ]
-"71
-[; ;signal_buffer.c: 71:     }
+[e :U 43 ]
+"100
+[; ;signal_buffer.c: 100:                 break;
+[e $U 39  ]
+"101
+[; ;signal_buffer.c: 101:             case SIGNAL_STAGE_FILTERED:
+[e :U 44 ]
+"102
+[; ;signal_buffer.c: 102:                 if ((!buf->has_noisy) && (!buf->imported_done)) {
+[e $ ! && ! != -> . *U _buf 5 `i -> 0 `i ! != -> . *U _buf 4 `i -> 0 `i 45  ]
+{
+"103
+[; ;signal_buffer.c: 103:                     ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"104
+[; ;signal_buffer.c: 104:                 } else {
 }
-[e :U 26 ]
-[e :U 24 ]
-"72
-[; ;signal_buffer.c: 72:     return ret;
+[e $U 46  ]
+[e :U 45 ]
+{
+"105
+[; ;signal_buffer.c: 105:                     buf->filtered[index] = value;
+[e = *U + &U . *U _buf 2 * -> _index `ux -> -> # *U &U . *U _buf 2 `ui `ux _value ]
+"106
+[; ;signal_buffer.c: 106:                 }
+}
+[e :U 46 ]
+"107
+[; ;signal_buffer.c: 107:                 break;
+[e $U 39  ]
+"108
+[; ;signal_buffer.c: 108:             case SIGNAL_STAGE_CLEAN:
+[e :U 47 ]
+"109
+[; ;signal_buffer.c: 109:             default:
+[e :U 48 ]
+"110
+[; ;signal_buffer.c: 110:                 ret = STATUS_ERR_INVALID_ARG;
+[e = _ret . `E209 5 ]
+"111
+[; ;signal_buffer.c: 111:                 break;
+[e $U 39  ]
+"112
+[; ;signal_buffer.c: 112:         }
+}
+[e $U 39  ]
+[e :U 40 ]
+[e [\ -> _stage `ui , $ -> . `E217 1 `ui 41
+ , $ -> . `E217 2 `ui 44
+ , $ -> . `E217 0 `ui 47
+ 48 ]
+[e :U 39 ]
+"113
+[; ;signal_buffer.c: 113:     }
+}
+[e :U 38 ]
+[e :U 36 ]
+[e :U 34 ]
+"114
+[; ;signal_buffer.c: 114:     return ret;
 [e ) _ret ]
-[e $UE 22  ]
-"73
-[; ;signal_buffer.c: 73: }
-[e :UE 22 ]
+[e $UE 32  ]
+"115
+[; ;signal_buffer.c: 115: }
+[e :UE 32 ]
 }
-"75
-[; ;signal_buffer.c: 75: status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample){
+"117
+[; ;signal_buffer.c: 117: status_t sigbuf_get_sample(const signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t * const out_sample) {
+[v _sigbuf_get_sample `(E209 ~T0 @X0 1 ef4`C*CS2`E217`us`C*s ]
+{
+[e :U _sigbuf_get_sample ]
+[v F310 `*CS2 ~T0 @X0 1 t ]
+[v _buf `C*CS2 ~T0 @X0 1 r1 ]
+[v _stage `E217 ~T0 @X0 1 r2 ]
+[v _index `us ~T0 @X0 1 r3 ]
+[v F314 `*s ~T0 @X0 1 t ]
+[v _out_sample `C*s ~T0 @X0 1 r4 ]
+[f ]
+"118
+[; ;signal_buffer.c: 118:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"119
+[; ;signal_buffer.c: 119:     if ((buf == ((void*)0))||(out_sample == ((void*)0))) {
+[e $ ! || == _buf -> -> -> 0 `i `*v `*CS2 == _out_sample -> -> -> 0 `i `*v `*s 50  ]
+{
+"120
+[; ;signal_buffer.c: 120:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"121
+[; ;signal_buffer.c: 121:     }else if(!is_valid_stage(stage)){
+}
+[e $U 51  ]
+[e :U 50 ]
+[e $ ! ! != -> ( _is_valid_stage (1 _stage `i -> 0 `i 52  ]
+{
+"122
+[; ;signal_buffer.c: 122:         ret = STATUS_ERR_INVALID_ARG;
+[e = _ret . `E209 5 ]
+"123
+[; ;signal_buffer.c: 123:     } else if ((buf->count == 0U) || (index >= buf->count)) {
+}
+[e $U 53  ]
+[e :U 52 ]
+[e $ ! || == -> . *U _buf 3 `ui -> 0 `ui >= -> _index `ui -> . *U _buf 3 `ui 54  ]
+{
+"124
+[; ;signal_buffer.c: 124:         ret = STATUS_ERR_OUT_OF_BOUNDS;
+[e = _ret . `E209 2 ]
+"125
+[; ;signal_buffer.c: 125:     } else {
+}
+[e $U 55  ]
+[e :U 54 ]
+{
+"126
+[; ;signal_buffer.c: 126:         switch (stage) {
+[e $U 57  ]
+{
+"127
+[; ;signal_buffer.c: 127:             case SIGNAL_STAGE_CLEAN:
+[e :U 58 ]
+"128
+[; ;signal_buffer.c: 128:                 if (!buf->imported_done) {
+[e $ ! ! != -> . *U _buf 4 `i -> 0 `i 59  ]
+{
+"129
+[; ;signal_buffer.c: 129:                     ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"130
+[; ;signal_buffer.c: 130:                 } else {
+}
+[e $U 60  ]
+[e :U 59 ]
+{
+"131
+[; ;signal_buffer.c: 131:                     *out_sample = buf->input_data[index];
+[e = *U _out_sample *U + &U . *U _buf 0 * -> _index `ux -> -> # *U &U . *U _buf 0 `ui `ux ]
+"132
+[; ;signal_buffer.c: 132:                 }
+}
+[e :U 60 ]
+"133
+[; ;signal_buffer.c: 133:                 break;
+[e $U 56  ]
+"134
+[; ;signal_buffer.c: 134:             case SIGNAL_STAGE_NOISY:
+[e :U 61 ]
+"135
+[; ;signal_buffer.c: 135:                 if (!buf->has_noisy) {
+[e $ ! ! != -> . *U _buf 5 `i -> 0 `i 62  ]
+{
+"136
+[; ;signal_buffer.c: 136:                     ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"137
+[; ;signal_buffer.c: 137:                 } else {
+}
+[e $U 63  ]
+[e :U 62 ]
+{
+"138
+[; ;signal_buffer.c: 138:                     *out_sample = buf->noisy[index];
+[e = *U _out_sample *U + &U . *U _buf 1 * -> _index `ux -> -> # *U &U . *U _buf 1 `ui `ux ]
+"139
+[; ;signal_buffer.c: 139:                 }
+}
+[e :U 63 ]
+"140
+[; ;signal_buffer.c: 140:                 break;
+[e $U 56  ]
+"141
+[; ;signal_buffer.c: 141:             case SIGNAL_STAGE_FILTERED:
+[e :U 64 ]
+"142
+[; ;signal_buffer.c: 142:                 if (!buf->has_filtered) {
+[e $ ! ! != -> . *U _buf 6 `i -> 0 `i 65  ]
+{
+"143
+[; ;signal_buffer.c: 143:                     ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"144
+[; ;signal_buffer.c: 144:                 } else {
+}
+[e $U 66  ]
+[e :U 65 ]
+{
+"145
+[; ;signal_buffer.c: 145:                     *out_sample = buf->filtered[index];
+[e = *U _out_sample *U + &U . *U _buf 2 * -> _index `ux -> -> # *U &U . *U _buf 2 `ui `ux ]
+"146
+[; ;signal_buffer.c: 146:                 }
+}
+[e :U 66 ]
+"147
+[; ;signal_buffer.c: 147:                 break;
+[e $U 56  ]
+"148
+[; ;signal_buffer.c: 148:             default:
+[e :U 67 ]
+"149
+[; ;signal_buffer.c: 149:                 ret = STATUS_ERR_INVALID_ARG;
+[e = _ret . `E209 5 ]
+"150
+[; ;signal_buffer.c: 150:                 break;
+[e $U 56  ]
+"151
+[; ;signal_buffer.c: 151:         }
+}
+[e $U 56  ]
+[e :U 57 ]
+[e [\ -> _stage `ui , $ -> . `E217 0 `ui 58
+ , $ -> . `E217 1 `ui 61
+ , $ -> . `E217 2 `ui 64
+ 67 ]
+[e :U 56 ]
+"152
+[; ;signal_buffer.c: 152:     }
+}
+[e :U 55 ]
+[e :U 53 ]
+[e :U 51 ]
+"153
+[; ;signal_buffer.c: 153:     return ret;
+[e ) _ret ]
+[e $UE 49  ]
+"154
+[; ;signal_buffer.c: 154: }
+[e :UE 49 ]
+}
+"156
+[; ;signal_buffer.c: 156: status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample){
 [v _sigbuf_append_data `(E209 ~T0 @X0 1 ef2`C*S2`s ]
 {
 [e :U _sigbuf_append_data ]
-[v F301 `*S2 ~T0 @X0 1 t ]
+[v F319 `*S2 ~T0 @X0 1 t ]
 [v _buf `C*S2 ~T0 @X0 1 r1 ]
 [v _sample `s ~T0 @X0 1 r2 ]
 [f ]
-"76
-[; ;signal_buffer.c: 76:     status_t ret = STATUS_OK;
+"157
+[; ;signal_buffer.c: 157:     status_t ret = STATUS_OK;
 [v _ret `E209 ~T0 @X0 1 a ]
 [e = _ret . `E209 0 ]
-"77
-[; ;signal_buffer.c: 77:     if(buf == ((void*)0)){
-[e $ ! == _buf -> -> -> 0 `i `*v `*S2 30  ]
+"158
+[; ;signal_buffer.c: 158:     if(buf == ((void*)0)){
+[e $ ! == _buf -> -> -> 0 `i `*v `*S2 69  ]
 {
-"78
-[; ;signal_buffer.c: 78:         ret = STATUS_ERR_NULL_PTR;
+"159
+[; ;signal_buffer.c: 159:         ret = STATUS_ERR_NULL_PTR;
 [e = _ret . `E209 1 ]
-"79
-[; ;signal_buffer.c: 79:     }else if(buf->count>=(128U)){
+"160
+[; ;signal_buffer.c: 160:     }else if(buf->count>=(256U)){
 }
-[e $U 31  ]
-[e :U 30 ]
-[e $ ! >= -> . *U _buf 1 `ui -> 128 `ui 32  ]
+[e $U 70  ]
+[e :U 69 ]
+[e $ ! >= -> . *U _buf 3 `ui -> 256 `ui 71  ]
 {
-"80
-[; ;signal_buffer.c: 80:         ret = STATUS_ERR_OVERFLOW;
+"161
+[; ;signal_buffer.c: 161:         ret = STATUS_ERR_OVERFLOW;
 [e = _ret . `E209 3 ]
-"81
-[; ;signal_buffer.c: 81:     }else{
+"162
+[; ;signal_buffer.c: 162:     }else{
 }
-[e $U 33  ]
-[e :U 32 ]
+[e $U 72  ]
+[e :U 71 ]
 {
-"82
-[; ;signal_buffer.c: 82:         buf->input_data[buf->count] = sample;
-[e = *U + &U . *U _buf 0 * -> . *U _buf 1 `ux -> -> # *U &U . *U _buf 0 `ui `ux _sample ]
-"83
-[; ;signal_buffer.c: 83:         buf->count = (sample_idx_t)(buf->count+1U);
-[e = . *U _buf 1 -> + -> . *U _buf 1 `ui -> 1 `ui `us ]
-"84
-[; ;signal_buffer.c: 84:         buf->imported_done = 0;
-[e = . *U _buf 2 -> -> 0 `i `a ]
-"85
-[; ;signal_buffer.c: 85:     }
+"163
+[; ;signal_buffer.c: 163:         buf->input_data[buf->count] = sample;
+[e = *U + &U . *U _buf 0 * -> . *U _buf 3 `ux -> -> # *U &U . *U _buf 0 `ui `ux _sample ]
+"164
+[; ;signal_buffer.c: 164:         buf->count = (sample_idx_t)(buf->count+1U);
+[e = . *U _buf 3 -> + -> . *U _buf 3 `ui -> 1 `ui `us ]
+"165
+[; ;signal_buffer.c: 165:         buf->imported_done = 0;
+[e = . *U _buf 4 -> -> 0 `i `a ]
+"166
+[; ;signal_buffer.c: 166:         buf->has_noisy = 0;
+[e = . *U _buf 5 -> -> 0 `i `a ]
+"167
+[; ;signal_buffer.c: 167:         buf->has_filtered = 0;
+[e = . *U _buf 6 -> -> 0 `i `a ]
+"168
+[; ;signal_buffer.c: 168:     }
 }
-[e :U 33 ]
-[e :U 31 ]
-"86
-[; ;signal_buffer.c: 86:     return ret;
+[e :U 72 ]
+[e :U 70 ]
+"169
+[; ;signal_buffer.c: 169:     return ret;
 [e ) _ret ]
-[e $UE 29  ]
-"87
-[; ;signal_buffer.c: 87: }
-[e :UE 29 ]
+[e $UE 68  ]
+"170
+[; ;signal_buffer.c: 170: }
+[e :UE 68 ]
 }

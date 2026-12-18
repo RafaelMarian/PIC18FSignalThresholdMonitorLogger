@@ -274,21 +274,28 @@ status_t btn_update(btn_debounce_ctx_t * const ctx, uint16_t elapsed_ms, btn_eve
 
 
 
+typedef enum {
+    SIGNAL_STAGE_CLEAN = 0U,
+    SIGNAL_STAGE_NOISY,
+    SIGNAL_STAGE_FILTERED
+} signal_stage_t;
 
 typedef struct {
-    sample_t input_data[(128U)];
+    sample_t input_data[(256U)];
+    sample_t noisy[(256U)];
+    sample_t filtered[(256U)];
     sample_idx_t count;
     _Bool imported_done;
+    _Bool has_noisy;
+    _Bool has_filtered;
 } signal_buffer_t;
 
 status_t sigbuf_init(signal_buffer_t * const buf);
 status_t sigbuf_reset(signal_buffer_t * const buf);
-
-
 status_t sigbuf_count(const signal_buffer_t * const buf, sample_idx_t * const out_count);
-status_t sigbuf_get_sample(const signal_buffer_t * const buf, sample_idx_t index, sample_t * const out_sample);
-status_t sigbuf_set_sample(signal_buffer_t * const buf, sample_idx_t index, sample_t value);
-status_t sigbuf_finalize_stage(signal_buffer_t * const buf);
+status_t sigbuf_get_sample(const signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t * const out_sample);
+status_t sigbuf_set_sample(signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t value);
+status_t sigbuf_finalize_stage(signal_buffer_t * const buf,signal_stage_t stage);
 status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample);
 # 8 "./app_sm.h" 2
 # 1 "./signal_process.h" 1
@@ -302,7 +309,7 @@ status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample);
 typedef struct {
     _Bool threshold_applied;
     threshold_t prag;
-    sample_t exported_result[(128U)];
+    sample_t exported_result[(256U)];
 } data_ctx_t;
 
 status_t threshold_init(data_ctx_t * const ctx);
@@ -344,14 +351,67 @@ status_t uart_parse_line(const char * const line, uart_line_kind_t*const out_kin
 status_t uart_export_csv(const signal_buffer_t*const buf, const data_ctx_t*const proc_ctx, uart_write_str_fn_t write_fn);
 status_t uart_rx_reset_line(uart_line_rx_ctx_t*const ctx);
 # 10 "./app_sm.h" 2
+# 1 "./noise_gen.h" 1
+
+
+
+
+
+
+typedef enum {
+    NOISE_LEVEL_OFF = 0U,
+    NOISE_LEVEL_LOW,
+    NOISE_LEVEL_MED,
+    NOISE_LEVEL_HIGH,
+    NOISE_LEVEL_COUNT
+} noise_level_t;
+
+typedef struct{
+    uint16_t lfsr_state;
+    noise_level_t level;
+}noise_ctx_t;
+
+status_t noise_init(noise_ctx_t*const ctx, uint16_t seed,noise_level_t initial_level);
+status_t noise_cycle_level(noise_ctx_t*const ctx);
+status_t noise_set_level(noise_ctx_t*const ctx, noise_level_t level);
+status_t noise_get_level(const noise_ctx_t*const ctx,noise_level_t*const out_level);
+status_t noise_apply_to_buffer(noise_ctx_t*const ctx, signal_buffer_t*const buf);
+# 11 "./app_sm.h" 2
+# 1 "./signal_filter.h" 1
+
+
+
+
+
+
+typedef enum {
+    FILTER_TYPE_MOVING_AVG = 0U,
+    FILTER_TYPE_EMA,
+    FILTER_TYPE_MEDIAN_3,
+    FILTER_TYPE_COUNT
+} filter_type_t;
+
+typedef struct{
+    filter_type_t type;
+    sample_t ema_state;
+    _Bool ema_initialized;
+}filter_ctx_t;
+
+status_t filter_init(filter_ctx_t *const ctx, filter_type_t initial_type);
+status_t filter_cycle_type(filter_ctx_t*const ctx);
+status_t filter_set_type(filter_ctx_t*const ctx, filter_type_t type);
+status_t filter_get_type(const filter_ctx_t*const ctx, filter_type_t*out_type);
+status_t filter_apply_to_buffer(filter_ctx_t*const ctx, signal_buffer_t*const buf);
+# 12 "./app_sm.h" 2
 
 typedef threshold_t (*pot_read_fn_t)(void);
-
 
 typedef enum {
     FSM_STATE_IDLE = 0U,
     FSM_STATE_LOAD_SIGNAL,
     FSM_STATE_SET_PRAG,
+    FSM_STATE_ADD_NOISE,
+    FSM_STATE_FILTER_SIGNAL,
     FSM_STATE_RETRY_CHOICE,
     FSM_STATE_EXPORT_CSV,
     FSM_STATE_FAULT
@@ -376,21 +436,16 @@ typedef struct {
     _Bool export_requested;
     data_ctx_t* exported_data;
     pot_read_fn_t read_threshold;
+    noise_ctx_t * noise;
+    filter_ctx_t* filtered;
 } signal_fsm_ctx_t;
 
-status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t*const proc_ctx,pot_read_fn_t pot_fn );
+status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t*const proc_ctx,pot_read_fn_t pot_fn, noise_ctx_t*const noise, filter_ctx_t *const filter );
 status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event);
 status_t fsm_get_state(const signal_fsm_ctx_t * const ctx, fsm_state_t * const out_state);
 status_t fsm_consume_export_request(signal_fsm_ctx_t * const ctx, _Bool*const out_requested);
 # 2 "main.c" 2
-
-
-
-
-
-
-
-
+# 11 "main.c"
 # 1 "C:\\Program Files\\Microchip\\xc8\\v3.10\\pic\\include/xc.h" 1 3
 # 18 "C:\\Program Files\\Microchip\\xc8\\v3.10\\pic\\include/xc.h" 3
 extern const char __xc8_OPTIM_SPEED;
@@ -22389,8 +22444,8 @@ __attribute__((__unsupported__("The READTIMER" "0" "() macro is not available wi
 unsigned char __t1rd16on(void);
 unsigned char __t3rd16on(void);
 # 34 "C:\\Program Files\\Microchip\\xc8\\v3.10\\pic\\include/xc.h" 2 3
-# 11 "main.c" 2
-# 21 "main.c"
+# 12 "main.c" 2
+# 22 "main.c"
 static volatile _Bool g_tick_10ms = 0;
 static volatile uint8_t g_rx_ring[(128U)];
 static volatile uint8_t g_rx_head = 0U;
@@ -22633,7 +22688,7 @@ static void process_uart_line(signal_fsm_ctx_t * const fsm_ctx, uart_line_rx_ctx
                             if (app_st != STATUS_OK) {
                                 (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
                             } else {
-                                hal_uart_write_str("OK_SAMPLE\r\n");
+                                hal_uart_write_str("+\r\n");
                             }
                         }
                         break;
@@ -22658,8 +22713,56 @@ static void process_uart_line(signal_fsm_ctx_t * const fsm_ctx, uart_line_rx_ctx
         }
     }
 }
+static void log_noise_level(const noise_ctx_t * const noise_ctx) {
+    noise_level_t lvl = NOISE_LEVEL_OFF;
+    if (noise_get_level(noise_ctx, &lvl) == STATUS_OK) {
+        hal_uart_write_str("NOISE=");
+        switch (lvl) {
+            case NOISE_LEVEL_OFF:
+                hal_uart_write_str("OFF\r\n");
+                break;
+            case NOISE_LEVEL_LOW:
+                hal_uart_write_str("LOW\r\n");
+                break;
+            case NOISE_LEVEL_MED:
+                hal_uart_write_str("MEDIUM\r\n");
+                break;
+            case NOISE_LEVEL_HIGH:
+                hal_uart_write_str("HIGH\r\n");
+                break;
+            default:
+                hal_uart_write_str("UNKNOWN\r\n");
+                break;
+        }
+    }
+}
 
-static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx, fsm_state_t * const last_state) {
+static void log_filter_type(const filter_ctx_t * const filter_ctx) {
+    filter_type_t ftype = FILTER_TYPE_MOVING_AVG;
+    if (filter_get_type(filter_ctx, &ftype) == STATUS_OK) {
+        hal_uart_write_str("FILTER=");
+        switch (ftype) {
+            case FILTER_TYPE_MOVING_AVG:
+                hal_uart_write_str("MOVING_AVG\r\n");
+                break;
+            case FILTER_TYPE_EMA:
+                hal_uart_write_str("EMA\r\n");
+                break;
+            case FILTER_TYPE_MEDIAN_3:
+                hal_uart_write_str("MEDIAN_3\r\n");
+                break;
+            default:
+                hal_uart_write_str("UNKNOWN\r\n");
+                break;
+        }
+    }
+}
+
+
+static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx,
+        fsm_state_t * const last_state,
+        const noise_ctx_t * const noise_ctx,
+        const filter_ctx_t * const filter_ctx) {
     fsm_state_t current_state;
     if (fsm_get_state(fsm_ctx, &current_state) == STATUS_OK) {
         if (current_state != *last_state) {
@@ -22673,6 +22776,14 @@ static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx, fsm_sta
                     break;
                 case FSM_STATE_SET_PRAG:
                     hal_uart_write_str("\r\n[STATE] SET_PRAG (S1= Set the  threshold via potentiometer, S2 = Continue)\r\n");
+                    break;
+                case FSM_STATE_ADD_NOISE:
+                    hal_uart_write_str("\r\n[STATE] ADD_NOISE (S1 =  change the noise level, S2 = Continue)\r\n");
+                    log_noise_level(noise_ctx);
+                    break;
+                case FSM_STATE_FILTER_SIGNAL:
+                    hal_uart_write_str("\r\n[STATE] ADD_FILTER (S1 = TO SELECT THE FILTER, S2 = Continue)\r\n");
+                    log_filter_type(filter_ctx);
                     break;
                 case FSM_STATE_RETRY_CHOICE:
                     hal_uart_write_str("\r\n[STATE] RETRY_CHOICE (S1 = RETRY, S2 = Export CSV)\r\n");
@@ -22762,6 +22873,7 @@ static void pot_live_monitor_tick(const signal_fsm_ctx_t * const fsm_ctx) {
     }
 }
 
+
 int main(void) {
     static signal_buffer_t sig_buf;
     static data_ctx_t proc_ctx;
@@ -22770,6 +22882,8 @@ int main(void) {
     static btn_debounce_ctx_t btn2_ctx;
     static signal_fsm_ctx_t fsm_ctx;
     static uart_line_rx_ctx_t rx_ctx;
+    static noise_ctx_t noise_ctx;
+    static filter_ctx_t filter_ctx;
 
 
     hal_init_peripherials();
@@ -22794,7 +22908,13 @@ int main(void) {
     if (uart_rx_init(&rx_ctx) != STATUS_OK) {
         init_ok = 0;
     }
-    if (fsm_init(&fsm_ctx, &sig_buf, &led_ctx, &proc_ctx, hal_read_pot_threshold) != STATUS_OK) {
+    if (noise_init(&noise_ctx, (0xACE1U), NOISE_LEVEL_OFF) != STATUS_OK) {
+        init_ok = 0;
+    }
+    if (filter_init(&filter_ctx, FILTER_TYPE_MOVING_AVG) != STATUS_OK) {
+        init_ok = 0;
+    }
+    if (fsm_init(&fsm_ctx, &sig_buf, &led_ctx, &proc_ctx, hal_read_pot_threshold, &noise_ctx, &filter_ctx) != STATUS_OK) {
         init_ok = 0;
     }
 
@@ -22827,8 +22947,14 @@ int main(void) {
                 if (evt1 == BTN_EVT_PRESSED) {
                     (void) fsm_handle_event(&fsm_ctx, FSM_EVT_BTN1_CYCLE);
                     fsm_state_t st_now;
-                    if ((fsm_get_state(&fsm_ctx, &st_now) == STATUS_OK) && (st_now == FSM_STATE_SET_PRAG)) {
-                        log_pot_threshold(hal_read_pot_threshold());
+                    if (fsm_get_state(&fsm_ctx, &st_now) == STATUS_OK) {
+                        if (st_now == FSM_STATE_SET_PRAG) {
+                            log_pot_threshold(hal_read_pot_threshold());
+                        } else if (st_now == FSM_STATE_ADD_NOISE) {
+                            log_noise_level(&noise_ctx);
+                        } else if (st_now == FSM_STATE_FILTER_SIGNAL) {
+                            log_filter_type(&filter_ctx);
+                        }
                     }
                 }
             }
@@ -22843,13 +22969,13 @@ int main(void) {
 
         _Bool export_now = 0;
         if ((fsm_consume_export_request(&fsm_ctx, &export_now) == STATUS_OK) && export_now) {
-            if (uart_export_csv(&sig_buf,&proc_ctx, hal_uart_write_str) == STATUS_OK) {
+            if (uart_export_csv(&sig_buf, &proc_ctx, hal_uart_write_str) == STATUS_OK) {
                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_EXPORT_DONE);
             } else {
                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_UART_ERROR);
             }
         }
-        log_fsm_state_change(&fsm_ctx, &prev_state);
+        log_fsm_state_change(&fsm_ctx, &prev_state, &noise_ctx, &filter_ctx);
     }
     return 0;
 }

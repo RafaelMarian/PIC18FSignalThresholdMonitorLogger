@@ -6,4 +6,6 @@ type.h  \
 button.h  \
 signal_buffer.h  \
 signal_process.h  \
-uart.h 
+uart.h  \
+noise_gen.h  \
+signal_filter.h 

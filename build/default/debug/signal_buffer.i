@@ -223,24 +223,46 @@ typedef enum {
     STATUS_ERR_INVALID_ARG
 } status_t;
 # 6 "./signal_buffer.h" 2
+typedef enum {
+    SIGNAL_STAGE_CLEAN = 0U,
+    SIGNAL_STAGE_NOISY,
+    SIGNAL_STAGE_FILTERED
+} signal_stage_t;
 
 typedef struct {
-    sample_t input_data[(128U)];
+    sample_t input_data[(256U)];
+    sample_t noisy[(256U)];
+    sample_t filtered[(256U)];
     sample_idx_t count;
     _Bool imported_done;
+    _Bool has_noisy;
+    _Bool has_filtered;
 } signal_buffer_t;
 
 status_t sigbuf_init(signal_buffer_t * const buf);
 status_t sigbuf_reset(signal_buffer_t * const buf);
-
-
 status_t sigbuf_count(const signal_buffer_t * const buf, sample_idx_t * const out_count);
-status_t sigbuf_get_sample(const signal_buffer_t * const buf, sample_idx_t index, sample_t * const out_sample);
-status_t sigbuf_set_sample(signal_buffer_t * const buf, sample_idx_t index, sample_t value);
-status_t sigbuf_finalize_stage(signal_buffer_t * const buf);
+status_t sigbuf_get_sample(const signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t * const out_sample);
+status_t sigbuf_set_sample(signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t value);
+status_t sigbuf_finalize_stage(signal_buffer_t * const buf,signal_stage_t stage);
 status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample);
 # 3 "signal_buffer.c" 2
 
+
+static _Bool is_valid_stage(signal_stage_t stage) {
+    _Bool valid = 0;
+    switch (stage) {
+        case SIGNAL_STAGE_CLEAN:
+        case SIGNAL_STAGE_NOISY:
+        case SIGNAL_STAGE_FILTERED:
+            valid = 1;
+            break;
+        default:
+            valid = 0;
+            break;
+    }
+    return valid;
+}
 
 status_t sigbuf_init(signal_buffer_t * const buf) {
     status_t ret = STATUS_OK;
@@ -250,6 +272,8 @@ status_t sigbuf_init(signal_buffer_t * const buf) {
         (void) memset(buf, 0, sizeof (*buf));
         buf->count = 0U;
         buf->imported_done = 0;
+        buf->has_noisy = 0;
+        buf->has_filtered = 0;
     }
     return ret;
 }
@@ -268,45 +292,109 @@ status_t sigbuf_count(const signal_buffer_t * const buf, sample_idx_t * const ou
     return ret;
 }
 
-status_t sigbuf_finalize_stage(signal_buffer_t * const buf) {
+status_t sigbuf_finalize_stage(signal_buffer_t * const buf, signal_stage_t stage) {
     status_t ret = STATUS_OK;
     if (buf == ((void*)0)) {
         ret = STATUS_ERR_NULL_PTR;
     } else if (buf->count == 0U) {
         ret = STATUS_ERR_INVALID_STATE;
     } else {
-        buf->imported_done = 1;
-    }
-    return ret;
-}
-
-status_t sigbuf_set_sample(signal_buffer_t * const buf, sample_idx_t index, sample_t value) {
-    status_t ret = STATUS_OK;
-    if (buf == ((void*)0)) {
-        ret = STATUS_ERR_NULL_PTR;
-    } else if ((buf->count == 0U) || (index >= buf->count)) {
-        ret = STATUS_ERR_OUT_OF_BOUNDS;
-    } else {
-        if (!buf->imported_done) {
-            ret = STATUS_ERR_INVALID_STATE;
-        } else {
-            buf->input_data[index] = value;
+        switch (stage) {
+             case SIGNAL_STAGE_CLEAN:
+                buf->imported_done = 1;
+                buf->has_noisy = 0;
+                buf->has_filtered = 0;
+                break;
+            case SIGNAL_STAGE_NOISY:
+                if (!buf->imported_done) {
+                    ret = STATUS_ERR_INVALID_STATE;
+                } else {
+                    buf->has_noisy = 1;
+                }
+                break;
+            case SIGNAL_STAGE_FILTERED:
+                if ((!buf->has_noisy) && (!buf->imported_done)) {
+                    ret = STATUS_ERR_INVALID_STATE;
+                } else {
+                    buf->has_filtered = 1;
+                }
+                break;
+            default:
+                ret = STATUS_ERR_INVALID_ARG;
+                break;
         }
     }
     return ret;
 }
 
-status_t sigbuf_get_sample(const signal_buffer_t * const buf, sample_idx_t index, sample_t * const out_sample) {
+status_t sigbuf_set_sample(signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t value) {
     status_t ret = STATUS_OK;
-    if ((buf == ((void*)0))||(out_sample == ((void*)0))) {
+    if (buf == ((void*)0)) {
         ret = STATUS_ERR_NULL_PTR;
+    }else if(!is_valid_stage(stage)){
+        ret = STATUS_ERR_INVALID_ARG;
     } else if ((buf->count == 0U) || (index >= buf->count)) {
         ret = STATUS_ERR_OUT_OF_BOUNDS;
     } else {
-        if (!buf->imported_done) {
-            ret = STATUS_ERR_INVALID_STATE;
-        } else {
-            *out_sample = buf->input_data[index];
+
+        switch (stage) {
+            case SIGNAL_STAGE_NOISY:
+                if (!buf->imported_done) {
+                    ret = STATUS_ERR_INVALID_STATE;
+                } else {
+                    buf->noisy[index] = value;
+                }
+                break;
+            case SIGNAL_STAGE_FILTERED:
+                if ((!buf->has_noisy) && (!buf->imported_done)) {
+                    ret = STATUS_ERR_INVALID_STATE;
+                } else {
+                    buf->filtered[index] = value;
+                }
+                break;
+            case SIGNAL_STAGE_CLEAN:
+            default:
+                ret = STATUS_ERR_INVALID_ARG;
+                break;
+        }
+    }
+    return ret;
+}
+
+status_t sigbuf_get_sample(const signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t * const out_sample) {
+    status_t ret = STATUS_OK;
+    if ((buf == ((void*)0))||(out_sample == ((void*)0))) {
+        ret = STATUS_ERR_NULL_PTR;
+    }else if(!is_valid_stage(stage)){
+        ret = STATUS_ERR_INVALID_ARG;
+    } else if ((buf->count == 0U) || (index >= buf->count)) {
+        ret = STATUS_ERR_OUT_OF_BOUNDS;
+    } else {
+        switch (stage) {
+            case SIGNAL_STAGE_CLEAN:
+                if (!buf->imported_done) {
+                    ret = STATUS_ERR_INVALID_STATE;
+                } else {
+                    *out_sample = buf->input_data[index];
+                }
+                break;
+            case SIGNAL_STAGE_NOISY:
+                if (!buf->has_noisy) {
+                    ret = STATUS_ERR_INVALID_STATE;
+                } else {
+                    *out_sample = buf->noisy[index];
+                }
+                break;
+            case SIGNAL_STAGE_FILTERED:
+                if (!buf->has_filtered) {
+                    ret = STATUS_ERR_INVALID_STATE;
+                } else {
+                    *out_sample = buf->filtered[index];
+                }
+                break;
+            default:
+                ret = STATUS_ERR_INVALID_ARG;
+                break;
         }
     }
     return ret;
@@ -316,12 +404,14 @@ status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample){
     status_t ret = STATUS_OK;
     if(buf == ((void*)0)){
         ret = STATUS_ERR_NULL_PTR;
-    }else if(buf->count>=(128U)){
+    }else if(buf->count>=(256U)){
         ret = STATUS_ERR_OVERFLOW;
     }else{
         buf->input_data[buf->count] = sample;
         buf->count = (sample_idx_t)(buf->count+1U);
         buf->imported_done = 0;
+        buf->has_noisy = 0;
+        buf->has_filtered = 0;
     }
     return ret;
 }

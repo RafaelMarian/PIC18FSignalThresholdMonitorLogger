@@ -182,7 +182,7 @@ status_t uart_export_csv(const signal_buffer_t * const buf, const data_ctx_t * c
             if (proc_ctx->threshold_applied) {
                 c_val = proc_ctx->exported_result[i];
             } else {
-                ret = sigbuf_get_sample(buf, i, &c_val);
+                ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &c_val);
                 if (ret != STATUS_OK) {
                     break;
                 }

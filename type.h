@@ -11,8 +11,8 @@
 
 
 
-#define SIGNAL_MAX_SAMPLE (128U)
-#define DEFAULT_PRAG (0U)
+#define SIGNAL_MAX_SAMPLE (256U)
+#define DEFAULT_PRAG ((threshold_t)0)
 
 typedef int16_t sample_t;
 typedef uint16_t sample_idx_t;

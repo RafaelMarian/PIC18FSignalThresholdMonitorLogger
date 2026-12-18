@@ -26,7 +26,7 @@ status_t threshold_apply_to_buffer(data_ctx_t * const ctx, signal_buffer_t * con
         ctx->threshold_applied = false;
         while (i < total_count) {
             sample_t out_value = 0;
-            ret = sigbuf_get_sample(buf, i, &out_value);
+            ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &out_value);
             if (ret == STATUS_OK) {
                 if (out_value < ctx->prag) {
                     ctx->exported_result[i] = out_value;
@@ -37,7 +37,7 @@ status_t threshold_apply_to_buffer(data_ctx_t * const ctx, signal_buffer_t * con
             i = (sample_idx_t) (i + 1U);
         }
         if (ret == STATUS_OK) {
-            ret = sigbuf_finalize_stage(buf);
+            ret = sigbuf_finalize_stage(buf,SIGNAL_STAGE_FILTERED);
             ctx->threshold_applied = true;
         }
     }

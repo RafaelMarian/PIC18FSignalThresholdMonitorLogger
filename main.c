@@ -5,6 +5,7 @@
 #include "signal_process.h"
 #include "type.h"
 #include "uart.h"
+#include "signal_filter.h"
 //BAUD RATE 9600 8N1
 #ifndef HOST_TEST
 #include <xc.h>
@@ -260,7 +261,7 @@ static void process_uart_line(signal_fsm_ctx_t * const fsm_ctx, uart_line_rx_ctx
                             if (app_st != STATUS_OK) {
                                 (void) fsm_handle_event(fsm_ctx, FSM_EVT_UART_ERROR);
                             } else {
-                                hal_uart_write_str("OK_SAMPLE\r\n");
+                                hal_uart_write_str("+\r\n");
                             }
                         }
                         break;
@@ -285,8 +286,56 @@ static void process_uart_line(signal_fsm_ctx_t * const fsm_ctx, uart_line_rx_ctx
         }
     }
 }
+static void log_noise_level(const noise_ctx_t * const noise_ctx) {
+    noise_level_t lvl = NOISE_LEVEL_OFF;
+    if (noise_get_level(noise_ctx, &lvl) == STATUS_OK) {
+        hal_uart_write_str("NOISE=");
+        switch (lvl) {
+            case NOISE_LEVEL_OFF:
+                hal_uart_write_str("OFF\r\n");
+                break;
+            case NOISE_LEVEL_LOW:
+                hal_uart_write_str("LOW\r\n");
+                break;
+            case NOISE_LEVEL_MED:
+                hal_uart_write_str("MEDIUM\r\n");
+                break;
+            case NOISE_LEVEL_HIGH:
+                hal_uart_write_str("HIGH\r\n");
+                break;
+            default:
+                hal_uart_write_str("UNKNOWN\r\n");
+                break;
+        }
+    }
+}
 
-static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx, fsm_state_t * const last_state) {
+static void log_filter_type(const filter_ctx_t * const filter_ctx) {
+    filter_type_t ftype = FILTER_TYPE_MOVING_AVG;
+    if (filter_get_type(filter_ctx, &ftype) == STATUS_OK) {
+        hal_uart_write_str("FILTER=");
+        switch (ftype) {
+            case FILTER_TYPE_MOVING_AVG:
+                hal_uart_write_str("MOVING_AVG\r\n");
+                break;
+            case FILTER_TYPE_EMA:
+                hal_uart_write_str("EMA\r\n");
+                break;
+            case FILTER_TYPE_MEDIAN_3:
+                hal_uart_write_str("MEDIAN_3\r\n");
+                break;
+            default:
+                hal_uart_write_str("UNKNOWN\r\n");
+                break;
+        }
+    }
+}
+
+
+static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx,
+        fsm_state_t * const last_state,
+        const noise_ctx_t * const noise_ctx,
+        const filter_ctx_t * const filter_ctx) {
     fsm_state_t current_state;
     if (fsm_get_state(fsm_ctx, &current_state) == STATUS_OK) {
         if (current_state != *last_state) {
@@ -300,6 +349,14 @@ static void log_fsm_state_change(const signal_fsm_ctx_t * const fsm_ctx, fsm_sta
                     break;
                 case FSM_STATE_SET_PRAG:
                     hal_uart_write_str("\r\n[STATE] SET_PRAG (S1= Set the  threshold via potentiometer, S2 = Continue)\r\n");
+                    break;
+                case FSM_STATE_ADD_NOISE:
+                    hal_uart_write_str("\r\n[STATE] ADD_NOISE (S1 =  change the noise level, S2 = Continue)\r\n");
+                    log_noise_level(noise_ctx);
+                    break;
+                case FSM_STATE_FILTER_SIGNAL:
+                    hal_uart_write_str("\r\n[STATE] ADD_FILTER (S1 = TO SELECT THE FILTER, S2 = Continue)\r\n");
+                    log_filter_type(filter_ctx);
                     break;
                 case FSM_STATE_RETRY_CHOICE:
                     hal_uart_write_str("\r\n[STATE] RETRY_CHOICE (S1 = RETRY, S2 = Export CSV)\r\n");
@@ -389,6 +446,7 @@ static void pot_live_monitor_tick(const signal_fsm_ctx_t * const fsm_ctx) {
     }
 }
 
+
 int main(void) {
     static signal_buffer_t sig_buf;
     static data_ctx_t proc_ctx;
@@ -397,6 +455,8 @@ int main(void) {
     static btn_debounce_ctx_t btn2_ctx;
     static signal_fsm_ctx_t fsm_ctx;
     static uart_line_rx_ctx_t rx_ctx;
+    static noise_ctx_t noise_ctx;
+    static filter_ctx_t filter_ctx;
     //static pot_read_fn_t pot_fn;
 
     hal_init_peripherials();
@@ -421,7 +481,13 @@ int main(void) {
     if (uart_rx_init(&rx_ctx) != STATUS_OK) {
         init_ok = false;
     }
-    if (fsm_init(&fsm_ctx, &sig_buf, &led_ctx, &proc_ctx, hal_read_pot_threshold) != STATUS_OK) {
+    if (noise_init(&noise_ctx, UART_DEFAULT_SEED, NOISE_LEVEL_OFF) != STATUS_OK) {
+        init_ok = false;
+    }
+    if (filter_init(&filter_ctx, FILTER_TYPE_MOVING_AVG) != STATUS_OK) {
+        init_ok = false;
+    }
+    if (fsm_init(&fsm_ctx, &sig_buf, &led_ctx, &proc_ctx, hal_read_pot_threshold, &noise_ctx, &filter_ctx) != STATUS_OK) {
         init_ok = false;
     }
 
@@ -454,8 +520,14 @@ int main(void) {
                 if (evt1 == BTN_EVT_PRESSED) {
                     (void) fsm_handle_event(&fsm_ctx, FSM_EVT_BTN1_CYCLE);
                     fsm_state_t st_now;
-                    if ((fsm_get_state(&fsm_ctx, &st_now) == STATUS_OK) && (st_now == FSM_STATE_SET_PRAG)) {
-                        log_pot_threshold(hal_read_pot_threshold());
+                    if (fsm_get_state(&fsm_ctx, &st_now) == STATUS_OK) {
+                        if (st_now == FSM_STATE_SET_PRAG) {
+                            log_pot_threshold(hal_read_pot_threshold());
+                        } else if (st_now == FSM_STATE_ADD_NOISE) {
+                            log_noise_level(&noise_ctx);
+                        } else if (st_now == FSM_STATE_FILTER_SIGNAL) {
+                            log_filter_type(&filter_ctx);
+                        }
                     }
                 }
             }
@@ -470,13 +542,13 @@ int main(void) {
 
         bool export_now = false;
         if ((fsm_consume_export_request(&fsm_ctx, &export_now) == STATUS_OK) && export_now) {
-            if (uart_export_csv(&sig_buf,&proc_ctx, hal_uart_write_str) == STATUS_OK) {
+            if (uart_export_csv(&sig_buf, &proc_ctx, hal_uart_write_str) == STATUS_OK) {
                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_EXPORT_DONE);
             } else {
                 (void) fsm_handle_event(&fsm_ctx, FSM_EVT_UART_ERROR);
             }
         }
-        log_fsm_state_change(&fsm_ctx, &prev_state);
+        log_fsm_state_change(&fsm_ctx, &prev_state, &noise_ctx, &filter_ctx);
     }
     return 0;
 }

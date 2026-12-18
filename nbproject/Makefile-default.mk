@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=signal_buffer.c signal_process.c led.c button.c uart.c app_sm.c main.c config_bits.c
+SOURCEFILES_QUOTED_IF_SPACED=signal_buffer.c signal_process.c led.c button.c uart.c app_sm.c main.c config_bits.c noise_gen.c signal_filter.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/signal_buffer.p1 ${OBJECTDIR}/signal_process.p1 ${OBJECTDIR}/led.p1 ${OBJECTDIR}/button.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/app_sm.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/config_bits.p1
-POSSIBLE_DEPFILES=${OBJECTDIR}/signal_buffer.p1.d ${OBJECTDIR}/signal_process.p1.d ${OBJECTDIR}/led.p1.d ${OBJECTDIR}/button.p1.d ${OBJECTDIR}/uart.p1.d ${OBJECTDIR}/app_sm.p1.d ${OBJECTDIR}/main.p1.d ${OBJECTDIR}/config_bits.p1.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/signal_buffer.p1 ${OBJECTDIR}/signal_process.p1 ${OBJECTDIR}/led.p1 ${OBJECTDIR}/button.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/app_sm.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/config_bits.p1 ${OBJECTDIR}/noise_gen.p1 ${OBJECTDIR}/signal_filter.p1
+POSSIBLE_DEPFILES=${OBJECTDIR}/signal_buffer.p1.d ${OBJECTDIR}/signal_process.p1.d ${OBJECTDIR}/led.p1.d ${OBJECTDIR}/button.p1.d ${OBJECTDIR}/uart.p1.d ${OBJECTDIR}/app_sm.p1.d ${OBJECTDIR}/main.p1.d ${OBJECTDIR}/config_bits.p1.d ${OBJECTDIR}/noise_gen.p1.d ${OBJECTDIR}/signal_filter.p1.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/signal_buffer.p1 ${OBJECTDIR}/signal_process.p1 ${OBJECTDIR}/led.p1 ${OBJECTDIR}/button.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/app_sm.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/config_bits.p1
+OBJECTFILES=${OBJECTDIR}/signal_buffer.p1 ${OBJECTDIR}/signal_process.p1 ${OBJECTDIR}/led.p1 ${OBJECTDIR}/button.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/app_sm.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/config_bits.p1 ${OBJECTDIR}/noise_gen.p1 ${OBJECTDIR}/signal_filter.p1
 
 # Source Files
-SOURCEFILES=signal_buffer.c signal_process.c led.c button.c uart.c app_sm.c main.c config_bits.c
+SOURCEFILES=signal_buffer.c signal_process.c led.c button.c uart.c app_sm.c main.c config_bits.c noise_gen.c signal_filter.c
 
 
 
@@ -152,6 +152,22 @@ ${OBJECTDIR}/config_bits.p1: config_bits.c  nbproject/Makefile-${CND_CONF}.mk
 	@-${MV} ${OBJECTDIR}/config_bits.d ${OBJECTDIR}/config_bits.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/config_bits.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
+${OBJECTDIR}/noise_gen.p1: noise_gen.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/noise_gen.p1.d 
+	@${RM} ${OBJECTDIR}/noise_gen.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/noise_gen.p1 noise_gen.c 
+	@-${MV} ${OBJECTDIR}/noise_gen.d ${OBJECTDIR}/noise_gen.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/noise_gen.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/signal_filter.p1: signal_filter.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/signal_filter.p1.d 
+	@${RM} ${OBJECTDIR}/signal_filter.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/signal_filter.p1 signal_filter.c 
+	@-${MV} ${OBJECTDIR}/signal_filter.d ${OBJECTDIR}/signal_filter.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/signal_filter.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
 else
 ${OBJECTDIR}/signal_buffer.p1: signal_buffer.c  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
@@ -216,6 +232,22 @@ ${OBJECTDIR}/config_bits.p1: config_bits.c  nbproject/Makefile-${CND_CONF}.mk
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/config_bits.p1 config_bits.c 
 	@-${MV} ${OBJECTDIR}/config_bits.d ${OBJECTDIR}/config_bits.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/config_bits.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/noise_gen.p1: noise_gen.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/noise_gen.p1.d 
+	@${RM} ${OBJECTDIR}/noise_gen.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/noise_gen.p1 noise_gen.c 
+	@-${MV} ${OBJECTDIR}/noise_gen.d ${OBJECTDIR}/noise_gen.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/noise_gen.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/signal_filter.p1: signal_filter.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/signal_filter.p1.d 
+	@${RM} ${OBJECTDIR}/signal_filter.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/signal_filter.p1 signal_filter.c 
+	@-${MV} ${OBJECTDIR}/signal_filter.d ${OBJECTDIR}/signal_filter.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/signal_filter.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
 endif
 

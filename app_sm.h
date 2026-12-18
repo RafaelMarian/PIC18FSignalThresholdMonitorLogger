@@ -7,14 +7,17 @@
 #include "signal_buffer.h"
 #include "signal_process.h"
 #include "uart.h"
+#include "noise_gen.h"
+#include "signal_filter.h"
 
 typedef threshold_t (*pot_read_fn_t)(void);
-
 
 typedef enum {
     FSM_STATE_IDLE = 0U,
     FSM_STATE_LOAD_SIGNAL,
     FSM_STATE_SET_PRAG,
+    FSM_STATE_ADD_NOISE,
+    FSM_STATE_FILTER_SIGNAL,
     FSM_STATE_RETRY_CHOICE,
     FSM_STATE_EXPORT_CSV,
     FSM_STATE_FAULT
@@ -39,9 +42,11 @@ typedef struct {
     bool export_requested;
     data_ctx_t* exported_data;
     pot_read_fn_t read_threshold;
+    noise_ctx_t * noise;
+    filter_ctx_t* filtered; 
 } signal_fsm_ctx_t;
 
-status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t*const proc_ctx,pot_read_fn_t pot_fn );
+status_t fsm_init(signal_fsm_ctx_t * const ctx, signal_buffer_t * const buf, led_ctx_t * const led, data_ctx_t*const proc_ctx,pot_read_fn_t pot_fn, noise_ctx_t*const noise, filter_ctx_t *const filter );
 status_t fsm_handle_event(signal_fsm_ctx_t * const ctx, fsm_event_t event);
 status_t fsm_get_state(const signal_fsm_ctx_t * const ctx, fsm_state_t * const out_state);
 status_t fsm_consume_export_request(signal_fsm_ctx_t * const ctx, bool*const out_requested);

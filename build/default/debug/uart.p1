@@ -1,17 +1,17 @@
 Version 4.0 HI-TECH Software Intermediate Code
-[v F347 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F349 `*Cuc ~T0 @X0 1 t ]
-[v F351 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F355 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F358 `*uc ~T0 @X0 1 t ]
-[v F368 `*uc ~T0 @X0 1 t ]
-[v F376 `*Cuc ~T0 @X0 1 t ]
-[v F377 `*s ~T0 @X0 1 t ]
+[v F359 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F361 `*Cuc ~T0 @X0 1 t ]
+[v F363 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F367 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F370 `*uc ~T0 @X0 1 t ]
+[v F380 `*uc ~T0 @X0 1 t ]
+[v F388 `*Cuc ~T0 @X0 1 t ]
+[v F389 `*s ~T0 @X0 1 t ]
 "20 ./uart.h
 [; ;./uart.h: 20: typedef struct{
 [s S4 `uc -> 24 `i `uc 1 `a 1 ]
 [n S4 . line_buf len overflow_flag ]
-[v F390 `*S4 ~T0 @X0 1 t ]
+[v F402 `*S4 ~T0 @X0 1 t ]
 "101 uart.c
 [; ;uart.c: 101: status_t uart_rx_init(uart_line_rx_ctx_t * const ctx) {
 [c E209 0 1 2 3 4 5 .. ]
@@ -19,49 +19,53 @@ Version 4.0 HI-TECH Software Intermediate Code
 "29 C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h
 [; ;C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h: 29: void *memset (void *, int, size_t);
 [v _memset `(*v ~T0 @X0 0 ef3`*v`i`ui ]
-[v F395 `*S4 ~T0 @X0 1 t ]
-[v F396 `*a ~T0 @X0 1 t ]
-[v F404 `*Cuc ~T0 @X0 1 t ]
+[v F407 `*S4 ~T0 @X0 1 t ]
+[v F408 `*a ~T0 @X0 1 t ]
+[v F416 `*Cuc ~T0 @X0 1 t ]
 "143 uart.c
 [; ;uart.c: 143: status_t uart_parse_line(const char * const line, uart_line_kind_t * const out_kind, sample_t * const out_sample) {
-[c E295 0 1 2 3 4 5 .. ]
-[n E295 . UART_LINE_EMPTY UART_LINE_SAMPLE UART_LINE_END_STREAM UART_LINE_SIM_ERROR UART_LINE_CLEAR_FAULT UART_LINE_INVALID  ]
-[v F405 `*E295 ~T0 @X0 1 t ]
-[v F406 `*s ~T0 @X0 1 t ]
+[c E307 0 1 2 3 4 5 .. ]
+[n E307 . UART_LINE_EMPTY UART_LINE_SAMPLE UART_LINE_END_STREAM UART_LINE_SIM_ERROR UART_LINE_CLEAR_FAULT UART_LINE_INVALID  ]
+[v F417 `*E307 ~T0 @X0 1 t ]
+[v F418 `*s ~T0 @X0 1 t ]
 "39 C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h
 [; ;C:\Program Files\Microchip\xc8\v3.10\pic\include\c99/string.h: 39: int strcmp (const char *, const char *);
 [v _strcmp `(i ~T0 @X0 0 ef2`*Cuc`*Cuc ]
-"7 ./signal_buffer.h
-[; ;./signal_buffer.h: 7: typedef struct {
-[s S2 `s -> 128 `i `us 1 `a 1 ]
-[n S2 . input_data count imported_done ]
-[v F416 `*CS2 ~T0 @X0 1 t ]
+"12 ./signal_buffer.h
+[; ;./signal_buffer.h: 12: typedef struct {
+[s S2 `s -> 256 `i `s -> 256 `i `s -> 256 `i `us 1 `a 1 `a 1 `a 1 ]
+[n S2 . input_data noisy filtered count imported_done has_noisy has_filtered ]
+[v F428 `*CS2 ~T0 @X0 1 t ]
 "8 ./signal_process.h
 [; ;./signal_process.h: 8: typedef struct {
-[s S3 `a 1 `s 1 `s -> 128 `i ]
+[s S3 `a 1 `s 1 `s -> 256 `i ]
 [n S3 . threshold_applied prag exported_result ]
-[v F417 `*CS3 ~T0 @X0 1 t ]
-[v F418 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F425 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F428 `(v ~T0 @X0 0 tf1`*Cuc ]
-[v F238 `*CS2 ~T0 @X0 1 t ]
-[v F239 `*s ~T0 @X0 1 t ]
-"18 ./signal_buffer.h
-[; ;./signal_buffer.h: 18: status_t sigbuf_get_sample(const signal_buffer_t * const buf, sample_idx_t index, sample_t * const out_sample);
-[v _sigbuf_get_sample `(E209 ~T0 @X0 0 ef3`C*CS2`us`C*s ]
-[v F434 `*S4 ~T0 @X0 1 t ]
+[v F429 `*CS3 ~T0 @X0 1 t ]
+[v F430 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F437 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F440 `(v ~T0 @X0 0 tf1`*Cuc ]
+[v F247 `*CS2 ~T0 @X0 1 t ]
+"185 uart.c
+[; ;uart.c: 185:                 ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &c_val);
+[c E217 0 1 2 .. ]
+[n E217 . SIGNAL_STAGE_CLEAN SIGNAL_STAGE_NOISY SIGNAL_STAGE_FILTERED  ]
+[v F248 `*s ~T0 @X0 1 t ]
+"25 ./signal_buffer.h
+[; ;./signal_buffer.h: 25: status_t sigbuf_get_sample(const signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t * const out_sample);
+[v _sigbuf_get_sample `(E209 ~T0 @X0 0 ef4`C*CS2`E217`us`C*s ]
+[v F446 `*S4 ~T0 @X0 1 t ]
 "4 uart.c
 [; ;uart.c: 4: static void emit_str(uart_write_str_fn_t write_fn, const char * const s) {
-[v _emit_str `(v ~T0 @X0 1 sf2`*F347`C*Cuc ]
+[v _emit_str `(v ~T0 @X0 1 sf2`*F359`C*Cuc ]
 {
 [e :U _emit_str ]
-[v _write_fn `*F351 ~T0 @X0 1 r1 ]
-[v F354 `*Cuc ~T0 @X0 1 t ]
+[v _write_fn `*F363 ~T0 @X0 1 r1 ]
+[v F366 `*Cuc ~T0 @X0 1 t ]
 [v _s `C*Cuc ~T0 @X0 1 r2 ]
 [f ]
 "5
 [; ;uart.c: 5:     if ((write_fn != ((void*)0))&&(s != ((void*)0))) {
-[e $ ! && != _write_fn -> -> -> 0 `i `*v `*F355 != _s -> -> -> 0 `i `*v `*Cuc 6  ]
+[e $ ! && != _write_fn -> -> -> 0 `i `*v `*F367 != _s -> -> -> 0 `i `*v `*Cuc 6  ]
 {
 "6
 [; ;uart.c: 6:         write_fn(s);
@@ -80,7 +84,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 [e :U _u16_to_dec ]
 [v _val `us ~T0 @X0 1 r1 ]
-[v F361 `*uc ~T0 @X0 1 t ]
+[v F373 `*uc ~T0 @X0 1 t ]
 [v _out_buf `C*uc ~T0 @X0 1 r2 ]
 [v _buf_size `uc ~T0 @X0 1 r3 ]
 [f ]
@@ -184,7 +188,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 [e :U _i16_to_dec ]
 [v _val `s ~T0 @X0 1 r1 ]
-[v F371 `*uc ~T0 @X0 1 t ]
+[v F383 `*uc ~T0 @X0 1 t ]
 [v _out_buf `C*uc ~T0 @X0 1 r2 ]
 [v _buf_size `us ~T0 @X0 1 r3 ]
 [f ]
@@ -276,9 +280,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _parse_int16_strict `(a ~T0 @X0 1 sf2`C*Cuc`C*s ]
 {
 [e :U _parse_int16_strict ]
-[v F379 `*Cuc ~T0 @X0 1 t ]
+[v F391 `*Cuc ~T0 @X0 1 t ]
 [v _s `C*Cuc ~T0 @X0 1 r1 ]
-[v F381 `*s ~T0 @X0 1 t ]
+[v F393 `*s ~T0 @X0 1 t ]
 [v _out_val `C*s ~T0 @X0 1 r2 ]
 [f ]
 "60
@@ -439,7 +443,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _uart_rx_init `(E209 ~T0 @X0 1 ef1`C*S4 ]
 {
 [e :U _uart_rx_init ]
-[v F392 `*S4 ~T0 @X0 1 t ]
+[v F404 `*S4 ~T0 @X0 1 t ]
 [v _ctx `C*S4 ~T0 @X0 1 r1 ]
 [f ]
 "102
@@ -485,10 +489,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _uart_rx_feed_byte `(E209 ~T0 @X0 1 ef3`C*S4`uc`C*a ]
 {
 [e :U _uart_rx_feed_byte ]
-[v F398 `*S4 ~T0 @X0 1 t ]
+[v F410 `*S4 ~T0 @X0 1 t ]
 [v _ctx `C*S4 ~T0 @X0 1 r1 ]
 [v _byte_val `uc ~T0 @X0 1 r2 ]
-[v F401 `*a ~T0 @X0 1 t ]
+[v F413 `*a ~T0 @X0 1 t ]
 [v _out_line_ready `C*a ~T0 @X0 1 r3 ]
 [f ]
 "114
@@ -584,14 +588,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "143
 [; ;uart.c: 143: status_t uart_parse_line(const char * const line, uart_line_kind_t * const out_kind, sample_t * const out_sample) {
-[v _uart_parse_line `(E209 ~T0 @X0 1 ef3`C*Cuc`C*E295`C*s ]
+[v _uart_parse_line `(E209 ~T0 @X0 1 ef3`C*Cuc`C*E307`C*s ]
 {
 [e :U _uart_parse_line ]
-[v F408 `*Cuc ~T0 @X0 1 t ]
+[v F420 `*Cuc ~T0 @X0 1 t ]
 [v _line `C*Cuc ~T0 @X0 1 r1 ]
-[v F410 `*E295 ~T0 @X0 1 t ]
-[v _out_kind `C*E295 ~T0 @X0 1 r2 ]
-[v F412 `*s ~T0 @X0 1 t ]
+[v F422 `*E307 ~T0 @X0 1 t ]
+[v _out_kind `C*E307 ~T0 @X0 1 r2 ]
+[v F424 `*s ~T0 @X0 1 t ]
 [v _out_sample `C*s ~T0 @X0 1 r3 ]
 [f ]
 "144
@@ -600,7 +604,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _ret . `E209 0 ]
 "145
 [; ;uart.c: 145:     if ((line == ((void*)0)) || (out_kind == ((void*)0)) || (out_sample == ((void*)0))) {
-[e $ ! || || == _line -> -> -> 0 `i `*v `*Cuc == _out_kind -> -> -> 0 `i `*v `*E295 == _out_sample -> -> -> 0 `i `*v `*s 52  ]
+[e $ ! || || == _line -> -> -> 0 `i `*v `*Cuc == _out_kind -> -> -> 0 `i `*v `*E307 == _out_sample -> -> -> 0 `i `*v `*s 52  ]
 {
 "146
 [; ;uart.c: 146:         ret = STATUS_ERR_NULL_PTR;
@@ -620,7 +624,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "150
 [; ;uart.c: 150:             *out_kind = UART_LINE_EMPTY;
-[e = *U _out_kind . `E295 0 ]
+[e = *U _out_kind . `E307 0 ]
 "151
 [; ;uart.c: 151:         } else if ((strcmp(line, "END") == 0) || (strcmp(line, ".") == 0)) {
 }
@@ -630,7 +634,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "152
 [; ;uart.c: 152:             *out_kind = UART_LINE_END_STREAM;
-[e = *U _out_kind . `E295 2 ]
+[e = *U _out_kind . `E307 2 ]
 "153
 [; ;uart.c: 153:         } else if (strcmp(line, "ERR") == 0) {
 }
@@ -640,7 +644,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "154
 [; ;uart.c: 154:             *out_kind = UART_LINE_SIM_ERROR;
-[e = *U _out_kind . `E295 3 ]
+[e = *U _out_kind . `E307 3 ]
 "155
 [; ;uart.c: 155:         } else if (strcmp(line, "CLR") == 0) {
 }
@@ -650,7 +654,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "156
 [; ;uart.c: 156:             *out_kind = UART_LINE_CLEAR_FAULT;
-[e = *U _out_kind . `E295 4 ]
+[e = *U _out_kind . `E307 4 ]
 "157
 [; ;uart.c: 157:         } else {
 }
@@ -670,7 +674,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = *U _out_sample _parsed ]
 "161
 [; ;uart.c: 161:                 *out_kind = UART_LINE_SAMPLE;
-[e = *U _out_kind . `E295 1 ]
+[e = *U _out_kind . `E307 1 ]
 "162
 [; ;uart.c: 162:             } else {
 }
@@ -679,7 +683,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "163
 [; ;uart.c: 163:                 *out_kind = UART_LINE_INVALID;
-[e = *U _out_kind . `E295 5 ]
+[e = *U _out_kind . `E307 5 ]
 "164
 [; ;uart.c: 164:             }
 }
@@ -705,14 +709,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "170
 [; ;uart.c: 170: status_t uart_export_csv(const signal_buffer_t * const buf, const data_ctx_t * const proc_ctx, uart_write_str_fn_t write_fn) {
-[v _uart_export_csv `(E209 ~T0 @X0 1 ef3`C*CS2`C*CS3`*F418 ]
+[v _uart_export_csv `(E209 ~T0 @X0 1 ef3`C*CS2`C*CS3`*F430 ]
 {
 [e :U _uart_export_csv ]
-[v F421 `*CS2 ~T0 @X0 1 t ]
+[v F433 `*CS2 ~T0 @X0 1 t ]
 [v _buf `C*CS2 ~T0 @X0 1 r1 ]
-[v F423 `*CS3 ~T0 @X0 1 t ]
+[v F435 `*CS3 ~T0 @X0 1 t ]
 [v _proc_ctx `C*CS3 ~T0 @X0 1 r2 ]
-[v _write_fn `*F425 ~T0 @X0 1 r3 ]
+[v _write_fn `*F437 ~T0 @X0 1 r3 ]
 [f ]
 "171
 [; ;uart.c: 171:     status_t ret = STATUS_OK;
@@ -720,7 +724,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e = _ret . `E209 0 ]
 "172
 [; ;uart.c: 172:     if ((buf == ((void*)0)) || (write_fn == ((void*)0)) || (proc_ctx == ((void*)0))) {
-[e $ ! || || == _buf -> -> -> 0 `i `*v `*CS2 == _write_fn -> -> -> 0 `i `*v `*F428 == _proc_ctx -> -> -> 0 `i `*v `*CS3 65  ]
+[e $ ! || || == _buf -> -> -> 0 `i `*v `*CS2 == _write_fn -> -> -> 0 `i `*v `*F440 == _proc_ctx -> -> -> 0 `i `*v `*CS3 65  ]
 {
 "173
 [; ;uart.c: 173:         ret = STATUS_ERR_NULL_PTR;
@@ -730,7 +734,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 66  ]
 [e :U 65 ]
-[e $ ! || == -> . *U _buf 1 `ui -> 0 `ui ! != -> . *U _buf 2 `i -> 0 `i 67  ]
+[e $ ! || == -> . *U _buf 3 `ui -> 0 `ui ! != -> . *U _buf 4 `i -> 0 `i 67  ]
 {
 "175
 [; ;uart.c: 175:         ret = STATUS_ERR_INVALID_STATE;
@@ -774,8 +778,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 72 ]
 {
 "185
-[; ;uart.c: 185:                 ret = sigbuf_get_sample(buf, i, &c_val);
-[e = _ret ( _sigbuf_get_sample (3 , , _buf _i &U _c_val ]
+[; ;uart.c: 185:                 ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &c_val);
+[e = _ret ( _sigbuf_get_sample (4 , , , _buf . `E217 2 _i &U _c_val ]
 "186
 [; ;uart.c: 186:                 if (ret != STATUS_OK) {
 [e $ ! != -> _ret `ui -> . `E209 0 `ui 74  ]
@@ -818,7 +822,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 69 ]
 "180
 [; ;uart.c: 180:         while (i < buf->count) {
-[e $ < -> _i `ui -> . *U _buf 1 `ui 70  ]
+[e $ < -> _i `ui -> . *U _buf 3 `ui 70  ]
 [e :U 71 ]
 "199
 [; ;uart.c: 199:         if (ret == STATUS_OK) {
@@ -849,7 +853,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _uart_rx_reset_line `(E209 ~T0 @X0 1 ef1`C*S4 ]
 {
 [e :U _uart_rx_reset_line ]
-[v F436 `*S4 ~T0 @X0 1 t ]
+[v F448 `*S4 ~T0 @X0 1 t ]
 [v _ctx `C*S4 ~T0 @X0 1 r1 ]
 [f ]
 "208

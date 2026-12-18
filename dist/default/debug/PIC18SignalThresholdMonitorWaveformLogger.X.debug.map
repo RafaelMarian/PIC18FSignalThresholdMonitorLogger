@@ -8,10 +8,10 @@ Linker command line:
   -h+dist/default/debug\PIC18SignalThresholdMonitorWaveformLogger.X.debug.sym \
   --cmf=dist/default/debug\PIC18SignalThresholdMonitorWaveformLogger.X.debug.cmf \
   -z -Q18F47Q10 \
-  -oC:\Users\Laptop\AppData\Local\Temp\xcAsjp8.0\driver_tmp_3.o \
+  -oC:\Users\Laptop\AppData\Local\Temp\xcAsyk0.0\driver_tmp_3.o \
   --defsym=__MPLAB_BUILD=1 --fixupoverflow=error \
   -Mdist/default/debug/PIC18SignalThresholdMonitorWaveformLogger.X.debug.map \
-  --md=C:\Users\Laptop\AppData\Local\Temp\xcAsjp8.0\driver_tmp_0.dat -E1 \
+  --md=C:\Users\Laptop\AppData\Local\Temp\xcAsyk0.0\driver_tmp_0.dat -E1 \
   -ver=XC8 Compiler -ACODE=00h-01FFFFh -ACONST=00h-01FFFFh \
   -ASMALLCONST=01000h-010FFhx240,011000h-0110FFhx240 \
   -AMEDIUMCONST=01000h-0FFFFh,011000h-01FFFFh -ACOMRAM=01h-05Fh \
@@ -32,7 +32,7 @@ Linker command line:
   -pfarbss=FARRAM,fardata=FARRAM,nvFARRAM=FARRAM \
   -pintsave_regs=BIGRAM,bigbss=BIGRAM,bigdata=BIGRAM -pbss=RAM \
   -pidata=CODE,irdata=CODE,ibigdata=CODE,ifardata=CODE -prparam=COMRAM \
-  C:\Users\Laptop\AppData\Local\Temp\xcAsjp8.0\driver_tmp_9.o \
+  C:\Users\Laptop\AppData\Local\Temp\xcAsyk0.0\driver_tmp_9.o \
   dist/default/debug\PIC18SignalThresholdMonitorWaveformLogger.X.debug.o 
 
 Object code version is 3.11
@@ -42,177 +42,223 @@ Machine type is 18F47Q10
 
 
                 Name                               Link     Load   Length Selector   Space Scale
-C:\Users\Laptop\AppData\Local\Temp\xcAsjp8.0\driver_tmp_9.o
+C:\Users\Laptop\AppData\Local\Temp\xcAsyk0.0\driver_tmp_9.o
                 config                           300000   300000        C        0       4
                 init                                 A0       A0        4        4       0
                 reset_vec                             0        0        4        0       0
 dist/default/debug\PIC18SignalThresholdMonitorWaveformLogger.X.debug.o
                 intcode                               8        8       98        4       0
                 config                           300000   300000        C        0       4
-                mediumconst                        FE1E     FE1E      1E2     7F0F       0
-                text62                            12C3A    12C3A       14     8000       0
-                text61                            12C26    12C26       14     8000       0
-                text60                            11CB0    11CB0       D0     8000       0
-                text59                            129D4    129D4       3A     8000       0
-                text58                            111F4    111F4      18E     8000       0
-                text57                            1271C    1271C       4E     8000       0
-                text56                            1231A    1231A       6C     8000       0
-                text55                            12B8A    12B8A       24     8000       0
-                text54                            1267E    1267E       50     8000       0
-                text53                            1291C    1291C       40     8000       0
-                text52                            12B64    12B64       26     8000       0
-                text51                            125D0    125D0       58     8000       0
-                text50                            124BE    124BE       5E     8000       0
-                text49                            1251C    1251C       5C     8000       0
-                text48                            121B2    121B2       86     8000       0
-                text47                            11E3E    11E3E       BE     8000       0
-                text46                            12BD0    12BD0       22     8000       0
-                text45                            12BF2    12BF2       1C     8000       0
-                text44                            126CE    126CE       4E     8000       0
-                text43                            12ADE    12ADE       2E     8000       0
-                text42                            12AB0    12AB0       2E     8000       0
-                text41                            12B38    12B38       2C     8000       0
-                text40                            12892    12892       48     8000       0
-                text39                            12070    12070       B0     8000       0
-                text38                            107FA    107FA      25C     8000       0
-                text37                            1295C    1295C       3E     8000       0
-                text36                            12C0E    12C0E       18     8000       0
-                text35                            12120    12120       92     8000       0
-                text34                            11AD8    11AD8       EE     8000       0
-                text33                            118CA    118CA      10A     8000       0
-                text32                            11BC6    11BC6       EA     8000       0
-                text31                            11654    11654      14A     8000       0
-                text30                            123F0    123F0       6A     8000       0
-                text29                            12BAE    12BAE       22     8000       0
-                text28                            12386    12386       6A     8000       0
-                text27                            10E6C    10E6C      1D8     8000       0
-                text26                            12A0E    12A0E       38     8000       0
-                text25                            12578    12578       58     8000       0
-                text24                            12C4E    12C4E        E     8000       0
-                text23                            12800    12800       4A     8000       0
-                text22                            12628    12628       56     8000       0
-                text21                            11EFC    11EFC       BC     8000       0
-                text20                            11044    11044      1B0     8000       0
-                text19                            1299A    1299A       3A     8000       0
-                text18                            12B0C    12B0C       2C     8000       0
-                text17                            12A7C    12A7C       34     8000       0
-                text16                            1284A    1284A       48     8000       0
-                text15                            10000    10000      4A4     8000       0
-                text14                            11FB8    11FB8       B8     8000       0
-                text13                            10A56    10A56      212     8000       0
-                text12                            122AA    122AA       70     8000       0
-                text11                            114F0    114F0      164     8000       0
-                text10                            12A46    12A46       36     8000       0
-                text9                             11382    11382      16E     8000       0
-                text8                             127B6    127B6       4A     8000       0
-                text7                             12238    12238       72     8000       0
-                text6                             1245A    1245A       64     8000       0
-                text5                             119D4    119D4      104     8000       0
-                text4                             11D80    11D80       BE     8000       0
-                text3                             10C68    10C68      204     8000       0
-                text2                             1179E    1179E      12C     8000       0
-                text1                             1276A    1276A       4C     8000       0
-                text0                             104A4    104A4      356     8000       0
-                cstackCOMRAM                          2        2       46        2       1
-                cstackBANK0                          9B       9B        8       60       1
-                bssBIGRAM                           180      180      206      180       1
+                mediumconst                        FD4C     FD4C      2B4     7EA6       0
+                text85                            143FA    143FA       14     8000       0
+                text84                            143E6    143E6       14     8000       0
+                text83                            12DA2    12DA2       D0     8000       0
+                text82                            14194    14194       3A     8000       0
+                text81                            11C0C    11C0C      18E     8000       0
+                text80                            13FC0    13FC0       4A     8000       0
+                text79                            13B94    13B94       60     8000       0
+                text78                            13E48    13E48       4E     8000       0
+                text77                            1353C    1353C       8C     8000       0
+                text76                            1434A    1434A       24     8000       0
+                text75                            13DAA    13DAA       50     8000       0
+                text74                            140DC    140DC       40     8000       0
+                text73                            14324    14324       26     8000       0
+                text72                            13CAE    13CAE       58     8000       0
+                text71                            13BF4    13BF4       5E     8000       0
+                text70                            13C52    13C52       5C     8000       0
+                text69                            1364E    1364E       86     8000       0
+                text68                            12BBE    12BBE       FA     8000       0
+                text67                            14390    14390       22     8000       0
+                text66                            143B2    143B2       1C     8000       0
+                text65                            13DFA    13DFA       4E     8000       0
+                text64                            1429E    1429E       2E     8000       0
+                text63                            14270    14270       2E     8000       0
+                text62                            142F8    142F8       2C     8000       0
+                text61                            14052    14052       48     8000       0
+                text60                            130B8    130B8       B0     8000       0
+                text59                            10C92    10C92      25C     8000       0
+                text58                            1411C    1411C       3E     8000       0
+                text57                            13D58    13D58       52     8000       0
+                text56                            143CE    143CE       18     8000       0
+                text55                            134AA    134AA       92     8000       0
+                text54                            13408    13408       A2     8000       0
+                text53                            13D06    13D06       52     8000       0
+                text52                            13A5E    13A5E       6A     8000       0
+                text51                            12FFE    12FFE       BA     8000       0
+                text50                            12756    12756      12E     8000       0
+                text49                            129B0    129B0      10A     8000       0
+                text48                            12CB8    12CB8       EA     8000       0
+                text47                            124D8    124D8      14A     8000       0
+                text46                            136D4    136D4       7E     8000       0
+                text45                            139F4    139F4       6A     8000       0
+                text44                            1436E    1436E       22     8000       0
+                text43                            1398A    1398A       6A     8000       0
+                text42                            114F2    114F2      1D8     8000       0
+                text41                            11D9A    11D9A      17E     8000       0
+                text40                            13214    13214       AC     8000       0
+                text39                            13F76    13F76       4A     8000       0
+                text38                            11894    11894      1C0     8000       0
+                text37                            12208    12208      16C     8000       0
+                text36                            11308    11308      1EA     8000       0
+                text35                            135C8    135C8       86     8000       0
+                text34                            13F2C    13F2C       4A     8000       0
+                text33                            12622    12622      134     8000       0
+                text32                            11F18    11F18      17C     8000       0
+                text31                            10A36    10A36      25C     8000       0
+                text30                            13B30    13B30       64     8000       0
+                text29                            1391A    1391A       70     8000       0
+                text28                            13168    13168       AC     8000       0
+                text27                            132C0    132C0       A6     8000       0
+                text26                            13838    13838       72     8000       0
+                text25                            13366    13366       A2     8000       0
+                text24                            116CA    116CA      1CA     8000       0
+                text23                            13AC8    13AC8       68     8000       0
+                text22                            141CE    141CE       38     8000       0
+                text21                            13752    13752       74     8000       0
+                text20                            1440E    1440E        E     8000       0
+                text19                            11A54    11A54      1B8     8000       0
+                text18                            1415A    1415A       3A     8000       0
+                text17                            142CC    142CC       2C     8000       0
+                text16                            1423C    1423C       34     8000       0
+                text15                            1400A    1400A       48     8000       0
+                text14                            10000    10000      64C     8000       0
+                text13                            12E72    12E72       CE     8000       0
+                text12                            10EEE    10EEE      212     8000       0
+                text11                            138AA    138AA       70     8000       0
+                text10                            12374    12374      164     8000       0
+                text9                             14206    14206       36     8000       0
+                text8                             12094    12094      174     8000       0
+                text7                             13EE2    13EE2       4A     8000       0
+                text6                             137C6    137C6       72     8000       0
+                text5                             12ABA    12ABA      104     8000       0
+                text4                             12F40    12F40       BE     8000       0
+                text3                             11100    11100      208     8000       0
+                text2                             12884    12884      12C     8000       0
+                text1                             13E96    13E96       4C     8000       0
+                text0                             1064C    1064C      3EA     8000       0
+                cstackCOMRAM                          2        2       53        2       1
+                cstackBANK0                          AD       AD       20       60       1
+                bssBIGRAM                           180      180      808      180       1
                 bssBANK1                            100      100       80      100       1
-                bssBANK0                             60       60       3B       60       1
-                bssCOMRAM                            48       48       10        2       1
-                cinit                             128DA    128DA       42     8000       0
+                bssBANK0                             60       60       4D       60       1
+                bssCOMRAM                            55       55        7        2       1
+                cinit                             1409A    1409A       42     8000       0
 
 TOTAL           Name                               Link     Load   Length     Space
         CLASS   CODE           
                 intcode                               8        8       98         0
                 init                                 A0       A0        4         0
                 reset_vec                             0        0        4         0
-                text62                            12C3A    12C3A       14         0
-                text61                            12C26    12C26       14         0
-                text60                            11CB0    11CB0       D0         0
-                text59                            129D4    129D4       3A         0
-                text58                            111F4    111F4      18E         0
-                text57                            1271C    1271C       4E         0
-                text56                            1231A    1231A       6C         0
-                text55                            12B8A    12B8A       24         0
-                text54                            1267E    1267E       50         0
-                text53                            1291C    1291C       40         0
-                text52                            12B64    12B64       26         0
-                text51                            125D0    125D0       58         0
-                text50                            124BE    124BE       5E         0
-                text49                            1251C    1251C       5C         0
-                text48                            121B2    121B2       86         0
-                text47                            11E3E    11E3E       BE         0
-                text46                            12BD0    12BD0       22         0
-                text45                            12BF2    12BF2       1C         0
-                text44                            126CE    126CE       4E         0
-                text43                            12ADE    12ADE       2E         0
-                text42                            12AB0    12AB0       2E         0
-                text41                            12B38    12B38       2C         0
-                text40                            12892    12892       48         0
-                text39                            12070    12070       B0         0
-                text38                            107FA    107FA      25C         0
-                text37                            1295C    1295C       3E         0
-                text36                            12C0E    12C0E       18         0
-                text35                            12120    12120       92         0
-                text34                            11AD8    11AD8       EE         0
-                text33                            118CA    118CA      10A         0
-                text32                            11BC6    11BC6       EA         0
-                text31                            11654    11654      14A         0
-                text30                            123F0    123F0       6A         0
-                text29                            12BAE    12BAE       22         0
-                text28                            12386    12386       6A         0
-                text27                            10E6C    10E6C      1D8         0
-                text26                            12A0E    12A0E       38         0
-                text25                            12578    12578       58         0
-                text24                            12C4E    12C4E        E         0
-                text23                            12800    12800       4A         0
-                text22                            12628    12628       56         0
-                text21                            11EFC    11EFC       BC         0
-                text20                            11044    11044      1B0         0
-                text19                            1299A    1299A       3A         0
-                text18                            12B0C    12B0C       2C         0
-                text17                            12A7C    12A7C       34         0
-                text16                            1284A    1284A       48         0
-                text15                            10000    10000      4A4         0
-                text14                            11FB8    11FB8       B8         0
-                text13                            10A56    10A56      212         0
-                text12                            122AA    122AA       70         0
-                text11                            114F0    114F0      164         0
-                text10                            12A46    12A46       36         0
-                text9                             11382    11382      16E         0
-                text8                             127B6    127B6       4A         0
-                text7                             12238    12238       72         0
-                text6                             1245A    1245A       64         0
-                text5                             119D4    119D4      104         0
-                text4                             11D80    11D80       BE         0
-                text3                             10C68    10C68      204         0
-                text2                             1179E    1179E      12C         0
-                text1                             1276A    1276A       4C         0
-                text0                             104A4    104A4      356         0
-                cinit                             128DA    128DA       42         0
+                text85                            143FA    143FA       14         0
+                text84                            143E6    143E6       14         0
+                text83                            12DA2    12DA2       D0         0
+                text82                            14194    14194       3A         0
+                text81                            11C0C    11C0C      18E         0
+                text80                            13FC0    13FC0       4A         0
+                text79                            13B94    13B94       60         0
+                text78                            13E48    13E48       4E         0
+                text77                            1353C    1353C       8C         0
+                text76                            1434A    1434A       24         0
+                text75                            13DAA    13DAA       50         0
+                text74                            140DC    140DC       40         0
+                text73                            14324    14324       26         0
+                text72                            13CAE    13CAE       58         0
+                text71                            13BF4    13BF4       5E         0
+                text70                            13C52    13C52       5C         0
+                text69                            1364E    1364E       86         0
+                text68                            12BBE    12BBE       FA         0
+                text67                            14390    14390       22         0
+                text66                            143B2    143B2       1C         0
+                text65                            13DFA    13DFA       4E         0
+                text64                            1429E    1429E       2E         0
+                text63                            14270    14270       2E         0
+                text62                            142F8    142F8       2C         0
+                text61                            14052    14052       48         0
+                text60                            130B8    130B8       B0         0
+                text59                            10C92    10C92      25C         0
+                text58                            1411C    1411C       3E         0
+                text57                            13D58    13D58       52         0
+                text56                            143CE    143CE       18         0
+                text55                            134AA    134AA       92         0
+                text54                            13408    13408       A2         0
+                text53                            13D06    13D06       52         0
+                text52                            13A5E    13A5E       6A         0
+                text51                            12FFE    12FFE       BA         0
+                text50                            12756    12756      12E         0
+                text49                            129B0    129B0      10A         0
+                text48                            12CB8    12CB8       EA         0
+                text47                            124D8    124D8      14A         0
+                text46                            136D4    136D4       7E         0
+                text45                            139F4    139F4       6A         0
+                text44                            1436E    1436E       22         0
+                text43                            1398A    1398A       6A         0
+                text42                            114F2    114F2      1D8         0
+                text41                            11D9A    11D9A      17E         0
+                text40                            13214    13214       AC         0
+                text39                            13F76    13F76       4A         0
+                text38                            11894    11894      1C0         0
+                text37                            12208    12208      16C         0
+                text36                            11308    11308      1EA         0
+                text35                            135C8    135C8       86         0
+                text34                            13F2C    13F2C       4A         0
+                text33                            12622    12622      134         0
+                text32                            11F18    11F18      17C         0
+                text31                            10A36    10A36      25C         0
+                text30                            13B30    13B30       64         0
+                text29                            1391A    1391A       70         0
+                text28                            13168    13168       AC         0
+                text27                            132C0    132C0       A6         0
+                text26                            13838    13838       72         0
+                text25                            13366    13366       A2         0
+                text24                            116CA    116CA      1CA         0
+                text23                            13AC8    13AC8       68         0
+                text22                            141CE    141CE       38         0
+                text21                            13752    13752       74         0
+                text20                            1440E    1440E        E         0
+                text19                            11A54    11A54      1B8         0
+                text18                            1415A    1415A       3A         0
+                text17                            142CC    142CC       2C         0
+                text16                            1423C    1423C       34         0
+                text15                            1400A    1400A       48         0
+                text14                            10000    10000      64C         0
+                text13                            12E72    12E72       CE         0
+                text12                            10EEE    10EEE      212         0
+                text11                            138AA    138AA       70         0
+                text10                            12374    12374      164         0
+                text9                             14206    14206       36         0
+                text8                             12094    12094      174         0
+                text7                             13EE2    13EE2       4A         0
+                text6                             137C6    137C6       72         0
+                text5                             12ABA    12ABA      104         0
+                text4                             12F40    12F40       BE         0
+                text3                             11100    11100      208         0
+                text2                             12884    12884      12C         0
+                text1                             13E96    13E96       4C         0
+                text0                             1064C    1064C      3EA         0
+                cinit                             1409A    1409A       42         0
 
         CLASS   CONST          
 
         CLASS   SMALLCONST     
 
         CLASS   MEDIUMCONST    
-                mediumconst                        FE1E     FE1E      1E2         0
+                mediumconst                        FD4C     FD4C      2B4         0
 
         CLASS   COMRAM         
-                cstackCOMRAM                          2        2       46         1
-                bssCOMRAM                            48       48       10         1
+                cstackCOMRAM                          2        2       53         1
+                bssCOMRAM                            55       55        7         1
 
         CLASS   ABS1           
                 abs_s1                                1        1        1         1
 
         CLASS   BIGRAM         
-                bssBIGRAM                           180      180      206         1
+                bssBIGRAM                           180      180      808         1
 
         CLASS   RAM            
 
         CLASS   BANK0          
-                cstackBANK0                          9B       9B        8         1
-                bssBANK0                             60       60       3B         1
+                cstackBANK0                          AD       AD       20         1
+                bssBANK0                             60       60       4D         1
 
         CLASS   BANK1          
                 bssBANK1                            100      100       80         1
@@ -263,54 +309,48 @@ TOTAL           Name                               Link     Load   Length     Sp
 SEGMENTS        Name                           Load    Length   Top    Selector   Space  Class
 
                 reset_vec                      000000  000004  000004         0       0  CODE    
-                cstackCOMRAM                   000002  000056  000058         2       1  COMRAM  
+                cstackCOMRAM                   000002  00005A  00005C         2       1  COMRAM  
                 intcode                        000008  00009C  0000A4         4       0  CODE    
-                bssBANK0                       000060  000043  0000A3        60       1  BANK0   
+                bssBANK0                       000060  00006D  0000CD        60       1  BANK0   
                 bssBANK1                       000100  000080  000180       100       1  BANK1   
-                bssBIGRAM                      000180  000206  000386       180       1  BIGRAM  
-                mediumconst                    00FE1E  0001E2  010000      7F0F       0  MEDIUMCO
-                text15                         010000  002C5C  012C5C      8000       0  CODE    
+                bssBIGRAM                      000180  000808  000988       180       1  BIGRAM  
+                mediumconst                    00FD4C  0002B4  010000      7EA6       0  MEDIUMCO
+                text14                         010000  00441C  01441C      8000       0  CODE    
 
 
 UNUSED ADDRESS RANGES
 
         Name                Unused          Largest block    Delta
-        BANK0            0000A3-0000FF               5D
+        BANK0            0000CD-0000FF               33
         BANK10           000A00-000AFF              100
         BANK11           000B00-000BFF              100
         BANK12           000C00-000CFF              100
         BANK14           000E00-000E1E               1F
-        BANK3            000386-0003FF               7A
-        BANK4            000400-0004FF              100
-        BANK5            000500-0005FF              100
-        BANK6            000600-0006FF              100
-        BANK7            000700-0007FF              100
-        BANK8            000800-0008FF              100
-        BANK9            000900-0009FF              100
-        BIGRAM           000058-00005F                8
-                         0000A3-0000FF               5D
-                         000386-000CFF              97A
+        BANK9            000988-0009FF               78
+        BIGRAM           00005C-00005F                4
+                         0000CD-0000FF               33
+                         000988-000CFF              378
                          000E00-000E1E               1F
         BIGSFR           000D00-000DFF              100
                          000E1F-000FFF              1E1
         CODE             000004-000007                4
-                         0000A4-00FE1D             FD7A
-                         012C5C-01FFFF             D3A4
-        COMRAM           000058-00005F                8
+                         0000A4-00FD4B             FCA8
+                         01441C-01FFFF             BBE4
+        COMRAM           00005C-00005F                4
         CONST            000004-000007                4
-                         0000A4-00FE1D             FD7A
-                         012C5C-01FFFF             D3A4
+                         0000A4-00FD4B             FCA8
+                         01441C-01FFFF             BBE4
         EEDATA           310000-3103FF              400
         IDLOC            200000-2000FF              100
-        MEDIUMCONST      001000-00FE1D             EE1E
-                         012C5C-01FFFF             D3A4
-        RAM              0000A3-0000FF               5D
-                         000386-000CFF              100
+        MEDIUMCONST      001000-00FD4B             ED4C
+                         01441C-01FFFF             BBE4
+        RAM              0000CD-0000FF               33
+                         000988-000CFF              100
                          000E00-000E1E               1F
         SFR              000D00-000DFF              100
                          000E1F-000FFF               E1
-        SMALLCONST       001000-00FE1D              100
-                         012C5C-01FFFF              100
+        SMALLCONST       001000-00FD4B              100
+                         01441C-01FFFF              100
 
                                   Symbol Table
 
@@ -319,9 +359,15 @@ UNUSED ADDRESS RANGES
 ?___lmul                                 cstackCOMRAM 000006
 ?___lwdiv                                cstackCOMRAM 000006
 ?___lwmod                                cstackCOMRAM 000006
+?_calc_ema_sample                        cstackCOMRAM 000006
+?_compute_noise_delta                    cstackCOMRAM 00000E
+?_get_amplitude_for_level                cstackCOMRAM 000006
 ?_hal_read_pot_raw                       cstackCOMRAM 000006
 ?_hal_read_pot_threshold                 cstackCOMRAM 000020
+?_lfsr16_next                            cstackCOMRAM 000006
+?_median_of_three                        cstackCOMRAM 000006
 ?_sat_add_u16                            cstackCOMRAM 000006
+?_saturate_add_sample                    cstackCOMRAM 000006
 ?_strcmp                                 cstackCOMRAM 000006
 _ADACQ                                   (abs)        000F57
 _ADCLK                                   (abs)        000F52
@@ -432,8 +478,8 @@ __Hsfr                                   sfr          000000
 __Hsivt_hi                               sivt_hi      000000
 __Hsivt_lo                               sivt_lo      000018
 __Hsmallconst                            smallconst   000000
-__Hspace_0                               (abs)        012C5C
-__Hspace_1                               (abs)        000386
+__Hspace_0                               (abs)        01441C
+__Hspace_1                               (abs)        000988
 __Hspace_2                               (abs)        000000
 __Hspace_4                               (abs)        60000C
 __Hstack                                 stack        000000
@@ -500,8 +546,31 @@ __Htext6                                 text6        000000
 __Htext60                                text60       000000
 __Htext61                                text61       000000
 __Htext62                                text62       000000
+__Htext63                                text63       000000
+__Htext64                                text64       000000
+__Htext65                                text65       000000
+__Htext66                                text66       000000
+__Htext67                                text67       000000
+__Htext68                                text68       000000
+__Htext69                                text69       000000
 __Htext7                                 text7        000000
+__Htext70                                text70       000000
+__Htext71                                text71       000000
+__Htext72                                text72       000000
+__Htext73                                text73       000000
+__Htext74                                text74       000000
+__Htext75                                text75       000000
+__Htext76                                text76       000000
+__Htext77                                text77       000000
+__Htext78                                text78       000000
+__Htext79                                text79       000000
 __Htext8                                 text8        000000
+__Htext80                                text80       000000
+__Htext81                                text81       000000
+__Htext82                                text82       000000
+__Htext83                                text83       000000
+__Htext84                                text84       000000
+__Htext85                                text85       000000
 __Htext9                                 text9        000000
 __LRAM                                   (abs)        000001
 __L__absolute__                          __absolute__ 000000
@@ -553,7 +622,7 @@ __Lintentry                              intentry     000000
 __Lintret                                intret       000000
 __Lintsave_regs                          intsave_regs 000000
 __Lirdata                                irdata       000000
-__Lmediumconst                           mediumconst  00FE1E
+__Lmediumconst                           mediumconst  00FD4C
 __LnvFARRAM                              nvFARRAM     000000
 __Lnvbit                                 nvbit        000000
 __Lnvrram                                nvrram       000000
@@ -638,20 +707,43 @@ __Ltext6                                 text6        000000
 __Ltext60                                text60       000000
 __Ltext61                                text61       000000
 __Ltext62                                text62       000000
+__Ltext63                                text63       000000
+__Ltext64                                text64       000000
+__Ltext65                                text65       000000
+__Ltext66                                text66       000000
+__Ltext67                                text67       000000
+__Ltext68                                text68       000000
+__Ltext69                                text69       000000
 __Ltext7                                 text7        000000
+__Ltext70                                text70       000000
+__Ltext71                                text71       000000
+__Ltext72                                text72       000000
+__Ltext73                                text73       000000
+__Ltext74                                text74       000000
+__Ltext75                                text75       000000
+__Ltext76                                text76       000000
+__Ltext77                                text77       000000
+__Ltext78                                text78       000000
+__Ltext79                                text79       000000
 __Ltext8                                 text8        000000
+__Ltext80                                text80       000000
+__Ltext81                                text81       000000
+__Ltext82                                text82       000000
+__Ltext83                                text83       000000
+__Ltext84                                text84       000000
+__Ltext85                                text85       000000
 __Ltext9                                 text9        000000
-__S0                                     (abs)        012C5C
-__S1                                     (abs)        000386
+__S0                                     (abs)        01441C
+__S1                                     (abs)        000988
 __S4                                     (abs)        000000
 __S5                                     (abs)        000000
-___aldiv                                 text33       0118CA
+___aldiv                                 text49       0129B0
 ___aldiv@counter                         cstackCOMRAM 00001A
 ___aldiv@dividend                        cstackCOMRAM 000012
 ___aldiv@divisor                         cstackCOMRAM 000016
 ___aldiv@quotient                        cstackCOMRAM 00001C
 ___aldiv@sign                            cstackCOMRAM 00001B
-___almod                                 text32       011BC6
+___almod                                 text48       012CB8
 ___almod@counter                         cstackCOMRAM 00000E
 ___almod@dividend                        cstackCOMRAM 000006
 ___almod@divisor                         cstackCOMRAM 00000A
@@ -664,16 +756,16 @@ ___inthi_stack_lo                        stack        000000
 ___intlo_sp                              stack        000000
 ___intlo_stack_hi                        stack        000000
 ___intlo_stack_lo                        stack        000000
-___lmul                                  text30       0123F0
+___lmul                                  text45       0139F4
 ___lmul@multiplicand                     cstackCOMRAM 00000A
 ___lmul@multiplier                       cstackCOMRAM 000006
 ___lmul@product                          cstackCOMRAM 00000E
-___lwdiv                                 text7        012238
-___lwdiv@counter                         cstackCOMRAM 00000A
+___lwdiv                                 text6        0137C6
+___lwdiv@counter                         cstackCOMRAM 00000C
 ___lwdiv@dividend                        cstackCOMRAM 000006
 ___lwdiv@divisor                         cstackCOMRAM 000008
-___lwdiv@quotient                        cstackCOMRAM 00000B
-___lwmod                                 text6        01245A
+___lwdiv@quotient                        cstackCOMRAM 00000A
+___lwmod                                 text30       013B30
 ___lwmod@counter                         cstackCOMRAM 00000A
 ___lwmod@dividend                        cstackCOMRAM 000006
 ___lwmod@divisor                         cstackCOMRAM 000008
@@ -684,212 +776,282 @@ ___stack_hi                              stack        000000
 ___stack_lo                              stack        000000
 __accesstop                              (abs)        000060
 __activetblptr                           (abs)        000003
-__end_of___aldiv                         text33       0119D4
-__end_of___almod                         text32       011CB0
-__end_of___lmul                          text30       01245A
-__end_of___lwdiv                         text7        0122AA
-__end_of___lwmod                         text6        0124BE
-__end_of__initialization                 cinit        012912
-__end_of_blinks_for_state                text56       012386
-__end_of_btn_init                        text60       011D80
-__end_of_btn_update                      text58       011382
-__end_of_emit_str                        text8        012800
-__end_of_enter_state                     text48       012238
-__end_of_fsm_consume_export_request      text57       01276A
-__end_of_fsm_get_state                   text37       01299A
-__end_of_fsm_handle_event                text15       0104A4
-__end_of_fsm_init                        text47       011EFC
-__end_of_hal_consume_10ms_tick           text46       012BF2
-__end_of_hal_init_peripherials           text41       012B64
-__end_of_hal_read_btn1_pressed           text61       012C3A
-__end_of_hal_read_btn2_pressed           text62       012C4E
-__end_of_hal_read_pot_raw                text29       012BD0
-__end_of_hal_read_pot_threshold          text28       0123F0
-__end_of_hal_uart_try_read_byte          text40       0128DA
-__end_of_hal_uart_write_char             text36       012C26
-__end_of_hal_uart_write_str              text35       0121B2
-__end_of_hal_write_fault_led             text52       012B8A
-__end_of_hal_write_step_led              text55       012BAE
-__end_of_i16_to_dec                      text4        011E3E
+__end_of___aldiv                         text49       012ABA
+__end_of___almod                         text48       012DA2
+__end_of___lmul                          text45       013A5E
+__end_of___lwdiv                         text6        013838
+__end_of___lwmod                         text30       013B94
+__end_of__initialization                 cinit        0140D2
+__end_of_blinks_for_state                text77       0135C8
+__end_of_btn_init                        text83       012E72
+__end_of_btn_update                      text81       011D9A
+__end_of_calc_ema_sample                 text41       011F18
+__end_of_calc_median3_sample             text37       012374
+__end_of_calc_moving_avg_sample          text36       0114F2
+__end_of_compute_noise_delta             text27       013366
+__end_of_emit_str                        text7        013F2C
+__end_of_enter_state                     text69       0136D4
+__end_of_filter_apply_to_buffer          text31       010C92
+__end_of_filter_cycle_type               text29       01398A
+__end_of_filter_get_type                 text57       013DAA
+__end_of_filter_init                     text79       013BF4
+__end_of_fsm_consume_export_request      text78       013E96
+__end_of_fsm_get_state                   text58       01415A
+__end_of_fsm_handle_event                text14       01064C
+__end_of_fsm_init                        text68       012CB8
+__end_of_get_amplitude_for_level         text26       0138AA
+__end_of_hal_consume_10ms_tick           text67       0143B2
+__end_of_hal_init_peripherials           text62       014324
+__end_of_hal_read_btn1_pressed           text84       0143FA
+__end_of_hal_read_btn2_pressed           text85       01440E
+__end_of_hal_read_pot_raw                text44       014390
+__end_of_hal_read_pot_threshold          text43       0139F4
+__end_of_hal_uart_try_read_byte          text61       01409A
+__end_of_hal_uart_write_char             text56       0143E6
+__end_of_hal_uart_write_str              text55       01353C
+__end_of_hal_write_fault_led             text73       01434A
+__end_of_hal_write_step_led              text76       01436E
+__end_of_i16_to_dec                      text4        012FFE
+__end_of_is_valid_filter_type            text80       01400A
+__end_of_is_valid_noise_level            text53       013D58
+__end_of_is_valid_stage                  text39       013FC0
 __end_of_isr_main                        intcode      0000A0
-__end_of_led_init                        text39       012120
-__end_of_led_set_fault                   text50       01251C
-__end_of_led_set_step_blinks             text49       012578
-__end_of_led_tick                        text38       010A56
-__end_of_log_fsm_state_change            text34       011BC6
-__end_of_log_pot_threshold               text31       01179E
-__end_of_main                            text0        0107FA
-__end_of_memset                          text26       012A46
-__end_of_parse_int16_strict              text13       010C68
-__end_of_pic18_adc_ra0_init              text45       012C0E
-__end_of_pic18_clock_16mhz_init          text44       01271C
-__end_of_pic18_timer0_10ms_init          text43       012B0C
-__end_of_pic18_uart1_9600_init           text42       012ADE
-__end_of_pot_live_monitor_tick           text27       011044
-__end_of_process_uart_line               text9        0114F0
-__end_of_reset_blink_cycle               text53       01295C
-__end_of_sat_add_u16                     text59       012A0E
-__end_of_sigbuf_append_data              text14       012070
-__end_of_sigbuf_count                    text23       01284A
-__end_of_sigbuf_finalize_stage           text22       01267E
-__end_of_sigbuf_get_sample               text21       011FB8
-__end_of_sigbuf_init                     text25       0125D0
-__end_of_sigbuf_reset                    text24       012C5C
-__end_of_strcmp                          text12       01231A
-__end_of_threshold_apply_to_buffer       text20       0111F4
-__end_of_threshold_init                  text19       0129D4
-__end_of_threshold_reset                 text18       012B38
-__end_of_threshold_set                   text17       012AB0
-__end_of_transition_to_fault             text16       012892
-__end_of_u16_to_dec                      text5        011AD8
-__end_of_uart_export_csv                 text3        010E6C
-__end_of_uart_parse_line                 text11       011654
-__end_of_uart_rx_feed_byte               text2        0118CA
-__end_of_uart_rx_init                    text1        0127B6
-__end_of_uart_rx_reset_line              text10       012A7C
-__end_of_write_fault_led                 text51       012628
-__end_of_write_step_led                  text54       0126CE
-__initialization                         cinit        0128DA
-__mediumconst                            mediumconst  00FE1E
+__end_of_led_init                        text60       013168
+__end_of_led_set_fault                   text71       013C52
+__end_of_led_set_step_blinks             text70       013CAE
+__end_of_led_tick                        text59       010EEE
+__end_of_lfsr16_next                     text28       013214
+__end_of_log_filter_type                 text54       0134AA
+__end_of_log_fsm_state_change            text50       012884
+__end_of_log_noise_level                 text51       0130B8
+__end_of_log_pot_threshold               text47       012622
+__end_of_main                            text0        010A36
+__end_of_median_of_three                 text40       0132C0
+__end_of_memset                          text22       014206
+__end_of_noise_apply_to_buffer           text24       011894
+__end_of_noise_cycle_level               text23       013B30
+__end_of_noise_get_level                 text52       013AC8
+__end_of_noise_init                      text46       013752
+__end_of_parse_int16_strict              text12       011100
+__end_of_pic18_adc_ra0_init              text66       0143CE
+__end_of_pic18_clock_16mhz_init          text65       013E48
+__end_of_pic18_timer0_10ms_init          text64       0142CC
+__end_of_pic18_uart1_9600_init           text63       01429E
+__end_of_pot_live_monitor_tick           text42       0116CA
+__end_of_process_uart_line               text8        012208
+__end_of_reset_blink_cycle               text74       01411C
+__end_of_sat_add_u16                     text82       0141CE
+__end_of_saturate_add_sample             text25       013408
+__end_of_select_source_stage             text35       01364E
+__end_of_sigbuf_append_data              text13       012F40
+__end_of_sigbuf_count                    text34       013F76
+__end_of_sigbuf_finalize_stage           text33       012756
+__end_of_sigbuf_get_sample               text38       011A54
+__end_of_sigbuf_init                     text21       0137C6
+__end_of_sigbuf_reset                    text20       01441C
+__end_of_sigbuf_set_sample               text32       012094
+__end_of_strcmp                          text11       01391A
+__end_of_threshold_apply_to_buffer       text19       011C0C
+__end_of_threshold_init                  text18       014194
+__end_of_threshold_reset                 text17       0142F8
+__end_of_threshold_set                   text16       014270
+__end_of_transition_to_fault             text15       014052
+__end_of_u16_to_dec                      text5        012BBE
+__end_of_uart_export_csv                 text3        011308
+__end_of_uart_parse_line                 text10       0124D8
+__end_of_uart_rx_feed_byte               text2        0129B0
+__end_of_uart_rx_init                    text1        013EE2
+__end_of_uart_rx_reset_line              text9        01423C
+__end_of_write_fault_led                 text72       013D06
+__end_of_write_step_led                  text75       013DFA
+__initialization                         cinit        01409A
+__mediumconst                            mediumconst  00FD4C
 __pbssBANK0                              bssBANK0     000060
 __pbssBANK1                              bssBANK1     000100
 __pbssBIGRAM                             bssBIGRAM    000180
-__pbssCOMRAM                             bssCOMRAM    000048
-__pcinit                                 cinit        0128DA
-__pcstackBANK0                           cstackBANK0  00009B
+__pbssCOMRAM                             bssCOMRAM    000055
+__pcinit                                 cinit        01409A
+__pcstackBANK0                           cstackBANK0  0000AD
 __pcstackCOMRAM                          cstackCOMRAM 000002
 __pintcode                               intcode      000008
-__pmediumconst                           mediumconst  00FE1E
-__ptext0                                 text0        0104A4
-__ptext1                                 text1        01276A
-__ptext10                                text10       012A46
-__ptext11                                text11       0114F0
-__ptext12                                text12       0122AA
-__ptext13                                text13       010A56
-__ptext14                                text14       011FB8
-__ptext15                                text15       010000
-__ptext16                                text16       01284A
-__ptext17                                text17       012A7C
-__ptext18                                text18       012B0C
-__ptext19                                text19       01299A
-__ptext2                                 text2        01179E
-__ptext20                                text20       011044
-__ptext21                                text21       011EFC
-__ptext22                                text22       012628
-__ptext23                                text23       012800
-__ptext24                                text24       012C4E
-__ptext25                                text25       012578
-__ptext26                                text26       012A0E
-__ptext27                                text27       010E6C
-__ptext28                                text28       012386
-__ptext29                                text29       012BAE
-__ptext3                                 text3        010C68
-__ptext30                                text30       0123F0
-__ptext31                                text31       011654
-__ptext32                                text32       011BC6
-__ptext33                                text33       0118CA
-__ptext34                                text34       011AD8
-__ptext35                                text35       012120
-__ptext36                                text36       012C0E
-__ptext37                                text37       01295C
-__ptext38                                text38       0107FA
-__ptext39                                text39       012070
-__ptext4                                 text4        011D80
-__ptext40                                text40       012892
-__ptext41                                text41       012B38
-__ptext42                                text42       012AB0
-__ptext43                                text43       012ADE
-__ptext44                                text44       0126CE
-__ptext45                                text45       012BF2
-__ptext46                                text46       012BD0
-__ptext47                                text47       011E3E
-__ptext48                                text48       0121B2
-__ptext49                                text49       01251C
-__ptext5                                 text5        0119D4
-__ptext50                                text50       0124BE
-__ptext51                                text51       0125D0
-__ptext52                                text52       012B64
-__ptext53                                text53       01291C
-__ptext54                                text54       01267E
-__ptext55                                text55       012B8A
-__ptext56                                text56       01231A
-__ptext57                                text57       01271C
-__ptext58                                text58       0111F4
-__ptext59                                text59       0129D4
-__ptext6                                 text6        01245A
-__ptext60                                text60       011CB0
-__ptext61                                text61       012C26
-__ptext62                                text62       012C3A
-__ptext7                                 text7        012238
-__ptext8                                 text8        0127B6
-__ptext9                                 text9        011382
+__pmediumconst                           mediumconst  00FD4C
+__ptext0                                 text0        01064C
+__ptext1                                 text1        013E96
+__ptext10                                text10       012374
+__ptext11                                text11       0138AA
+__ptext12                                text12       010EEE
+__ptext13                                text13       012E72
+__ptext14                                text14       010000
+__ptext15                                text15       01400A
+__ptext16                                text16       01423C
+__ptext17                                text17       0142CC
+__ptext18                                text18       01415A
+__ptext19                                text19       011A54
+__ptext2                                 text2        012884
+__ptext20                                text20       01440E
+__ptext21                                text21       013752
+__ptext22                                text22       0141CE
+__ptext23                                text23       013AC8
+__ptext24                                text24       0116CA
+__ptext25                                text25       013366
+__ptext26                                text26       013838
+__ptext27                                text27       0132C0
+__ptext28                                text28       013168
+__ptext29                                text29       01391A
+__ptext3                                 text3        011100
+__ptext30                                text30       013B30
+__ptext31                                text31       010A36
+__ptext32                                text32       011F18
+__ptext33                                text33       012622
+__ptext34                                text34       013F2C
+__ptext35                                text35       0135C8
+__ptext36                                text36       011308
+__ptext37                                text37       012208
+__ptext38                                text38       011894
+__ptext39                                text39       013F76
+__ptext4                                 text4        012F40
+__ptext40                                text40       013214
+__ptext41                                text41       011D9A
+__ptext42                                text42       0114F2
+__ptext43                                text43       01398A
+__ptext44                                text44       01436E
+__ptext45                                text45       0139F4
+__ptext46                                text46       0136D4
+__ptext47                                text47       0124D8
+__ptext48                                text48       012CB8
+__ptext49                                text49       0129B0
+__ptext5                                 text5        012ABA
+__ptext50                                text50       012756
+__ptext51                                text51       012FFE
+__ptext52                                text52       013A5E
+__ptext53                                text53       013D06
+__ptext54                                text54       013408
+__ptext55                                text55       0134AA
+__ptext56                                text56       0143CE
+__ptext57                                text57       013D58
+__ptext58                                text58       01411C
+__ptext59                                text59       010C92
+__ptext6                                 text6        0137C6
+__ptext60                                text60       0130B8
+__ptext61                                text61       014052
+__ptext62                                text62       0142F8
+__ptext63                                text63       014270
+__ptext64                                text64       01429E
+__ptext65                                text65       013DFA
+__ptext66                                text66       0143B2
+__ptext67                                text67       014390
+__ptext68                                text68       012BBE
+__ptext69                                text69       01364E
+__ptext7                                 text7        013EE2
+__ptext70                                text70       013C52
+__ptext71                                text71       013BF4
+__ptext72                                text72       013CAE
+__ptext73                                text73       014324
+__ptext74                                text74       0140DC
+__ptext75                                text75       013DAA
+__ptext76                                text76       01434A
+__ptext77                                text77       01353C
+__ptext78                                text78       013E48
+__ptext79                                text79       013B94
+__ptext8                                 text8        012094
+__ptext80                                text80       013FC0
+__ptext81                                text81       011C0C
+__ptext82                                text82       014194
+__ptext83                                text83       012DA2
+__ptext84                                text84       0143E6
+__ptext85                                text85       0143FA
+__ptext9                                 text9        014206
 __ramtop                                 ramtop       001000
-__smallconst                             mediumconst  00FE1E
-_blinks_for_state                        text56       01231A
-_btn_init                                text60       011CB0
-_btn_update                              text58       0111F4
-_emit_str                                text8        0127B6
-_enter_state                             text48       0121B2
-_fsm_consume_export_request              text57       01271C
-_fsm_get_state                           text37       01295C
-_fsm_handle_event                        text15       010000
-_fsm_init                                text47       011E3E
-_g_rx_head                               bssCOMRAM    00004D
+__smallconst                             mediumconst  00FD4C
+_blinks_for_state                        text77       01353C
+_btn_init                                text83       012DA2
+_btn_update                              text81       011C0C
+_calc_ema_sample                         text41       011D9A
+_calc_median3_sample                     text37       012208
+_calc_moving_avg_sample                  text36       011308
+_compute_noise_delta                     text27       0132C0
+_emit_str                                text7        013EE2
+_enter_state                             text69       01364E
+_filter_apply_to_buffer                  text31       010A36
+_filter_cycle_type                       text29       01391A
+_filter_get_type                         text57       013D58
+_filter_init                             text79       013B94
+_fsm_consume_export_request              text78       013E48
+_fsm_get_state                           text58       01411C
+_fsm_handle_event                        text14       010000
+_fsm_init                                text68       012BBE
+_g_rx_head                               bssCOMRAM    00005A
 _g_rx_ring                               bssBANK1     000100
-_g_rx_tail                               bssCOMRAM    00004C
-_g_tick_10ms                             bssCOMRAM    00004E
-_hal_consume_10ms_tick                   text46       012BD0
-_hal_init_peripherials                   text41       012B38
-_hal_read_btn1_pressed                   text61       012C26
-_hal_read_btn2_pressed                   text62       012C3A
-_hal_read_pot_raw                        text29       012BAE
-_hal_read_pot_threshold                  text28       012386
-_hal_uart_try_read_byte                  text40       012892
-_hal_uart_write_char                     text36       012C0E
-_hal_uart_write_str                      text35       012120
-_hal_write_fault_led                     text52       012B64
-_hal_write_step_led                      text55       012B8A
-_i16_to_dec                              text4        011D80
+_g_rx_tail                               bssCOMRAM    000059
+_g_tick_10ms                             bssCOMRAM    00005B
+_get_amplitude_for_level                 text26       013838
+_hal_consume_10ms_tick                   text67       014390
+_hal_init_peripherials                   text62       0142F8
+_hal_read_btn1_pressed                   text84       0143E6
+_hal_read_btn2_pressed                   text85       0143FA
+_hal_read_pot_raw                        text44       01436E
+_hal_read_pot_threshold                  text43       01398A
+_hal_uart_try_read_byte                  text61       014052
+_hal_uart_write_char                     text56       0143CE
+_hal_uart_write_str                      text55       0134AA
+_hal_write_fault_led                     text73       014324
+_hal_write_step_led                      text76       01434A
+_i16_to_dec                              text4        012F40
+_is_valid_filter_type                    text80       013FC0
+_is_valid_noise_level                    text53       013D06
+_is_valid_stage                          text39       013F76
 _isr_main                                intcode      000008
-_led_init                                text39       012070
-_led_set_fault                           text50       0124BE
-_led_set_step_blinks                     text49       01251C
-_led_tick                                text38       0107FA
-_led_tick$324                            cstackCOMRAM 000013
-_log_fsm_state_change                    text34       011AD8
-_log_pot_threshold                       text31       011654
-_main                                    text0        0104A4
-_memset                                  text26       012A0E
-_parse_int16_strict                      text13       010A56
-_pic18_adc_ra0_init                      text45       012BF2
-_pic18_clock_16mhz_init                  text44       0126CE
-_pic18_timer0_10ms_init                  text43       012ADE
-_pic18_uart1_9600_init                   text42       012AB0
-_pot_live_monitor_tick                   text27       010E6C
-_process_uart_line                       text9        011382
-_reset_blink_cycle                       text53       01291C
-_sat_add_u16                             text59       0129D4
-_sigbuf_append_data                      text14       011FB8
-_sigbuf_count                            text23       012800
-_sigbuf_finalize_stage                   text22       012628
-_sigbuf_get_sample                       text21       011EFC
-_sigbuf_init                             text25       012578
-_sigbuf_reset                            text24       012C4E
-_strcmp                                  text12       0122AA
-_threshold_apply_to_buffer               text20       011044
-_threshold_init                          text19       01299A
-_threshold_reset                         text18       012B0C
-_threshold_set                           text17       012A7C
-_transition_to_fault                     text16       01284A
-_transition_to_fault$658                 cstackCOMRAM 000017
-_u16_to_dec                              text5        0119D4
-_uart_export_csv                         text3        010C68
-_uart_parse_line                         text11       0114F0
-_uart_rx_feed_byte                       text2        01179E
-_uart_rx_init                            text1        01276A
-_uart_rx_reset_line                      text10       012A46
-_write_fault_led                         text51       0125D0
-_write_step_led                          text54       01267E
+_led_init                                text60       0130B8
+_led_set_fault                           text71       013BF4
+_led_set_step_blinks                     text70       013C52
+_led_tick                                text59       010C92
+_led_tick$375                            cstackCOMRAM 000013
+_lfsr16_next                             text28       013168
+_log_filter_type                         text54       013408
+_log_fsm_state_change                    text50       012756
+_log_noise_level                         text51       012FFE
+_log_pot_threshold                       text47       0124D8
+_main                                    text0        01064C
+_median_of_three                         text40       013214
+_memset                                  text22       0141CE
+_noise_apply_to_buffer                   text24       0116CA
+_noise_cycle_level                       text23       013AC8
+_noise_get_level                         text52       013A5E
+_noise_init                              text46       0136D4
+_noise_init$2234                         cstackCOMRAM 00000E
+_parse_int16_strict                      text12       010EEE
+_pic18_adc_ra0_init                      text66       0143B2
+_pic18_clock_16mhz_init                  text65       013DFA
+_pic18_timer0_10ms_init                  text64       01429E
+_pic18_uart1_9600_init                   text63       014270
+_pot_live_monitor_tick                   text42       0114F2
+_process_uart_line                       text8        012094
+_reset_blink_cycle                       text74       0140DC
+_sat_add_u16                             text82       014194
+_saturate_add_sample                     text25       013366
+_select_source_stage                     text35       0135C8
+_sigbuf_append_data                      text13       012E72
+_sigbuf_count                            text34       013F2C
+_sigbuf_finalize_stage                   text33       012622
+_sigbuf_get_sample                       text38       011894
+_sigbuf_init                             text21       013752
+_sigbuf_reset                            text20       01440E
+_sigbuf_set_sample                       text32       011F18
+_strcmp                                  text11       0138AA
+_threshold_apply_to_buffer               text19       011A54
+_threshold_init                          text18       01415A
+_threshold_reset                         text17       0142CC
+_threshold_set                           text16       01423C
+_transition_to_fault                     text15       01400A
+_transition_to_fault$785                 cstackCOMRAM 000017
+_u16_to_dec                              text5        012ABA
+_uart_export_csv                         text3        011100
+_uart_parse_line                         text10       012374
+_uart_rx_feed_byte                       text2        012884
+_uart_rx_init                            text1        013E96
+_uart_rx_reset_line                      text9        014206
+_write_fault_led                         text72       013CAE
+_write_step_led                          text75       013DAA
 blinks_for_state@blinks                  cstackCOMRAM 000009
 blinks_for_state@state                   cstackCOMRAM 000008
 btemp                                    (abs)        000001
@@ -906,37 +1068,94 @@ btn_update@out_event                     cstackCOMRAM 000011
 btn_update@prev_stable                   cstackCOMRAM 000016
 btn_update@raw_pressed                   cstackCOMRAM 000018
 btn_update@ret                           cstackCOMRAM 000017
+calc_ema_sample@ctx                      cstackCOMRAM 000006
+calc_ema_sample@diff                     cstackCOMRAM 000017
+calc_ema_sample@input                    cstackCOMRAM 000007
+calc_ema_sample@step                     cstackCOMRAM 000013
+calc_median3_sample@buf                  cstackCOMRAM 000015
+calc_median3_sample@curr_val             cstackCOMRAM 000025
+calc_median3_sample@index                cstackCOMRAM 000018
+calc_median3_sample@next_idx             cstackCOMRAM 000021
+calc_median3_sample@next_val             cstackCOMRAM 000027
+calc_median3_sample@out_val              cstackCOMRAM 00001C
+calc_median3_sample@prev_idx             cstackCOMRAM 00001F
+calc_median3_sample@prev_val             cstackCOMRAM 000023
+calc_median3_sample@ret                  cstackCOMRAM 000029
+calc_median3_sample@src_stage            cstackCOMRAM 000017
+calc_median3_sample@total_count          cstackCOMRAM 00001A
+calc_moving_avg_sample@avg               cstackCOMRAM 00002C
+calc_moving_avg_sample@buf               cstackCOMRAM 000020
+calc_moving_avg_sample@half              cstackCOMRAM 000030
+calc_moving_avg_sample@index             cstackCOMRAM 000023
+calc_moving_avg_sample@k                 cstackCOMRAM 00003D
+calc_moving_avg_sample@out_val           cstackCOMRAM 000025
+calc_moving_avg_sample@ret               cstackCOMRAM 00003C
+calc_moving_avg_sample@s                 cstackCOMRAM 00003A
+calc_moving_avg_sample@src_stage         cstackCOMRAM 000022
+calc_moving_avg_sample@start_idx         cstackCOMRAM 000034
+calc_moving_avg_sample@sum               cstackCOMRAM 000036
+calc_moving_avg_sample@window_count      cstackCOMRAM 00003F
+compute_noise_delta@amp                  cstackCOMRAM 00000F
+compute_noise_delta@ctx                  cstackCOMRAM 00000E
+compute_noise_delta@delta                cstackCOMRAM 000021
+compute_noise_delta@mapped               cstackCOMRAM 000019
+compute_noise_delta@rnd                  cstackCOMRAM 00001D
+compute_noise_delta@span                 cstackCOMRAM 00001F
 emit_str@s                               cstackCOMRAM 000010
 emit_str@write_fn                        cstackCOMRAM 00000D
-end_of_initialization                    cinit        012912
+end_of_initialization                    cinit        0140D2
 enter_state@ctx                          cstackCOMRAM 000011
 enter_state@is_fault                     cstackCOMRAM 000013
 enter_state@next_state                   cstackCOMRAM 000012
 enter_state@ret                          cstackCOMRAM 000014
+filter_apply_to_buffer@buf               cstackCOMRAM 000042
+filter_apply_to_buffer@ctx               cstackCOMRAM 000041
+filter_apply_to_buffer@filtered_val      cstackCOMRAM 000048
+filter_apply_to_buffer@i                 cstackCOMRAM 00004D
+filter_apply_to_buffer@raw_in            cstackCOMRAM 000046
+filter_apply_to_buffer@ret               cstackCOMRAM 00004F
+filter_apply_to_buffer@src_stage         cstackCOMRAM 00004C
+filter_apply_to_buffer@total_count       cstackCOMRAM 00004A
+filter_cycle_type@ctx                    cstackCOMRAM 00000B
+filter_cycle_type@next_val               cstackCOMRAM 00000D
+filter_cycle_type@ret                    cstackCOMRAM 00000E
+filter_get_type@ctx                      cstackCOMRAM 00000A
+filter_get_type@out_type                 cstackCOMRAM 00000B
+filter_get_type@ret                      cstackCOMRAM 00000C
+filter_init@ctx                          cstackCOMRAM 00000A
+filter_init@initial_type                 cstackCOMRAM 00000B
+filter_init@ret                          cstackCOMRAM 00000C
 fsm_consume_export_request@ctx           cstackCOMRAM 000006
 fsm_consume_export_request@out_requested cstackCOMRAM 000007
 fsm_consume_export_request@ret           cstackCOMRAM 000008
 fsm_get_state@ctx                        cstackCOMRAM 000006
 fsm_get_state@out_state                  cstackCOMRAM 000007
 fsm_get_state@ret                        cstackCOMRAM 000008
-fsm_handle_event@chosen                  cstackCOMRAM 000030
-fsm_handle_event@ctx                     cstackCOMRAM 000028
-fsm_handle_event@event                   cstackCOMRAM 000029
-fsm_handle_event@new_val                 cstackCOMRAM 00002E
-fsm_handle_event@st                      cstackCOMRAM 000032
-fsm_handle_event@st1                     cstackCOMRAM 000036
-fsm_handle_event@st2                     cstackCOMRAM 000037
-fsm_handle_event@st_707                  cstackCOMRAM 000033
-fsm_handle_event@st_708                  cstackCOMRAM 000034
-fsm_handle_event@st_714                  cstackCOMRAM 000035
-fsm_handle_event@st_717                  cstackCOMRAM 000038
-fsm_handle_event@st_718                  cstackCOMRAM 00002D
+fsm_handle_event@chosen                  cstackBANK0  0000AF
+fsm_handle_event@ctx                     cstackCOMRAM 000050
+fsm_handle_event@event                   cstackCOMRAM 000051
+fsm_handle_event@new_val                 cstackBANK0  0000AD
+fsm_handle_event@st                      cstackBANK0  0000B1
+fsm_handle_event@st1                     cstackBANK0  0000B9
+fsm_handle_event@st2                     cstackBANK0  0000BA
+fsm_handle_event@st_851                  cstackBANK0  0000B2
+fsm_handle_event@st_852                  cstackBANK0  0000B3
+fsm_handle_event@st_862                  cstackBANK0  0000B4
+fsm_handle_event@st_865                  cstackBANK0  0000B5
+fsm_handle_event@st_869                  cstackBANK0  0000B6
+fsm_handle_event@st_870                  cstackBANK0  0000B7
+fsm_handle_event@st_871                  cstackBANK0  0000B8
+fsm_handle_event@st_872                  cstackBANK0  0000BB
 fsm_init@buf                             cstackCOMRAM 000016
 fsm_init@ctx                             cstackCOMRAM 000015
+fsm_init@filter                          cstackCOMRAM 00001F
 fsm_init@led                             cstackCOMRAM 000018
+fsm_init@noise                           cstackCOMRAM 00001E
 fsm_init@pot_fn                          cstackCOMRAM 00001B
 fsm_init@proc_ctx                        cstackCOMRAM 000019
-fsm_init@ret                             cstackCOMRAM 00001E
+fsm_init@ret                             cstackCOMRAM 000020
+get_amplitude_for_level@amp              cstackCOMRAM 00000B
+get_amplitude_for_level@level            cstackCOMRAM 00000A
 hal_consume_10ms_tick@fired              cstackCOMRAM 000006
 hal_read_pot_threshold@mapped            cstackCOMRAM 000022
 hal_read_pot_threshold@raw               cstackCOMRAM 000026
@@ -956,6 +1175,12 @@ intlevel0                                text         000000
 intlevel1                                text         000000
 intlevel2                                text         000000
 intlevel3                                text         000000
+is_valid_filter_type@type                cstackCOMRAM 000008
+is_valid_filter_type@valid               cstackCOMRAM 000009
+is_valid_noise_level@level               cstackCOMRAM 000008
+is_valid_noise_level@valid               cstackCOMRAM 000009
+is_valid_stage@stage                     cstackCOMRAM 000008
+is_valid_stage@valid                     cstackCOMRAM 000009
 isa$std                                  (abs)        000001
 isa$xinst                                (abs)        000000
 isr_main@data                            cstackCOMRAM 000004
@@ -974,34 +1199,66 @@ led_set_step_blinks@ret                  cstackCOMRAM 000010
 led_tick@ctx                             cstackCOMRAM 00000E
 led_tick@elapsed_ms                      cstackCOMRAM 00000F
 led_tick@sum_ms                          cstackCOMRAM 000015
-log_fsm_state_change@current_state       cstackCOMRAM 000011
-log_fsm_state_change@fsm_ctx             cstackCOMRAM 00000D
-log_fsm_state_change@last_state          cstackCOMRAM 00000E
+lfsr16_next@ctx                          cstackCOMRAM 000006
+lfsr16_next@lsb                          cstackCOMRAM 00000C
+log_filter_type@filter_ctx               cstackCOMRAM 00000D
+log_filter_type@ftype                    cstackCOMRAM 000010
+log_fsm_state_change@current_state       cstackCOMRAM 000017
+log_fsm_state_change@filter_ctx          cstackCOMRAM 000014
+log_fsm_state_change@fsm_ctx             cstackCOMRAM 000011
+log_fsm_state_change@last_state          cstackCOMRAM 000012
+log_fsm_state_change@noise_ctx           cstackCOMRAM 000013
+log_noise_level@lvl                      cstackCOMRAM 000010
+log_noise_level@noise_ctx                cstackCOMRAM 00000D
 log_pot_threshold@buf                    cstackCOMRAM 000034
 log_pot_threshold@pos                    cstackCOMRAM 000040
 log_pot_threshold@r                      cstackCOMRAM 000041
 log_pot_threshold@rev                    cstackCOMRAM 00002A
 log_pot_threshold@v                      cstackCOMRAM 000042
 log_pot_threshold@val                    cstackCOMRAM 000028
-main@btn1_ctx                            bssCOMRAM    00004F
-main@btn2_ctx                            bssBANK0     000092
-main@evt1                                cstackBANK0  0000A1
-main@evt2                                cstackBANK0  0000A2
-main@export_now                          cstackBANK0  00009E
-main@fsm_ctx                             bssBANK0     000087
-main@init_ok                             cstackBANK0  00009F
-main@led_ctx                             bssBANK0     00007A
-main@line_ready                          cstackBANK0  0000A0
-main@prev_state                          cstackBANK0  00009B
-main@proc_ctx                            bssBIGRAM    000180
-main@rx_byte                             cstackBANK0  00009D
+main@btn1_ctx                            bssBANK0     00009D
+main@btn2_ctx                            bssBANK0     000094
+main@evt1                                cstackBANK0  0000C9
+main@evt2                                cstackBANK0  0000CA
+main@export_now                          cstackBANK0  0000C7
+main@filter_ctx                          bssBANK0     0000A6
+main@fsm_ctx                             bssBANK0     00007A
+main@init_ok                             cstackBANK0  0000CB
+main@led_ctx                             bssBANK0     000087
+main@line_ready                          cstackBANK0  0000C8
+main@noise_ctx                           bssBANK0     0000AA
+main@prev_state                          cstackBANK0  0000C5
+main@proc_ctx                            bssBIGRAM    000785
+main@rx_byte                             cstackBANK0  0000C6
 main@rx_ctx                              bssBANK0     000060
-main@sig_buf                             bssBIGRAM    000283
-main@st_now                              cstackBANK0  00009C
+main@sig_buf                             bssBIGRAM    000180
+main@st_now                              cstackBANK0  0000CC
+median_of_three@a                        cstackCOMRAM 000006
+median_of_three@b                        cstackCOMRAM 000008
+median_of_three@c                        cstackCOMRAM 00000A
+median_of_three@tmp                      cstackCOMRAM 00000D
 memset@c                                 cstackCOMRAM 000008
 memset@dest                              cstackCOMRAM 000006
 memset@n                                 cstackCOMRAM 00000A
 memset@p                                 cstackCOMRAM 00000C
+noise_apply_to_buffer@amp                cstackCOMRAM 000028
+noise_apply_to_buffer@buf                cstackCOMRAM 000024
+noise_apply_to_buffer@clean_val          cstackCOMRAM 00002E
+noise_apply_to_buffer@ctx                cstackCOMRAM 000023
+noise_apply_to_buffer@delta              cstackCOMRAM 00002A
+noise_apply_to_buffer@i                  cstackCOMRAM 000030
+noise_apply_to_buffer@noisy_val          cstackCOMRAM 00002C
+noise_apply_to_buffer@ret                cstackCOMRAM 000032
+noise_cycle_level@ctx                    cstackCOMRAM 00000A
+noise_cycle_level@next_val               cstackCOMRAM 00000C
+noise_cycle_level@ret                    cstackCOMRAM 00000D
+noise_get_level@ctx                      cstackCOMRAM 00000A
+noise_get_level@out_level                cstackCOMRAM 00000B
+noise_get_level@ret                      cstackCOMRAM 00000C
+noise_init@ctx                           cstackCOMRAM 00000A
+noise_init@initial_level                 cstackCOMRAM 00000D
+noise_init@ret                           cstackCOMRAM 000010
+noise_init@seed                          cstackCOMRAM 00000B
 parse_int16_strict@acc                   cstackCOMRAM 000020
 parse_int16_strict@c                     cstackCOMRAM 00001E
 parse_int16_strict@has_digits            cstackCOMRAM 00001D
@@ -1013,25 +1270,32 @@ parse_int16_strict@s                     cstackCOMRAM 000012
 parse_int16_strict@signed_val            cstackCOMRAM 000018
 pot_live_monitor_tick@buf                cstackCOMRAM 000033
 pot_live_monitor_tick@cur                cstackCOMRAM 000040
-pot_live_monitor_tick@div_ticks          bssCOMRAM    00004B
+pot_live_monitor_tick@div_ticks          bssCOMRAM    000058
 pot_live_monitor_tick@fsm_ctx            cstackCOMRAM 000028
-pot_live_monitor_tick@has_printed        bssCOMRAM    00004A
-pot_live_monitor_tick@last_printed       bssCOMRAM    000048
+pot_live_monitor_tick@has_printed        bssCOMRAM    000057
+pot_live_monitor_tick@last_printed       bssCOMRAM    000055
 pot_live_monitor_tick@pos                cstackCOMRAM 000042
 pot_live_monitor_tick@r                  cstackCOMRAM 000043
 pot_live_monitor_tick@rev                cstackCOMRAM 000029
 pot_live_monitor_tick@st_now             cstackCOMRAM 00003F
 pot_live_monitor_tick@v                  cstackCOMRAM 000044
-process_uart_line@app_st                 cstackCOMRAM 00003E
-process_uart_line@fsm_ctx                cstackCOMRAM 000039
-process_uart_line@kind                   cstackCOMRAM 000041
-process_uart_line@parsed_sample          cstackCOMRAM 00003F
-process_uart_line@rx_ctx                 cstackCOMRAM 00003A
-process_uart_line@st                     cstackCOMRAM 00003D
+process_uart_line@app_st                 cstackBANK0  0000C1
+process_uart_line@fsm_ctx                cstackBANK0  0000BC
+process_uart_line@kind                   cstackBANK0  0000C4
+process_uart_line@parsed_sample          cstackBANK0  0000C2
+process_uart_line@rx_ctx                 cstackBANK0  0000BD
+process_uart_line@st                     cstackBANK0  0000C0
 reset_blink_cycle@ctx                    cstackCOMRAM 00000D
 sat_add_u16@a                            cstackCOMRAM 000006
 sat_add_u16@b                            cstackCOMRAM 000008
 sat_add_u16@sum                          cstackCOMRAM 00000A
+saturate_add_sample@b                    cstackCOMRAM 000006
+saturate_add_sample@delta                cstackCOMRAM 000008
+saturate_add_sample@result               cstackCOMRAM 000012
+saturate_add_sample@sum                  cstackCOMRAM 000014
+select_source_stage@buf                  cstackCOMRAM 000006
+select_source_stage@out_stage            cstackCOMRAM 000008
+select_source_stage@ret                  cstackCOMRAM 000009
 sigbuf_append_data@buf                   cstackCOMRAM 000006
 sigbuf_append_data@ret                   cstackCOMRAM 00000C
 sigbuf_append_data@sample                cstackCOMRAM 000008
@@ -1039,26 +1303,33 @@ sigbuf_count@buf                         cstackCOMRAM 000006
 sigbuf_count@out_count                   cstackCOMRAM 000008
 sigbuf_count@ret                         cstackCOMRAM 000009
 sigbuf_finalize_stage@buf                cstackCOMRAM 000006
-sigbuf_finalize_stage@ret                cstackCOMRAM 00000A
-sigbuf_get_sample@buf                    cstackCOMRAM 000006
-sigbuf_get_sample@index                  cstackCOMRAM 000008
-sigbuf_get_sample@out_sample             cstackCOMRAM 00000A
-sigbuf_get_sample@ret                    cstackCOMRAM 00000D
+sigbuf_finalize_stage@ret                cstackCOMRAM 00000B
+sigbuf_finalize_stage@stage              cstackCOMRAM 000008
+sigbuf_get_sample@buf                    cstackCOMRAM 00000A
+sigbuf_get_sample@index                  cstackCOMRAM 00000D
+sigbuf_get_sample@out_sample             cstackCOMRAM 00000F
+sigbuf_get_sample@ret                    cstackCOMRAM 000014
+sigbuf_get_sample@stage                  cstackCOMRAM 00000C
 sigbuf_init@buf                          cstackCOMRAM 00000E
 sigbuf_init@ret                          cstackCOMRAM 000010
 sigbuf_reset@buf                         cstackCOMRAM 000011
+sigbuf_set_sample@buf                    cstackCOMRAM 00000A
+sigbuf_set_sample@index                  cstackCOMRAM 00000D
+sigbuf_set_sample@ret                    cstackCOMRAM 000015
+sigbuf_set_sample@stage                  cstackCOMRAM 00000C
+sigbuf_set_sample@value                  cstackCOMRAM 00000F
 stackhi                                  (abs)        000000
 stacklo                                  (abs)        000000
 start                                    init         0000A0
-start_initialization                     cinit        0128DA
+start_initialization                     cinit        01409A
 strcmp@l                                 cstackCOMRAM 000006
 strcmp@r                                 cstackCOMRAM 000007
-threshold_apply_to_buffer@buf            cstackCOMRAM 000010
-threshold_apply_to_buffer@ctx            cstackCOMRAM 00000E
-threshold_apply_to_buffer@i              cstackCOMRAM 00001A
-threshold_apply_to_buffer@out_value      cstackCOMRAM 000018
-threshold_apply_to_buffer@ret            cstackCOMRAM 00001C
-threshold_apply_to_buffer@total_count    cstackCOMRAM 000016
+threshold_apply_to_buffer@buf            cstackCOMRAM 000017
+threshold_apply_to_buffer@ctx            cstackCOMRAM 000015
+threshold_apply_to_buffer@i              cstackCOMRAM 000021
+threshold_apply_to_buffer@out_value      cstackCOMRAM 00001F
+threshold_apply_to_buffer@ret            cstackCOMRAM 000023
+threshold_apply_to_buffer@total_count    cstackCOMRAM 00001D
 threshold_init@ctx                       cstackCOMRAM 000006
 threshold_init@ret                       cstackCOMRAM 000008
 threshold_reset@ctx                      cstackCOMRAM 000009
@@ -1104,127 +1375,158 @@ MODULE INFORMATION
 
 Module		Function		Class		Link	Load	Size
 signal_buffer.c
-		_sigbuf_init   		CODE           	12578	0000	88
-		_sigbuf_reset  		CODE           	12C4E	0000	14
-		_sigbuf_count  		CODE           	12800	0000	74
-		_sigbuf_finalize_stage		CODE           	12628	0000	86
-		_sigbuf_get_sample		CODE           	11EFC	0000	188
-		_sigbuf_append_data		CODE           	11FB8	0000	184
+		_sigbuf_init   		CODE           	13752	0000	116
+		_sigbuf_reset  		CODE           	1440E	0000	14
+		_sigbuf_count  		CODE           	13F2C	0000	74
+		_sigbuf_finalize_stage		CODE           	12622	0000	308
+		_sigbuf_get_sample		CODE           	11894	0000	448
+		_sigbuf_set_sample		CODE           	11F18	0000	380
+		_is_valid_stage		CODE           	13F76	0000	74
+		_sigbuf_append_data		CODE           	12E72	0000	206
 
-signal_buffer.c estimated size: 634
+signal_buffer.c estimated size: 1620
 
 signal_process.c
-		_threshold_set 		CODE           	12A7C	0000	52
-		_threshold_init		CODE           	1299A	0000	58
-		_threshold_reset		CODE           	12B0C	0000	44
-		_threshold_apply_to_buffer		CODE           	11044	0000	432
+		_threshold_set 		CODE           	1423C	0000	52
+		_threshold_init		CODE           	1415A	0000	58
+		_threshold_reset		CODE           	142CC	0000	44
+		_threshold_apply_to_buffer		CODE           	11A54	0000	440
 
-signal_process.c estimated size: 586
+signal_process.c estimated size: 594
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\lwmod.c
-		___lwmod       		CODE           	1245A	0000	100
+		___lwmod       		CODE           	13B30	0000	100
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\lwmod.c estimated size: 100
 
 button.c
-		_sat_add_u16   		CODE           	129D4	0000	58
-		_btn_init      		CODE           	11CB0	0000	208
-		_btn_update    		CODE           	111F4	0000	398
+		_sat_add_u16   		CODE           	14194	0000	58
+		_btn_init      		CODE           	12DA2	0000	208
+		_btn_update    		CODE           	11C0C	0000	398
 
 button.c estimated size: 664
 
 uart.c
-		_parse_int16_strict		CODE           	10A56	0000	530
-		_i16_to_dec    		CODE           	11D80	0000	190
-		_u16_to_dec    		CODE           	119D4	0000	260
-		_uart_parse_line		CODE           	114F0	0000	356
-		_uart_rx_init  		CODE           	1276A	0000	76
-		_uart_export_csv		CODE           	10C68	0000	516
-		_emit_str      		CODE           	127B6	0000	74
-		_uart_rx_feed_byte		CODE           	1179E	0000	300
-		_uart_rx_reset_line		CODE           	12A46	0000	54
+		_parse_int16_strict		CODE           	10EEE	0000	530
+		_i16_to_dec    		CODE           	12F40	0000	190
+		_u16_to_dec    		CODE           	12ABA	0000	260
+		_uart_parse_line		CODE           	12374	0000	356
+		_uart_rx_init  		CODE           	13E96	0000	76
+		_uart_export_csv		CODE           	11100	0000	520
+		_emit_str      		CODE           	13EE2	0000	74
+		_uart_rx_feed_byte		CODE           	12884	0000	300
+		_uart_rx_reset_line		CODE           	14206	0000	54
 
-uart.c estimated size: 2356
+uart.c estimated size: 2360
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\almod.c
-		___almod       		CODE           	11BC6	0000	234
+		___almod       		CODE           	12CB8	0000	234
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\almod.c estimated size: 234
 
 app_sm.c
-		_fsm_handle_event		CODE           	10000	0000	1188
-		_enter_state   		CODE           	121B2	0000	134
-		_fsm_init      		CODE           	11E3E	0000	190
-		_transition_to_fault		CODE           	1284A	0000	72
-		_blinks_for_state		CODE           	1231A	0000	108
-		_fsm_get_state 		CODE           	1295C	0000	62
-		_fsm_consume_export_request		CODE           	1271C	0000	78
+		_fsm_handle_event		CODE           	10000	0000	1612
+		_enter_state   		CODE           	1364E	0000	134
+		_fsm_init      		CODE           	12BBE	0000	250
+		_transition_to_fault		CODE           	1400A	0000	72
+		_blinks_for_state		CODE           	1353C	0000	140
+		_fsm_get_state 		CODE           	1411C	0000	62
+		_fsm_consume_export_request		CODE           	13E48	0000	78
 
-app_sm.c estimated size: 1832
+app_sm.c estimated size: 2348
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\Umul32.c
-		___lmul        		CODE           	123F0	0000	106
+		___lmul        		CODE           	139F4	0000	106
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\Umul32.c estimated size: 106
 
+noise_gen.c
+		_noise_apply_to_buffer		CODE           	116CA	0000	458
+		_saturate_add_sample		CODE           	13366	0000	162
+		_compute_noise_delta		CODE           	132C0	0000	166
+		_is_valid_noise_level		CODE           	13D06	0000	82
+		_noise_init    		CODE           	136D4	0000	126
+		_noise_cycle_level		CODE           	13AC8	0000	104
+		_noise_get_level		CODE           	13A5E	0000	106
+		_lfsr16_next   		CODE           	13168	0000	172
+		_get_amplitude_for_level		CODE           	13838	0000	114
+
+noise_gen.c estimated size: 1490
+
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\lwdiv.c
-		___lwdiv       		CODE           	12238	0000	114
+		___lwdiv       		CODE           	137C6	0000	114
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\lwdiv.c estimated size: 114
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\aldiv.c
-		___aldiv       		CODE           	118CA	0000	266
+		___aldiv       		CODE           	129B0	0000	266
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\aldiv.c estimated size: 266
 
 shared
-		__initialization		CODE           	128DA	0000	56
+		__initialization		CODE           	1409A	0000	56
 
 shared estimated size: 56
 
+signal_filter.c
+		_calc_ema_sample		CODE           	11D9A	0000	382
+		_filter_init   		CODE           	13B94	0000	96
+		_median_of_three		CODE           	13214	0000	172
+		_filter_cycle_type		CODE           	1391A	0000	112
+		_filter_apply_to_buffer		CODE           	10A36	0000	604
+		_is_valid_filter_type		CODE           	13FC0	0000	74
+		_filter_get_type		CODE           	13D58	0000	82
+		_calc_moving_avg_sample		CODE           	11308	0000	490
+		_calc_median3_sample		CODE           	12208	0000	364
+		_select_source_stage		CODE           	135C8	0000	134
+
+signal_filter.c estimated size: 2510
+
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\strcmp.c
-		_strcmp        		CODE           	122AA	0000	112
+		_strcmp        		CODE           	138AA	0000	112
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\strcmp.c estimated size: 112
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\memset.c
-		_memset        		CODE           	12A0E	0000	56
+		_memset        		CODE           	141CE	0000	56
 
 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\memset.c estimated size: 56
 
 main.c
-		_hal_init_peripherials		CODE           	12B38	0000	44
+		_hal_init_peripherials		CODE           	142F8	0000	44
 		_isr_main      		CODE           	0008	0000	152
-		_hal_uart_write_char		CODE           	12C0E	0000	24
-		_pic18_timer0_10ms_init		CODE           	12ADE	0000	46
-		_process_uart_line		CODE           	11382	0000	366
-		_main          		CODE           	104A4	0000	854
-		_pic18_uart1_9600_init		CODE           	12AB0	0000	46
-		_hal_read_pot_raw		CODE           	12BAE	0000	34
-		_hal_write_step_led		CODE           	12B8A	0000	36
-		_hal_uart_try_read_byte		CODE           	12892	0000	72
-		_hal_read_btn1_pressed		CODE           	12C26	0000	20
-		_hal_read_btn2_pressed		CODE           	12C3A	0000	20
-		_log_pot_threshold		CODE           	11654	0000	330
-		_pic18_clock_16mhz_init		CODE           	126CE	0000	78
-		_hal_write_fault_led		CODE           	12B64	0000	38
-		_pic18_adc_ra0_init		CODE           	12BF2	0000	28
-		_pot_live_monitor_tick		CODE           	10E6C	0000	472
-		_hal_uart_write_str		CODE           	12120	0000	146
-		_hal_read_pot_threshold		CODE           	12386	0000	106
-		_log_fsm_state_change		CODE           	11AD8	0000	238
-		_hal_consume_10ms_tick		CODE           	12BD0	0000	34
+		_log_noise_level		CODE           	12FFE	0000	186
+		_hal_uart_write_char		CODE           	143CE	0000	24
+		_pic18_timer0_10ms_init		CODE           	1429E	0000	46
+		_process_uart_line		CODE           	12094	0000	372
+		_main          		CODE           	1064C	0000	1002
+		_pic18_uart1_9600_init		CODE           	14270	0000	46
+		_hal_read_pot_raw		CODE           	1436E	0000	34
+		_hal_write_step_led		CODE           	1434A	0000	36
+		_hal_uart_try_read_byte		CODE           	14052	0000	72
+		_hal_read_btn1_pressed		CODE           	143E6	0000	20
+		_hal_read_btn2_pressed		CODE           	143FA	0000	20
+		_log_pot_threshold		CODE           	124D8	0000	330
+		_pic18_clock_16mhz_init		CODE           	13DFA	0000	78
+		_hal_write_fault_led		CODE           	14324	0000	38
+		_log_filter_type		CODE           	13408	0000	162
+		_pic18_adc_ra0_init		CODE           	143B2	0000	28
+		_pot_live_monitor_tick		CODE           	114F2	0000	472
+		_hal_uart_write_str		CODE           	134AA	0000	146
+		_hal_read_pot_threshold		CODE           	1398A	0000	106
+		_log_fsm_state_change		CODE           	12756	0000	302
+		_hal_consume_10ms_tick		CODE           	14390	0000	34
 
-main.c estimated size: 3184
+main.c estimated size: 3750
 
 led.c
-		_led_init      		CODE           	12070	0000	176
-		_led_tick      		CODE           	107FA	0000	604
-		_write_fault_led		CODE           	125D0	0000	88
-		_led_set_fault 		CODE           	124BE	0000	94
-		_reset_blink_cycle		CODE           	1291C	0000	64
-		_write_step_led		CODE           	1267E	0000	80
-		_led_set_step_blinks		CODE           	1251C	0000	92
+		_led_init      		CODE           	130B8	0000	176
+		_led_tick      		CODE           	10C92	0000	604
+		_write_fault_led		CODE           	13CAE	0000	88
+		_led_set_fault 		CODE           	13BF4	0000	94
+		_reset_blink_cycle		CODE           	140DC	0000	64
+		_write_step_led		CODE           	13DAA	0000	80
+		_led_set_step_blinks		CODE           	13C52	0000	92
 
 led.c estimated size: 1198
 

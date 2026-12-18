@@ -1,43 +1,47 @@
 Version 4.0 HI-TECH Software Intermediate Code
 "8 ./signal_process.h
 [; ;./signal_process.h: 8: typedef struct {
-[s S3 `a 1 `s 1 `s -> 128 `i ]
+[s S3 `a 1 `s 1 `s -> 256 `i ]
 [n S3 . threshold_applied prag exported_result ]
-[v F293 `*S3 ~T0 @X0 1 t ]
+[v F305 `*S3 ~T0 @X0 1 t ]
 "3 signal_process.c
 [; ;signal_process.c: 3: status_t threshold_init(data_ctx_t * const ctx) {
 [c E209 0 1 2 3 4 5 .. ]
 [n E209 . STATUS_OK STATUS_ERR_NULL_PTR STATUS_ERR_OUT_OF_BOUNDS STATUS_ERR_OVERFLOW STATUS_ERR_INVALID_STATE STATUS_ERR_INVALID_ARG  ]
-[v F298 `*S3 ~T0 @X0 1 t ]
-"7 ./signal_buffer.h
-[; ;./signal_buffer.h: 7: typedef struct {
-[s S2 `s -> 128 `i `us 1 `a 1 ]
-[n S2 . input_data count imported_done ]
-[v F299 `*S2 ~T0 @X0 1 t ]
-[v F231 `*CS2 ~T0 @X0 1 t ]
-[v F232 `*us ~T0 @X0 1 t ]
-"17
-[; ;./signal_buffer.h: 17: status_t sigbuf_count(const signal_buffer_t * const buf, sample_idx_t * const out_count);
+[v F310 `*S3 ~T0 @X0 1 t ]
+"12 ./signal_buffer.h
+[; ;./signal_buffer.h: 12: typedef struct {
+[s S2 `s -> 256 `i `s -> 256 `i `s -> 256 `i `us 1 `a 1 `a 1 `a 1 ]
+[n S2 . input_data noisy filtered count imported_done has_noisy has_filtered ]
+[v F311 `*S2 ~T0 @X0 1 t ]
+[v F240 `*CS2 ~T0 @X0 1 t ]
+[v F241 `*us ~T0 @X0 1 t ]
+"24
+[; ;./signal_buffer.h: 24: status_t sigbuf_count(const signal_buffer_t * const buf, sample_idx_t * const out_count);
 [v _sigbuf_count `(E209 ~T0 @X0 0 ef2`C*CS2`C*us ]
-[v F238 `*CS2 ~T0 @X0 1 t ]
-[v F239 `*s ~T0 @X0 1 t ]
-"18
-[; ;./signal_buffer.h: 18: status_t sigbuf_get_sample(const signal_buffer_t * const buf, sample_idx_t index, sample_t * const out_sample);
-[v _sigbuf_get_sample `(E209 ~T0 @X0 0 ef3`C*CS2`us`C*s ]
-[v F252 `*S2 ~T0 @X0 1 t ]
-"20
-[; ;./signal_buffer.h: 20: status_t sigbuf_finalize_stage(signal_buffer_t * const buf);
-[v _sigbuf_finalize_stage `(E209 ~T0 @X0 0 ef1`C*S2 ]
-[v F309 `*S3 ~T0 @X0 1 t ]
-[v F315 `*CS3 ~T0 @X0 1 t ]
-[v F316 `*s ~T0 @X0 1 t ]
-[v F323 `*S3 ~T0 @X0 1 t ]
+[v F247 `*CS2 ~T0 @X0 1 t ]
+"29 signal_process.c
+[; ;signal_process.c: 29:             ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &out_value);
+[c E217 0 1 2 .. ]
+[n E217 . SIGNAL_STAGE_CLEAN SIGNAL_STAGE_NOISY SIGNAL_STAGE_FILTERED  ]
+[v F248 `*s ~T0 @X0 1 t ]
+"25 ./signal_buffer.h
+[; ;./signal_buffer.h: 25: status_t sigbuf_get_sample(const signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t * const out_sample);
+[v _sigbuf_get_sample `(E209 ~T0 @X0 0 ef4`C*CS2`E217`us`C*s ]
+[v F263 `*S2 ~T0 @X0 1 t ]
+"27
+[; ;./signal_buffer.h: 27: status_t sigbuf_finalize_stage(signal_buffer_t * const buf,signal_stage_t stage);
+[v _sigbuf_finalize_stage `(E209 ~T0 @X0 0 ef2`C*S2`E217 ]
+[v F321 `*S3 ~T0 @X0 1 t ]
+[v F327 `*CS3 ~T0 @X0 1 t ]
+[v F328 `*s ~T0 @X0 1 t ]
+[v F335 `*S3 ~T0 @X0 1 t ]
 "3 signal_process.c
 [; ;signal_process.c: 3: status_t threshold_init(data_ctx_t * const ctx) {
 [v _threshold_init `(E209 ~T0 @X0 1 ef1`C*S3 ]
 {
 [e :U _threshold_init ]
-[v F295 `*S3 ~T0 @X0 1 t ]
+[v F307 `*S3 ~T0 @X0 1 t ]
 [v _ctx `C*S3 ~T0 @X0 1 r1 ]
 [f ]
 "4
@@ -58,8 +62,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 5 ]
 {
 "8
-[; ;signal_process.c: 8:         ctx->prag = (0U);
-[e = . *U _ctx 1 -> -> 0 `ui `s ]
+[; ;signal_process.c: 8:         ctx->prag = ((threshold_t)0);
+[e = . *U _ctx 1 -> -> 0 `i `s ]
 "9
 [; ;signal_process.c: 9:         ctx->threshold_applied = 0;
 [e = . *U _ctx 0 -> -> 0 `i `a ]
@@ -80,9 +84,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _threshold_apply_to_buffer `(E209 ~T0 @X0 1 ef2`C*S3`C*S2 ]
 {
 [e :U _threshold_apply_to_buffer ]
-[v F301 `*S3 ~T0 @X0 1 t ]
+[v F313 `*S3 ~T0 @X0 1 t ]
 [v _ctx `C*S3 ~T0 @X0 1 r1 ]
-[v F303 `*S2 ~T0 @X0 1 t ]
+[v F315 `*S2 ~T0 @X0 1 t ]
 [v _buf `C*S2 ~T0 @X0 1 r2 ]
 [f ]
 "15
@@ -105,7 +109,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e $U 9  ]
 [e :U 8 ]
-[e $ ! && != -> . *U _buf 2 `i -> 0 `i > -> . *U _buf 1 `ui -> 0 `ui 10  ]
+[e $ ! && != -> . *U _buf 4 `i -> 0 `i > -> . *U _buf 3 `ui -> 0 `ui 10  ]
 {
 "20
 [; ;signal_process.c: 20:         ret = sigbuf_count(buf, &total_count);
@@ -145,8 +149,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _out_value `s ~T0 @X0 1 a ]
 [e = _out_value -> -> 0 `i `s ]
 "29
-[; ;signal_process.c: 29:             ret = sigbuf_get_sample(buf, i, &out_value);
-[e = _ret ( _sigbuf_get_sample (3 , , -> _buf `*CS2 _i &U _out_value ]
+[; ;signal_process.c: 29:             ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &out_value);
+[e = _ret ( _sigbuf_get_sample (4 , , , -> _buf `*CS2 . `E217 2 _i &U _out_value ]
 "30
 [; ;signal_process.c: 30:             if (ret == STATUS_OK) {
 [e $ ! == -> _ret `ui -> . `E209 0 `ui 16  ]
@@ -191,8 +195,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e $ ! == -> _ret `ui -> . `E209 0 `ui 19  ]
 {
 "40
-[; ;signal_process.c: 40:             ret = sigbuf_finalize_stage(buf);
-[e = _ret ( _sigbuf_finalize_stage (1 _buf ]
+[; ;signal_process.c: 40:             ret = sigbuf_finalize_stage(buf,SIGNAL_STAGE_FILTERED);
+[e = _ret ( _sigbuf_finalize_stage (2 , _buf . `E217 2 ]
 "41
 [; ;signal_process.c: 41:             ctx->threshold_applied = 1;
 [e = . *U _ctx 0 -> -> 1 `i `a ]
@@ -217,7 +221,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _threshold_set `(E209 ~T0 @X0 1 ef2`C*S3`s ]
 {
 [e :U _threshold_set ]
-[v F311 `*S3 ~T0 @X0 1 t ]
+[v F323 `*S3 ~T0 @X0 1 t ]
 [v _ctx `C*S3 ~T0 @X0 1 r1 ]
 [v _new_prag `s ~T0 @X0 1 r2 ]
 [f ]
@@ -258,9 +262,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _threshold_read_current `(E209 ~T0 @X0 1 ef2`C*CS3`C*s ]
 {
 [e :U _threshold_read_current ]
-[v F318 `*CS3 ~T0 @X0 1 t ]
+[v F330 `*CS3 ~T0 @X0 1 t ]
 [v _ctx `C*CS3 ~T0 @X0 1 r1 ]
-[v F320 `*s ~T0 @X0 1 t ]
+[v F332 `*s ~T0 @X0 1 t ]
 [v _out_prag `C*s ~T0 @X0 1 r2 ]
 [f ]
 "58
@@ -300,7 +304,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _threshold_reset `(E209 ~T0 @X0 1 ef1`C*S3 ]
 {
 [e :U _threshold_reset ]
-[v F325 `*S3 ~T0 @X0 1 t ]
+[v F337 `*S3 ~T0 @X0 1 t ]
 [v _ctx `C*S3 ~T0 @X0 1 r1 ]
 [f ]
 "68

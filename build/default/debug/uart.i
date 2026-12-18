@@ -227,21 +227,28 @@ typedef enum {
     STATUS_ERR_INVALID_ARG
 } status_t;
 # 6 "./signal_buffer.h" 2
+typedef enum {
+    SIGNAL_STAGE_CLEAN = 0U,
+    SIGNAL_STAGE_NOISY,
+    SIGNAL_STAGE_FILTERED
+} signal_stage_t;
 
 typedef struct {
-    sample_t input_data[(128U)];
+    sample_t input_data[(256U)];
+    sample_t noisy[(256U)];
+    sample_t filtered[(256U)];
     sample_idx_t count;
     _Bool imported_done;
+    _Bool has_noisy;
+    _Bool has_filtered;
 } signal_buffer_t;
 
 status_t sigbuf_init(signal_buffer_t * const buf);
 status_t sigbuf_reset(signal_buffer_t * const buf);
-
-
 status_t sigbuf_count(const signal_buffer_t * const buf, sample_idx_t * const out_count);
-status_t sigbuf_get_sample(const signal_buffer_t * const buf, sample_idx_t index, sample_t * const out_sample);
-status_t sigbuf_set_sample(signal_buffer_t * const buf, sample_idx_t index, sample_t value);
-status_t sigbuf_finalize_stage(signal_buffer_t * const buf);
+status_t sigbuf_get_sample(const signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t * const out_sample);
+status_t sigbuf_set_sample(signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t value);
+status_t sigbuf_finalize_stage(signal_buffer_t * const buf,signal_stage_t stage);
 status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample);
 # 6 "./uart.h" 2
 # 1 "./signal_process.h" 1
@@ -255,7 +262,7 @@ status_t sigbuf_append_data(signal_buffer_t*const buf,sample_t sample);
 typedef struct {
     _Bool threshold_applied;
     threshold_t prag;
-    sample_t exported_result[(128U)];
+    sample_t exported_result[(256U)];
 } data_ctx_t;
 
 status_t threshold_init(data_ctx_t * const ctx);
@@ -473,7 +480,7 @@ status_t uart_export_csv(const signal_buffer_t * const buf, const data_ctx_t * c
             if (proc_ctx->threshold_applied) {
                 c_val = proc_ctx->exported_result[i];
             } else {
-                ret = sigbuf_get_sample(buf, i, &c_val);
+                ret = sigbuf_get_sample(buf,SIGNAL_STAGE_FILTERED, i, &c_val);
                 if (ret != STATUS_OK) {
                     break;
                 }

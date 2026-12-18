@@ -1,0 +1,679 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"12 noise_gen.c
+[; ;noise_gen.c: 12: static _Bool is_valid_noise_level(noise_level_t level) {
+[c E272 0 1 2 3 4 .. ]
+[n E272 . NOISE_LEVEL_OFF NOISE_LEVEL_LOW NOISE_LEVEL_MED NOISE_LEVEL_HIGH NOISE_LEVEL_COUNT  ]
+"15 ./noise_gen.h
+[; ;./noise_gen.h: 15: typedef struct{
+[s S3 `us 1 `E272 1 ]
+[n S3 . lfsr_state level ]
+[v F319 `*S3 ~T0 @X0 1 t ]
+[v F329 `*S3 ~T0 @X0 1 t ]
+[v F338 `*S3 ~T0 @X0 1 t ]
+"89 noise_gen.c
+[; ;noise_gen.c: 89: status_t noise_init(noise_ctx_t * const ctx, uint16_t seed, noise_level_t initial_level) {
+[c E209 0 1 2 3 4 5 .. ]
+[n E209 . STATUS_OK STATUS_ERR_NULL_PTR STATUS_ERR_OUT_OF_BOUNDS STATUS_ERR_OVERFLOW STATUS_ERR_INVALID_STATE STATUS_ERR_INVALID_ARG  ]
+[v F345 `*S3 ~T0 @X0 1 t ]
+[v F351 `*S3 ~T0 @X0 1 t ]
+[v F357 `*CS3 ~T0 @X0 1 t ]
+[v F358 `*E272 ~T0 @X0 1 t ]
+[v F365 `*S3 ~T0 @X0 1 t ]
+"12 ./signal_buffer.h
+[; ;./signal_buffer.h: 12: typedef struct {
+[s S2 `s -> 256 `i `s -> 256 `i `s -> 256 `i `us 1 `a 1 `a 1 `a 1 ]
+[n S2 . input_data noisy filtered count imported_done has_noisy has_filtered ]
+[v F366 `*S2 ~T0 @X0 1 t ]
+[v F247 `*CS2 ~T0 @X0 1 t ]
+"154 noise_gen.c
+[; ;noise_gen.c: 154:             ret = sigbuf_get_sample(buf, SIGNAL_STAGE_CLEAN, i, &clean_val);
+[c E217 0 1 2 .. ]
+[n E217 . SIGNAL_STAGE_CLEAN SIGNAL_STAGE_NOISY SIGNAL_STAGE_FILTERED  ]
+[v F248 `*s ~T0 @X0 1 t ]
+"25 ./signal_buffer.h
+[; ;./signal_buffer.h: 25: status_t sigbuf_get_sample(const signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t * const out_sample);
+[v _sigbuf_get_sample `(E209 ~T0 @X0 0 ef4`C*CS2`E217`us`C*s ]
+[v F256 `*S2 ~T0 @X0 1 t ]
+"26
+[; ;./signal_buffer.h: 26: status_t sigbuf_set_sample(signal_buffer_t * const buf,signal_stage_t stage, sample_idx_t index, sample_t value);
+[v _sigbuf_set_sample `(E209 ~T0 @X0 0 ef4`C*S2`E217`us`s ]
+[v F263 `*S2 ~T0 @X0 1 t ]
+"27
+[; ;./signal_buffer.h: 27: status_t sigbuf_finalize_stage(signal_buffer_t * const buf,signal_stage_t stage);
+[v _sigbuf_finalize_stage `(E209 ~T0 @X0 0 ef2`C*S2`E217 ]
+"12 noise_gen.c
+[; ;noise_gen.c: 12: static _Bool is_valid_noise_level(noise_level_t level) {
+[v _is_valid_noise_level `(a ~T0 @X0 1 sf1`E272 ]
+{
+[e :U _is_valid_noise_level ]
+[v _level `E272 ~T0 @X0 1 r1 ]
+[f ]
+"13
+[; ;noise_gen.c: 13:     _Bool valid = 0;
+[v _valid `a ~T0 @X0 1 a ]
+[e = _valid -> -> 0 `i `a ]
+"14
+[; ;noise_gen.c: 14:     switch (level) {
+[e $U 6  ]
+{
+"15
+[; ;noise_gen.c: 15:         case NOISE_LEVEL_OFF:
+[e :U 7 ]
+"16
+[; ;noise_gen.c: 16:         case NOISE_LEVEL_LOW:
+[e :U 8 ]
+"17
+[; ;noise_gen.c: 17:         case NOISE_LEVEL_MED:
+[e :U 9 ]
+"18
+[; ;noise_gen.c: 18:         case NOISE_LEVEL_HIGH:
+[e :U 10 ]
+"19
+[; ;noise_gen.c: 19:             valid = 1;
+[e = _valid -> -> 1 `i `a ]
+"20
+[; ;noise_gen.c: 20:             break;
+[e $U 5  ]
+"21
+[; ;noise_gen.c: 21:         default:
+[e :U 11 ]
+"22
+[; ;noise_gen.c: 22:             valid = 0;
+[e = _valid -> -> 0 `i `a ]
+"23
+[; ;noise_gen.c: 23:             break;
+[e $U 5  ]
+"24
+[; ;noise_gen.c: 24:     }
+}
+[e $U 5  ]
+[e :U 6 ]
+[e [\ -> _level `ui , $ -> . `E272 0 `ui 7
+ , $ -> . `E272 1 `ui 8
+ , $ -> . `E272 2 `ui 9
+ , $ -> . `E272 3 `ui 10
+ 11 ]
+[e :U 5 ]
+"25
+[; ;noise_gen.c: 25:     return valid;
+[e ) _valid ]
+[e $UE 4  ]
+"26
+[; ;noise_gen.c: 26: }
+[e :UE 4 ]
+}
+"28
+[; ;noise_gen.c: 28: static int16_t get_amplitude_for_level(noise_level_t level){
+[v _get_amplitude_for_level `(s ~T0 @X0 1 sf1`E272 ]
+{
+[e :U _get_amplitude_for_level ]
+[v _level `E272 ~T0 @X0 1 r1 ]
+[f ]
+"29
+[; ;noise_gen.c: 29:     int16_t amp = (0);
+[v _amp `s ~T0 @X0 1 a ]
+[e = _amp -> -> 0 `i `s ]
+"30
+[; ;noise_gen.c: 30:     switch(level){
+[e $U 14  ]
+{
+"31
+[; ;noise_gen.c: 31:         case NOISE_LEVEL_OFF:
+[e :U 15 ]
+"32
+[; ;noise_gen.c: 32:             amp = (0);
+[e = _amp -> -> 0 `i `s ]
+"33
+[; ;noise_gen.c: 33:             break;
+[e $U 13  ]
+"34
+[; ;noise_gen.c: 34:         case NOISE_LEVEL_LOW:
+[e :U 16 ]
+"35
+[; ;noise_gen.c: 35:             amp = (4);
+[e = _amp -> -> 4 `i `s ]
+"36
+[; ;noise_gen.c: 36:             break;
+[e $U 13  ]
+"37
+[; ;noise_gen.c: 37:         case NOISE_LEVEL_MED:
+[e :U 17 ]
+"38
+[; ;noise_gen.c: 38:             amp = (12);
+[e = _amp -> -> 12 `i `s ]
+"39
+[; ;noise_gen.c: 39:             break;
+[e $U 13  ]
+"40
+[; ;noise_gen.c: 40:         case NOISE_LEVEL_HIGH:
+[e :U 18 ]
+"41
+[; ;noise_gen.c: 41:             amp = (28);
+[e = _amp -> -> 28 `i `s ]
+"42
+[; ;noise_gen.c: 42:             break;
+[e $U 13  ]
+"43
+[; ;noise_gen.c: 43:         default:
+[e :U 19 ]
+"44
+[; ;noise_gen.c: 44:             amp = (0);
+[e = _amp -> -> 0 `i `s ]
+"45
+[; ;noise_gen.c: 45:             break;
+[e $U 13  ]
+"46
+[; ;noise_gen.c: 46:     }
+}
+[e $U 13  ]
+[e :U 14 ]
+[e [\ -> _level `ui , $ -> . `E272 0 `ui 15
+ , $ -> . `E272 1 `ui 16
+ , $ -> . `E272 2 `ui 17
+ , $ -> . `E272 3 `ui 18
+ 19 ]
+[e :U 13 ]
+"47
+[; ;noise_gen.c: 47:     return amp;
+[e ) _amp ]
+[e $UE 12  ]
+"48
+[; ;noise_gen.c: 48: }
+[e :UE 12 ]
+}
+"50
+[; ;noise_gen.c: 50: static uint16_t lfsr16_next(noise_ctx_t*const ctx){
+[v _lfsr16_next `(us ~T0 @X0 1 sf1`C*S3 ]
+{
+[e :U _lfsr16_next ]
+[v F321 `*S3 ~T0 @X0 1 t ]
+[v _ctx `C*S3 ~T0 @X0 1 r1 ]
+[f ]
+"51
+[; ;noise_gen.c: 51:     uint16_t lsb = (uint16_t) (ctx->lfsr_state & (0x0001U));
+[v _lsb `us ~T0 @X0 1 a ]
+[e = _lsb -> & -> . *U _ctx 0 `ui -> 1 `ui `us ]
+"52
+[; ;noise_gen.c: 52:     ctx->lfsr_state = (uint16_t) (ctx->lfsr_state >> 1U);
+[e = . *U _ctx 0 -> >> -> . *U _ctx 0 `ui -> 1 `ui `us ]
+"54
+[; ;noise_gen.c: 54:     if (lsb != 0U) {
+[e $ ! != -> _lsb `ui -> 0 `ui 21  ]
+{
+"55
+[; ;noise_gen.c: 55:         ctx->lfsr_state = (uint16_t) (ctx->lfsr_state ^ (0xB400U));
+[e = . *U _ctx 0 -> ^ -> . *U _ctx 0 `ui -> 46080 `ui `us ]
+"56
+[; ;noise_gen.c: 56:     }
+}
+[e :U 21 ]
+"58
+[; ;noise_gen.c: 58:     if (ctx->lfsr_state == 0U) {
+[e $ ! == -> . *U _ctx 0 `ui -> 0 `ui 22  ]
+{
+"59
+[; ;noise_gen.c: 59:         ctx->lfsr_state = (0xACE1U);
+[e = . *U _ctx 0 -> -> 44257 `ui `us ]
+"60
+[; ;noise_gen.c: 60:     }
+}
+[e :U 22 ]
+"62
+[; ;noise_gen.c: 62:     return ctx->lfsr_state;
+[e ) . *U _ctx 0 ]
+[e $UE 20  ]
+"63
+[; ;noise_gen.c: 63: }
+[e :UE 20 ]
+}
+"65
+[; ;noise_gen.c: 65: static sample_t saturate_add_sample(sample_t b, int16_t delta){
+[v _saturate_add_sample `(s ~T0 @X0 1 sf2`s`s ]
+{
+[e :U _saturate_add_sample ]
+[v _b `s ~T0 @X0 1 r1 ]
+[v _delta `s ~T0 @X0 1 r2 ]
+[f ]
+"66
+[; ;noise_gen.c: 66:     int32_t sum = (int32_t)b+ (int32_t)delta;
+[v _sum `l ~T0 @X0 1 a ]
+[e = _sum + -> _b `l -> _delta `l ]
+"67
+[; ;noise_gen.c: 67:     sample_t result = 0;
+[v _result `s ~T0 @X0 1 a ]
+[e = _result -> -> 0 `i `s ]
+"68
+[; ;noise_gen.c: 68:      if (sum > (int32_t) (0x7fff)) {
+[e $ ! > _sum -> -> 32767 `i `l 24  ]
+{
+"69
+[; ;noise_gen.c: 69:         result = (0x7fff);
+[e = _result -> -> 32767 `i `s ]
+"70
+[; ;noise_gen.c: 70:     } else if (sum < (int32_t) (-1-0x7fff)) {
+}
+[e $U 25  ]
+[e :U 24 ]
+[e $ ! < _sum -> - -U -> 1 `i -> 32767 `i `l 26  ]
+{
+"71
+[; ;noise_gen.c: 71:         result = (-1-0x7fff);
+[e = _result -> - -U -> 1 `i -> 32767 `i `s ]
+"72
+[; ;noise_gen.c: 72:     } else {
+}
+[e $U 27  ]
+[e :U 26 ]
+{
+"73
+[; ;noise_gen.c: 73:         result = (sample_t) sum;
+[e = _result -> _sum `s ]
+"74
+[; ;noise_gen.c: 74:     }
+}
+[e :U 27 ]
+[e :U 25 ]
+"75
+[; ;noise_gen.c: 75:     return result;
+[e ) _result ]
+[e $UE 23  ]
+"76
+[; ;noise_gen.c: 76: }
+[e :UE 23 ]
+}
+"78
+[; ;noise_gen.c: 78: static int16_t compute_noise_delta(noise_ctx_t * const ctx, int16_t amp) {
+[v _compute_noise_delta `(s ~T0 @X0 1 sf2`C*S3`s ]
+{
+[e :U _compute_noise_delta ]
+[v F331 `*S3 ~T0 @X0 1 t ]
+[v _ctx `C*S3 ~T0 @X0 1 r1 ]
+[v _amp `s ~T0 @X0 1 r2 ]
+[f ]
+"79
+[; ;noise_gen.c: 79:     int16_t delta = 0;
+[v _delta `s ~T0 @X0 1 a ]
+[e = _delta -> -> 0 `i `s ]
+"80
+[; ;noise_gen.c: 80:     if (amp > 0) {
+[e $ ! > -> _amp `i -> 0 `i 29  ]
+{
+"81
+[; ;noise_gen.c: 81:         uint16_t rnd = lfsr16_next(ctx);
+[v _rnd `us ~T0 @X0 1 a ]
+[e = _rnd ( _lfsr16_next (1 _ctx ]
+"82
+[; ;noise_gen.c: 82:         uint16_t span = (uint16_t) (((uint16_t) amp * 2U) + 1U);
+[v _span `us ~T0 @X0 1 a ]
+[e = _span -> + * -> -> _amp `us `ui -> 2 `ui -> 1 `ui `us ]
+"83
+[; ;noise_gen.c: 83:         int32_t mapped = ((int32_t) (rnd % span))-(int32_t) amp;
+[v _mapped `l ~T0 @X0 1 a ]
+[e = _mapped - -> % -> _rnd `ui -> _span `ui `l -> _amp `l ]
+"84
+[; ;noise_gen.c: 84:         delta = (int16_t) mapped;
+[e = _delta -> _mapped `s ]
+"85
+[; ;noise_gen.c: 85:     }
+}
+[e :U 29 ]
+"86
+[; ;noise_gen.c: 86:     return delta;
+[e ) _delta ]
+[e $UE 28  ]
+"87
+[; ;noise_gen.c: 87: }
+[e :UE 28 ]
+}
+"89
+[; ;noise_gen.c: 89: status_t noise_init(noise_ctx_t * const ctx, uint16_t seed, noise_level_t initial_level) {
+[v _noise_init `(E209 ~T0 @X0 1 ef3`C*S3`us`E272 ]
+{
+[e :U _noise_init ]
+[v F340 `*S3 ~T0 @X0 1 t ]
+[v _ctx `C*S3 ~T0 @X0 1 r1 ]
+[v _seed `us ~T0 @X0 1 r2 ]
+[v _initial_level `E272 ~T0 @X0 1 r3 ]
+[f ]
+"90
+[; ;noise_gen.c: 90:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"91
+[; ;noise_gen.c: 91:     if (ctx == ((void*)0)) {
+[e $ ! == _ctx -> -> -> 0 `i `*v `*S3 31  ]
+{
+"92
+[; ;noise_gen.c: 92:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"93
+[; ;noise_gen.c: 93:     } else if (!is_valid_noise_level(initial_level)) {
+}
+[e $U 32  ]
+[e :U 31 ]
+[e $ ! ! != -> ( _is_valid_noise_level (1 _initial_level `i -> 0 `i 33  ]
+{
+"94
+[; ;noise_gen.c: 94:         ret = STATUS_ERR_INVALID_ARG;
+[e = _ret . `E209 5 ]
+"95
+[; ;noise_gen.c: 95:     } else {
+}
+[e $U 34  ]
+[e :U 33 ]
+{
+"96
+[; ;noise_gen.c: 96:         ctx->lfsr_state = (seed != 0U) ? seed : (0xACE1U);
+[e = . *U _ctx 0 -> ? != -> _seed `ui -> 0 `ui : -> _seed `ui -> 44257 `ui `us ]
+"97
+[; ;noise_gen.c: 97:         ctx->level = initial_level;
+[e = . *U _ctx 1 _initial_level ]
+"98
+[; ;noise_gen.c: 98:     }
+}
+[e :U 34 ]
+[e :U 32 ]
+"99
+[; ;noise_gen.c: 99:     return ret;
+[e ) _ret ]
+[e $UE 30  ]
+"100
+[; ;noise_gen.c: 100: }
+[e :UE 30 ]
+}
+"102
+[; ;noise_gen.c: 102: status_t noise_cycle_level(noise_ctx_t * const ctx) {
+[v _noise_cycle_level `(E209 ~T0 @X0 1 ef1`C*S3 ]
+{
+[e :U _noise_cycle_level ]
+[v F347 `*S3 ~T0 @X0 1 t ]
+[v _ctx `C*S3 ~T0 @X0 1 r1 ]
+[f ]
+"103
+[; ;noise_gen.c: 103:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"104
+[; ;noise_gen.c: 104:     if (ctx == ((void*)0)) {
+[e $ ! == _ctx -> -> -> 0 `i `*v `*S3 36  ]
+{
+"105
+[; ;noise_gen.c: 105:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"106
+[; ;noise_gen.c: 106:     } else if (!is_valid_noise_level(ctx->level)) {
+}
+[e $U 37  ]
+[e :U 36 ]
+[e $ ! ! != -> ( _is_valid_noise_level (1 . *U _ctx 1 `i -> 0 `i 38  ]
+{
+"107
+[; ;noise_gen.c: 107:         ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"108
+[; ;noise_gen.c: 108:     } else {
+}
+[e $U 39  ]
+[e :U 38 ]
+{
+"109
+[; ;noise_gen.c: 109:         uint8_t next_val = (uint8_t) (((uint8_t) ctx->level + 1U) % (uint8_t) NOISE_LEVEL_COUNT);
+[v _next_val `uc ~T0 @X0 1 a ]
+[e = _next_val -> % + -> -> . *U _ctx 1 `uc `ui -> 1 `ui -> -> . `E272 4 `uc `ui `uc ]
+"110
+[; ;noise_gen.c: 110:         ctx->level = (noise_level_t) next_val;
+[e = . *U _ctx 1 -> _next_val `E272 ]
+"111
+[; ;noise_gen.c: 111:     }
+}
+[e :U 39 ]
+[e :U 37 ]
+"112
+[; ;noise_gen.c: 112:     return ret;
+[e ) _ret ]
+[e $UE 35  ]
+"113
+[; ;noise_gen.c: 113: }
+[e :UE 35 ]
+}
+"115
+[; ;noise_gen.c: 115: status_t noise_set_level(noise_ctx_t * const ctx, noise_level_t level) {
+[v _noise_set_level `(E209 ~T0 @X0 1 ef2`C*S3`E272 ]
+{
+[e :U _noise_set_level ]
+[v F353 `*S3 ~T0 @X0 1 t ]
+[v _ctx `C*S3 ~T0 @X0 1 r1 ]
+[v _level `E272 ~T0 @X0 1 r2 ]
+[f ]
+"116
+[; ;noise_gen.c: 116:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"117
+[; ;noise_gen.c: 117:     if (ctx == ((void*)0)) {
+[e $ ! == _ctx -> -> -> 0 `i `*v `*S3 41  ]
+{
+"118
+[; ;noise_gen.c: 118:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"119
+[; ;noise_gen.c: 119:     } else if (!is_valid_noise_level(level)) {
+}
+[e $U 42  ]
+[e :U 41 ]
+[e $ ! ! != -> ( _is_valid_noise_level (1 _level `i -> 0 `i 43  ]
+{
+"120
+[; ;noise_gen.c: 120:         ret = STATUS_ERR_INVALID_ARG;
+[e = _ret . `E209 5 ]
+"121
+[; ;noise_gen.c: 121:     } else {
+}
+[e $U 44  ]
+[e :U 43 ]
+{
+"122
+[; ;noise_gen.c: 122:         ctx->level = level;
+[e = . *U _ctx 1 _level ]
+"123
+[; ;noise_gen.c: 123:     }
+}
+[e :U 44 ]
+[e :U 42 ]
+"124
+[; ;noise_gen.c: 124:     return ret;
+[e ) _ret ]
+[e $UE 40  ]
+"125
+[; ;noise_gen.c: 125: }
+[e :UE 40 ]
+}
+"127
+[; ;noise_gen.c: 127: status_t noise_get_level(const noise_ctx_t * const ctx, noise_level_t * const out_level) {
+[v _noise_get_level `(E209 ~T0 @X0 1 ef2`C*CS3`C*E272 ]
+{
+[e :U _noise_get_level ]
+[v F360 `*CS3 ~T0 @X0 1 t ]
+[v _ctx `C*CS3 ~T0 @X0 1 r1 ]
+[v F362 `*E272 ~T0 @X0 1 t ]
+[v _out_level `C*E272 ~T0 @X0 1 r2 ]
+[f ]
+"128
+[; ;noise_gen.c: 128:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"130
+[; ;noise_gen.c: 130:     if ((ctx == ((void*)0)) || (out_level == ((void*)0))) {
+[e $ ! || == _ctx -> -> -> 0 `i `*v `*CS3 == _out_level -> -> -> 0 `i `*v `*E272 46  ]
+{
+"131
+[; ;noise_gen.c: 131:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"132
+[; ;noise_gen.c: 132:     } else if (!is_valid_noise_level(ctx->level)) {
+}
+[e $U 47  ]
+[e :U 46 ]
+[e $ ! ! != -> ( _is_valid_noise_level (1 . *U _ctx 1 `i -> 0 `i 48  ]
+{
+"133
+[; ;noise_gen.c: 133:         ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"134
+[; ;noise_gen.c: 134:     } else {
+}
+[e $U 49  ]
+[e :U 48 ]
+{
+"135
+[; ;noise_gen.c: 135:         *out_level = ctx->level;
+[e = *U _out_level . *U _ctx 1 ]
+"136
+[; ;noise_gen.c: 136:     }
+}
+[e :U 49 ]
+[e :U 47 ]
+"138
+[; ;noise_gen.c: 138:     return ret;
+[e ) _ret ]
+[e $UE 45  ]
+"139
+[; ;noise_gen.c: 139: }
+[e :UE 45 ]
+}
+"141
+[; ;noise_gen.c: 141: status_t noise_apply_to_buffer(noise_ctx_t * const ctx, signal_buffer_t * const buf) {
+[v _noise_apply_to_buffer `(E209 ~T0 @X0 1 ef2`C*S3`C*S2 ]
+{
+[e :U _noise_apply_to_buffer ]
+[v F368 `*S3 ~T0 @X0 1 t ]
+[v _ctx `C*S3 ~T0 @X0 1 r1 ]
+[v F370 `*S2 ~T0 @X0 1 t ]
+[v _buf `C*S2 ~T0 @X0 1 r2 ]
+[f ]
+"142
+[; ;noise_gen.c: 142:     status_t ret = STATUS_OK;
+[v _ret `E209 ~T0 @X0 1 a ]
+[e = _ret . `E209 0 ]
+"143
+[; ;noise_gen.c: 143:     if ((ctx == ((void*)0)) || (buf == ((void*)0))) {
+[e $ ! || == _ctx -> -> -> 0 `i `*v `*S3 == _buf -> -> -> 0 `i `*v `*S2 51  ]
+{
+"144
+[; ;noise_gen.c: 144:         ret = STATUS_ERR_NULL_PTR;
+[e = _ret . `E209 1 ]
+"145
+[; ;noise_gen.c: 145:     } else if (!is_valid_noise_level(ctx->level)) {
+}
+[e $U 52  ]
+[e :U 51 ]
+[e $ ! ! != -> ( _is_valid_noise_level (1 . *U _ctx 1 `i -> 0 `i 53  ]
+{
+"146
+[; ;noise_gen.c: 146:         ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"147
+[; ;noise_gen.c: 147:     } else if ((!buf->imported_done) || (buf->count == 0U) || (buf->count > (256U))) {
+}
+[e $U 54  ]
+[e :U 53 ]
+[e $ ! || || ! != -> . *U _buf 4 `i -> 0 `i == -> . *U _buf 3 `ui -> 0 `ui > -> . *U _buf 3 `ui -> 256 `ui 55  ]
+{
+"148
+[; ;noise_gen.c: 148:         ret = STATUS_ERR_INVALID_STATE;
+[e = _ret . `E209 4 ]
+"149
+[; ;noise_gen.c: 149:     } else {
+}
+[e $U 56  ]
+[e :U 55 ]
+{
+"150
+[; ;noise_gen.c: 150:         int16_t amp = get_amplitude_for_level(ctx->level);
+[v _amp `s ~T0 @X0 1 a ]
+[e = _amp ( _get_amplitude_for_level (1 . *U _ctx 1 ]
+"151
+[; ;noise_gen.c: 151:         sample_idx_t i = 0U;
+[v _i `us ~T0 @X0 1 a ]
+[e = _i -> -> 0 `ui `us ]
+"152
+[; ;noise_gen.c: 152:         while (i < buf->count) {
+[e $U 57  ]
+[e :U 58 ]
+{
+"153
+[; ;noise_gen.c: 153:             sample_t clean_val = 0;
+[v _clean_val `s ~T0 @X0 1 a ]
+[e = _clean_val -> -> 0 `i `s ]
+"154
+[; ;noise_gen.c: 154:             ret = sigbuf_get_sample(buf, SIGNAL_STAGE_CLEAN, i, &clean_val);
+[e = _ret ( _sigbuf_get_sample (4 , , , -> _buf `*CS2 . `E217 0 _i &U _clean_val ]
+"155
+[; ;noise_gen.c: 155:             if (ret != STATUS_OK) {
+[e $ ! != -> _ret `ui -> . `E209 0 `ui 60  ]
+{
+"156
+[; ;noise_gen.c: 156:                 break;
+[e $U 59  ]
+"157
+[; ;noise_gen.c: 157:             }
+}
+[e :U 60 ]
+"158
+[; ;noise_gen.c: 158:             int16_t delta = compute_noise_delta(ctx, amp);
+[v _delta `s ~T0 @X0 1 a ]
+[e = _delta ( _compute_noise_delta (2 , _ctx _amp ]
+"159
+[; ;noise_gen.c: 159:             sample_t noisy_val = saturate_add_sample(clean_val, delta);
+[v _noisy_val `s ~T0 @X0 1 a ]
+[e = _noisy_val ( _saturate_add_sample (2 , _clean_val _delta ]
+"160
+[; ;noise_gen.c: 160:             ret = sigbuf_set_sample(buf, SIGNAL_STAGE_NOISY, i, noisy_val);
+[e = _ret ( _sigbuf_set_sample (4 , , , _buf . `E217 1 _i _noisy_val ]
+"161
+[; ;noise_gen.c: 161:             if (ret != STATUS_OK) {
+[e $ ! != -> _ret `ui -> . `E209 0 `ui 61  ]
+{
+"162
+[; ;noise_gen.c: 162:                 break;
+[e $U 59  ]
+"163
+[; ;noise_gen.c: 163:             }
+}
+[e :U 61 ]
+"164
+[; ;noise_gen.c: 164:             i = (sample_idx_t) (i + 1U);
+[e = _i -> + -> _i `ui -> 1 `ui `us ]
+"165
+[; ;noise_gen.c: 165:         }
+}
+[e :U 57 ]
+"152
+[; ;noise_gen.c: 152:         while (i < buf->count) {
+[e $ < -> _i `ui -> . *U _buf 3 `ui 58  ]
+[e :U 59 ]
+"166
+[; ;noise_gen.c: 166:         if (ret == STATUS_OK) {
+[e $ ! == -> _ret `ui -> . `E209 0 `ui 62  ]
+{
+"167
+[; ;noise_gen.c: 167:             ret = sigbuf_finalize_stage(buf, SIGNAL_STAGE_NOISY);
+[e = _ret ( _sigbuf_finalize_stage (2 , _buf . `E217 1 ]
+"168
+[; ;noise_gen.c: 168:         }
+}
+[e :U 62 ]
+"169
+[; ;noise_gen.c: 169:     }
+}
+[e :U 56 ]
+[e :U 54 ]
+[e :U 52 ]
+"170
+[; ;noise_gen.c: 170:     return ret;
+[e ) _ret ]
+[e $UE 50  ]
+"171
+[; ;noise_gen.c: 171: }
+[e :UE 50 ]
+}
